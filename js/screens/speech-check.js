@@ -24,7 +24,7 @@ async function saveCheck(patch) {
   return deviceCheck;
 }
 
-/** Plain-text report the user can paste back to us. */
+/** Plain-text technical report (optional, for the developer). */
 export function summaryText(c = {}) {
   const v = c.voice;
   const names = (lang) => (c.voices ?? []).filter((x) => x.lang === lang).map((x) => x.name).join(', ') || '—';
@@ -64,7 +64,7 @@ function sentenceView() {
 function voicePart(profile, check, onReport) {
   if (!supported()) {
     saveCheck({ speechSupported: false }).then(onReport);
-    return card(h('h2', {}, 'صوت الآيفون'), h('p', {}, 'المتصفح هذا ما يدعم النطق (speechSynthesis).'));
+    return card(h('h2', {}, 'صوت الآيفون'), h('p', {}, 'هذا المتصفح ما يقدر ينطق الإنجليزي. افتح التطبيق من Safari على الآيفون.'));
   }
   const state = { voices: [], accent: profile.accent, rate: profile.rate, voice: profile.voice };
   const status = h('p', { class: 'muted' }, 'يحمّل الأصوات…');
@@ -95,7 +95,10 @@ function voicePart(profile, check, onReport) {
   loadVoices().then(async (all) => {
     state.voices = all;
     const eng = englishVoices(all);
-    status.textContent = `أصوات إنجليزية: ${eng.length} (بدون نت: ${eng.filter((v) => v.localService).length})`;
+    const offline = eng.filter((v) => v.localService).length;
+    status.textContent = eng.length
+      ? `على جهازك ${eng.length} صوت إنجليزي، منها ${offline} تشتغل بدون نت.`
+      : 'ما لقينا صوت إنجليزي على جهازك — نزّل واحد من إعدادات الآيفون (الطريقة تحت).';
     fillSelect();
     onReport(await saveCheck({ speechSupported: true, voices: eng.map(voiceInfo) }));
   });
@@ -106,10 +109,9 @@ function voicePart(profile, check, onReport) {
     const voice = pickVoice(state.voices, state.voice, accent());
     const finish = async (ended, error) => {
       sentence.clear();
-      result.textContent = boundaryCount
-        ? 'أحداث الكلمات: تشتغل (نقدر نبرز كلمة كلمة).'
-        : 'أحداث الكلمات: ما وصلت — نبرز الجملة كاملة، وهذا يكفي.';
-      if (error) result.textContent += ` (خطأ: ${error})`;
+      if (error) result.textContent = 'ما اشتغل النطق. ارفع الصوت وتأكد إن الجوال مو على الصامت، وجرّب مرة ثانية.';
+      else if (boundaryCount) result.textContent = 'ممتاز: وقت النطق بنلوّن لك كل كلمة وهي تنقرأ.';
+      else result.textContent = 'وقت النطق بنلوّن الجملة كاملة (جهازك ما يعطينا كلمة كلمة). هذا يكفي للتعلّم.';
       onReport(await saveCheck({ spoke: true, ended, boundaryEvents: boundaryCount > 0, boundaryCount,
         voice: voice ? voiceInfo(voice) : null, rate: state.rate }));
     };
@@ -127,7 +129,7 @@ function voicePart(profile, check, onReport) {
     heardYes.setAttribute('aria-pressed', String(yes));
     heardNo.setAttribute('aria-pressed', String(!yes));
     onReport(await saveCheck({ heard: yes }));
-    toast('انحفظ');
+    toast(yes ? 'ممتاز، تقدر تسمع النطق في الدروس' : 'شوف النصيحة تحت عن الوضع الصامت');
   };
   heardYes.addEventListener('click', heard(true));
   heardNo.addEventListener('click', heard(false));
@@ -151,15 +153,24 @@ function voicePart(profile, check, onReport) {
       'ما سمعت شي؟ تأكد إن الآيفون مو على الصامت (المفتاح على جنب الجوال، أو زر الإجراء ومركز التحكم في الأجهزة الأحدث) وارفع الصوت. Safari يكتم النطق في الوضع الصامت.'));
 }
 
+/** What each dictation result means for the learner. */
+const DICTATION_MEANING = {
+  offline: 'ممتاز: تقدر تجاوب بصوتك حتى بدون نت — اضغط المايك في أي خانة كتابة.',
+  online: 'المايك عندك يحتاج نت. بدون نت اكتب ردّك بالكيبورد، ونفس الفايدة.',
+  no: 'عادي: اكتب ردودك بالكيبورد. تمرين «كرّر بعدي» يشتغل بدون مايك.',
+};
+
 function dictationPart(check, onReport) {
   let choice = check?.dictation ?? null;
   const field = h('textarea', { class: 'field', dir: 'ltr', lang: 'en', rows: '3',
-    placeholder: 'Tap here, then the mic on the keyboard' });
+    placeholder: 'اضغط هنا ثم المايك في الكيبورد' });
   field.value = check?.dictationText ?? '';
+  const meaning = h('p', { class: 'card notice', role: 'status', hidden: !choice }, DICTATION_MEANING[choice] ?? '');
   const save = async () => {
     if (!choice) { toast('اختر النتيجة أول'); return; }
     onReport(await saveCheck({ dictation: choice, dictationText: field.value.trim() }));
-    toast('انحفظت النتيجة');
+    meaning.textContent = DICTATION_MEANING[choice];
+    meaning.hidden = false;
   };
   return card(
     h('h2', {}, 'مايك الكيبورد'),
@@ -167,11 +178,12 @@ function dictationPart(check, onReport) {
       h('li', {}, 'شغّل وضع الطيران (من مركز التحكم).'),
       h('li', {}, 'اضغط في الحقل تحت، وخلّ الكيبورد إنجليزي (زر الكرة الأرضية).'),
       h('li', {}, 'اضغط المايك في الكيبورد وقل:', en(SENTENCE, 'en-line')),
-      h('li', {}, 'اختر وش صار ثم اضغط «سجّل النتيجة». بعدها طفّ وضع الطيران.')),
+      h('li', {}, 'اختر وش صار ثم اضغط «احفظ النتيجة». بعدها طفّ وضع الطيران.')),
     field,
     choiceList('dictation', DICTATION, choice, (v) => { choice = v; }),
-    h('button', { class: 'btn primary block', onclick: save }, 'سجّل النتيجة'),
-    h('p', { class: 'muted small' }, 'هذا مو تقييم للنطق — الكيبورد يصحّح تلقائياً. نبي نعرف بس إذا المايك يشتغل بدون نت.'));
+    h('button', { class: 'btn primary block', onclick: save }, 'احفظ النتيجة'),
+    meaning,
+    h('p', { class: 'muted small' }, 'هذا مو تقييم لنطقك: الكيبورد يصحّح الكلام تلقائياً، فما نعطي درجات على النطق أبداً.'));
 }
 
 function summaryPart() {
@@ -186,7 +198,10 @@ function summaryPart() {
     }
   };
   return {
-    el: card(h('h2', {}, 'الملخص'), h('p', { class: 'muted small' }, 'انسخه وأرسله لنا بعد التجربة.'), box,
+    el: h('details', { class: 'card dev' },
+      h('summary', {}, 'ملخص للمطوّر (اختياري)'),
+      h('p', { class: 'muted small' }, 'ما تحتاجه للتعلّم. ينفع بس لو أحد يساعدك في مشكلة بالصوت أو المايك.'),
+      box,
       h('button', { class: 'btn block', onclick: copy }, 'انسخ الملخص')),
     update: (c) => { box.value = summaryText(c); },
   };
@@ -201,7 +216,7 @@ export async function speechCheckScreen() {
     title: 'تجربة الصوت والمايك',
     back: '#/',
     body: [
-      h('p', {}, 'جرّبها على الآيفون نفسه. النتيجة تحدد كيف نبني حصة الاستماع.'),
+      h('p', {}, 'جرّبها على الآيفون نفسه (3 دقايق). تعرف منها إذا جوالك ينطق الإنجليزي بدون نت، وإذا مايك الكيبورد يكتب كلامك.'),
       voicePart(profile, meta.deviceCheck, summary.update),
       dictationPart(meta.deviceCheck, summary.update),
       summary.el,

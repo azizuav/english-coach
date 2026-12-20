@@ -51,8 +51,15 @@ export async function getProfile() {
 
 export const saveProfile = (patch) => patchMain('profile', patch);
 
+/** 'HH:MM' (24 h) → Arabic 12-hour with ص/م, e.g. '21:00' → '9:00 م'. The one time format in the app. */
+export function formatTime(hhmm) {
+  const [h, m] = String(hhmm).split(':').map(Number);
+  if (!Number.isInteger(h) || !Number.isInteger(m)) return '';
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'ص' : 'م'}`;
+}
+
 export function cueLabel(cue) {
   if (!cue) return 'ما تحدد';
-  if (cue.kind === 'custom') return cue.time ? `الساعة ${cue.time}` : 'وقت محدد';
+  if (cue.kind === 'custom') return cue.time ? `الساعة ${formatTime(cue.time)}` : 'وقت محدد';
   return CUE_PRESETS.find((p) => p.value === cue.kind)?.label ?? 'ما تحدد';
 }

@@ -28,3 +28,10 @@ Verdict first (ready / not ready). Then each bug: steps to reproduce · expected
 - Reply: hint and second attempt work; "show model now" always available; correct answers using chunk variants are not flagged as missing.
 - Unit check appears on day 3 of the next unit; <60% inserts a strengthen day and never locks content.
 - Pronunciation step is never scored; backup export/import round-trips with the schema version.
+
+## Extra checks from debate 2
+- Come back after a faked 7–30-day gap: no due count shown, review fits its minutes, 1 then 2 new items, intervals never shorter.
+- Ramadan/travel mode: light minutes, unit doesn't advance, streak kept. Study across midnight (before 04:00) counts as one day and resumes.
+- Streak with goal 4 and 5; after a break shows best streak + study weeks, never 0.
+- Traps: correct model answers and alternatives never flagged; one trap per attempt; no all-red diff. Model shown first → Again, 0 points.
+- Offline: release a new VERSION while offline, reload — content still there. Test at 320px and with iPhone text size 150–200%.

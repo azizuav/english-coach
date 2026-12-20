@@ -69,10 +69,17 @@ export function toast(message) {
   const above = actions ? Math.max(0, window.innerHeight - actions.getBoundingClientRect().top) : 0;
   el.style.setProperty('--toast-above', `${above}px`);
   el.textContent = message;
+  el.dataset.hash = location.hash; // belongs to this screen only
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
+/** Called on every route render: a toast from another screen disappears at once. */
+export function clearStaleToast() {
+  const el = document.querySelector('.toast.show');
+  if (el && el.dataset.hash !== location.hash) el.classList.remove('show');
+}
+
 export const formatDate = (iso) =>
-  iso ? new Date(iso).toLocaleDateString('ar-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) : 'أبداً';
+  new Date(iso).toLocaleDateString('ar-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });

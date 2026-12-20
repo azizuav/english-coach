@@ -7,14 +7,18 @@ import { dateKey, weekDays, daysThisWeek, weekStreak, welcomeBack, emptyStats, W
 import { backupDue } from '../backup.js';
 
 const DAY_NAMES = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+const DAY_LETTERS = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س']; // shown when the row is narrow or text is large
 
 function weekRow(history, today) {
   return h('ol', { class: 'week', 'aria-label': 'أيام هذا الأسبوع' }, weekDays(today).map((k) => {
     const done = Boolean(history[k]);
     const cls = ['day', done && 'done', k === today && 'today'].filter(Boolean).join(' ');
-    const name = DAY_NAMES[new Date(`${k}T12:00`).getDay()];
+    const day = new Date(`${k}T12:00`).getDay();
+    const name = DAY_NAMES[day];
     return h('li', { class: cls, 'aria-label': `${name}${done ? ' — درست' : ''}` },
-      h('span', { class: 'dot', 'aria-hidden': 'true' }), h('span', { class: 'day-name' }, name));
+      h('span', { class: 'dot', 'aria-hidden': 'true' }),
+      h('span', { class: 'day-name', 'aria-hidden': 'true' },
+        h('span', { class: 'day-long' }, name), h('span', { class: 'day-short' }, DAY_LETTERS[day])));
   }));
 }
 
@@ -42,7 +46,7 @@ function notices(stats, meta, today) {
   }
   if (!meta.deviceCheck?.spoke && !meta.deviceCheck?.dictation) {
     out.push(h('div', { class: 'card notice' },
-      h('p', {}, 'قبل ما نبني الاستماع: جرّب صوت الآيفون ومايك الكيبورد (3 دقايق، مرة وحدة).'),
+      h('p', {}, 'جرّب صوت الآيفون ومايك الكيبورد (3 دقايق، مرة وحدة) — تعرف إذا تقدر تسمع النطق وتجاوب بصوتك بدون نت.'),
       h('a', { class: 'btn', href: '#/speech' }, 'جرّب الصوت والمايك')));
   }
   return out;

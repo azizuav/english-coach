@@ -9,6 +9,12 @@ import { cuePicker } from './cue-picker.js';
 import { importControl } from './import-backup.js';
 
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+// iOS keeps a Home Screen app's storage apart from Safari's, so progress made in Safari is lost
+// after installing. Until the learner chooses to continue in the browser (this visit only), ask to install first.
+let browserChosen = false;
+const needsInstall = () => isIOS() && !isStandalone() && !browserChosen;
 
 const goStep = async (step) => { await saveProfile({ onboardingStep: step }); go('/onboarding'); };
 
@@ -17,6 +23,23 @@ async function restored() {
   const profile = await getProfile();
   if (!profile.onboardedAt) await saveProfile({ onboardedAt: new Date().toISOString() });
   go('/');
+}
+
+function installStep() {
+  return screen({
+    title: 'ثبّت التطبيق أول',
+    body: [
+      h('div', { class: 'card notice' },
+        h('h2', {}, 'ثبّت التطبيق أول عشان ما يضيع تقدّمك'),
+        h('p', { class: 'muted small' }, 'الآيفون يحفظ بيانات التطبيق المثبّت بعيد عن Safari، فاللي تسويه هنا ما ينتقل للأيقونة.'),
+        h('ol', { class: 'steps' },
+          h('li', {}, 'اضغط زر «مشاركة» في Safari (المربع اللي فيه سهم).'),
+          h('li', {}, 'اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».'),
+          h('li', {}, 'افتح التطبيق من الأيقونة الجديدة وكمّل من هناك.'))),
+    ],
+    actions: [h('button', { class: 'btn link block', onclick: () => { browserChosen = true; go('/onboarding'); } },
+      'أكمل في المتصفح')],
+  });
 }
 
 function minutesStep(profile) {
@@ -85,7 +108,7 @@ function doneStep() {
       h('div', { class: 'card' },
         h('h2', {}, 'اختبار المستوى قريباً'),
         h('p', {}, 'اختبار تحديد المستوى (~10 دقائق) ينزل في تحديث قادم، وبعده يبدأ درسك اليومي من مستواك.')),
-      h('p', {}, 'الحين جرّب صوت الآيفون ومايك الكيبورد — هذي التجربة تحدد كيف نبني حصة الاستماع.'),
+      h('p', {}, 'الحين جرّب صوت الآيفون ومايك الكيبورد (3 دقايق) — تعرف إذا تقدر تسمع النطق وتجاوب بصوتك بدون نت.'),
     ],
     actions: [
       h('button', { class: 'btn primary block', onclick: () => finish('/speech') }, 'جرّب الصوت والمايك'),
@@ -99,5 +122,6 @@ const STEPS = [minutesStep, cueStep, reminderStep, doneStep];
 export async function onboardingScreen() {
   const profile = await getProfile();
   const step = STEPS[profile.onboardingStep ?? 0] ?? minutesStep;
+  if (step === minutesStep && needsInstall()) return installStep();
   return step(profile);
 }

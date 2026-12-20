@@ -24,3 +24,6 @@ Start with a verdict: `PASS`, `PASS WITH FIXES` or `FAIL`. Then a table: id · p
 
 ## Extra checks from the expert debate
 - Encounter coverage per chunk (≥4 reviews + ≥3 later uses, by item id); chunks have `variants[]`; segments have `predict_ar`; 2–3 `soundFocus` sentences per story; consolidation units add no new chunks; placement grammar items carry `unitId`.
+
+## Extra checks from debate 2
+- Reply mix (6/1/1/1/1), message length per level, `selfCheck_ar` ≤4 lines, ≥2 job situations, 1 anchor; every reply has 1–3 `trapIds`; `check-traps.mjs` passes (no trap hits a model/alternative); `variants` contain no wrong forms; tips don't pre-teach grammar; story recycles ≥5 unit + ≥5 earlier chunks.

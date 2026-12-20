@@ -38,3 +38,10 @@ Before writing, read: `CLAUDE.md`, `PLAN.md` (§3 curriculum, §7 data model), `
 - Every 3–4 units the brief may ask for a consolidation unit (`type: "review"`): mixed replies that contrast competing patterns; no new chunks.
 - Placement grammar items carry the `unitId` that teaches them; placement replies include anchored example answers per level.
 - The level-tagged outside-listening list lives in `content/listening.json` (only sources verified in docs/SOURCES.md §5).
+
+## Rules from debate 2 (PLAN [ت-n], research/debate2/OUTCOME.md)
+- 10 replies per unit: 6 `short`, 1 `questions`, 1 `retell`, 1 `message` (Bridge 30–40 words, B1 ~60, B2 120–150, C1 ~200, with `selfCheck_ar` ≤4 lines), 1 `voice`. The next unit re-asks the previous unit's message once.
+- ≥2 situations per unit from the learner's job profile (`job: true`); one `anchor: true` reply per unit.
+- Each reply gets 1–3 `trapIds` from `content/traps.json`; ≤3 `localTraps` per unit. `tip_ar` never explains grammar not yet taught. Every trap needs ≥5 `hits` and ≥5 `misses` and must not match any model or alternative (`node scripts/check-traps.mjs`).
+- `variants` = correct forms only; put likely wrong forms in `wrongForms`. Alternatives cover common correct synonyms. Models stay inside the unit's pattern.
+- Stories use ≥5 unit chunks + ≥5 earlier chunks (the retell reply depends on it).

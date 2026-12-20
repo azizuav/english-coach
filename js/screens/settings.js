@@ -36,7 +36,8 @@ function voiceSection(profile) {
  */
 function backupSection(meta) {
   let file = null;
-  const last = h('p', {}, `آخر نسخة: ${formatDate(meta.lastBackupAt)}`);
+  const lastText = (iso) => (iso ? `آخر نسخة: ${formatDate(iso)}` : 'ما أخذت نسخة للحين');
+  const last = h('p', {}, lastText(meta.lastBackupAt));
   const hint = h('span', { class: 'btn-hint' }, 'يجهّز الملف…');
   const saveBtn = h('button', { class: 'btn primary block two-line', disabled: true, onclick: () => onSave(true) },
     h('span', {}, 'احفظ نسخة'), hint);
@@ -48,7 +49,7 @@ function backupSection(meta) {
     const how = await saveBackup(file, { preferShare });
     if (how === 'cancelled') return;
     toast(how === 'shared' ? 'تمت المشاركة' : 'نزل الملف');
-    last.textContent = `آخر نسخة: ${formatDate(new Date().toISOString())}`;
+    last.textContent = lastText(new Date().toISOString());
     refresh();
   }
 
@@ -90,6 +91,9 @@ async function storageSection() {
   return card(h('h2', {}, 'حماية البيانات'), status, ask);
 }
 
+/** Developer tools only with ?dev in the URL (index.html?dev#/settings) or on a local dev server. */
+const isDev = () => new URLSearchParams(location.search).has('dev') || ['localhost', '127.0.0.1'].includes(location.hostname);
+
 async function devSection(onChange) {
   const caches_ = 'caches' in window ? await caches.keys() : [];
   const markToday = async () => {
@@ -118,7 +122,7 @@ export async function settingsScreen() {
       backup.el,
       await storageSection(),
       card(h('h2', {}, 'اختبار المستوى'), soonButton('أعد الاختبار')),
-      await devSection(backup.refresh),
+      isDev() ? await devSection(backup.refresh) : null,
     ],
   });
   if (currentQuery() === 'backup') requestAnimationFrame(() => view.querySelector('#backup')?.scrollIntoView());

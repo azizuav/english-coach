@@ -30,3 +30,13 @@ Read first: `CLAUDE.md`, `PLAN.md` (§5–§10), `docs/STYLE.md` (part B). Only 
 - Do not depend on speechSynthesis word-boundary events; fall back to whole-sentence highlighting.
 - M1 must include a speech/dictation check the user runs on the real iPhone before listening is built.
 - Weekly streak (5+ days/week), "welcome back" after gaps, no hearts/ads/paid items.
+
+## Rules from debate 2 (PLAN [ت-n], research/debate2/OUTCOME.md) — mostly M2
+- Review budget in minutes (`estSec` per card kind); 60-card cap = flashcards only; reply re-tests in the reply step (≤2/day); never show a raw due count.
+- Comeback mode (≥5 days away or backlog > 2× review minutes): order by days-overdue ÷ interval, take what fits, leave the rest due (no due rewriting); overdue recall → interval from real elapsed time, never shorter; new items 1 then 2/day.
+- Ramadan/travel/pause modes (offered via Intl islamic-umalqura, not automatic): light-day minutes, ≤2 new, unit doesn't advance, streak protected. Ship before ~8 Feb 2027.
+- Study day rolls over at 04:00. Streak = fixed 7-day blocks with `weekGoal` 4|5; protected weeks; never show a bare 0 (best streak + studyWeeks).
+- Traps: regex flag `i` only, on normalized text; ≤1 shown per attempt (highlight + tip_ar, no corrected form); spelling traps on typed text only; Arabic script → "switch keyboard". Diff green/grey/amber, ≤2 amber. `scripts/check-traps.mjs` fails a trap that matches any model/alternative.
+- Type-first young cards (first 3 reviews or interval <21 d) with suggested grade (can lower, never raise a miss); model before attempt → Again + 0 points; "excellent" only on attempt 1; checks auto-scored.
+- Record step times from lesson 1 (visible time only, capped) → offer a resized plan after week 1. Learning log in the backup export. Schema v2 migration with defaults; never import `meta.deviceCheck`.
+- Service worker: separate shell cache (per version) and content cache (kept); versioned content file names; page downloads current + next phase with progress; no skipWaiting mid-lesson.

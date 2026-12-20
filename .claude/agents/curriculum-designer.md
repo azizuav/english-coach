@@ -32,3 +32,8 @@ Units planned/changed, coverage numbers, any sequencing conflicts, and which bri
 - Insert a consolidation unit (`type: "review"`, ~4 days) every 3–4 units, contrasting competing patterns.
 - Do not finalise Phase 0 briefs before the Arabic-L1 T1 research (typical mistakes, hard sounds) is in research/notes.
 - Map every placement grammar item to its teaching unit, and level-tag the outside-listening list (graded podcasts with transcripts for Bridge/B1; TED/documentaries from B2).
+
+## Rules from debate 2 (PLAN [ت-n], research/debate2/OUTCOME.md)
+- Plan units in study days (~7–9 at 20 min, 5–6 at 25–30); Bridge review units `r0-a` after 0.3 and `r0-b` after 0.6; units don't advance in Ramadan/travel mode.
+- Each brief lists: the 10-reply mix, job situations (needs the user's 5-line job profile), the anchor reply, which traps start firing in this unit (`fromUnit`), and the message task (rewritten once in the next unit).
+- Placement: 20 typed grammar items (12 Bridge = 2 per unit, 6 B1, 2 B2); 2 typed replies mapped R1 → 0.1/0.2, R2 → 0.3. Define the Bridge phase exam (writing 30–40 words). Content estimate per unit +30%.

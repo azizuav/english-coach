@@ -8,8 +8,21 @@ import { MINUTE_OPTIONS } from './profile.js';
 export const APP_ID = 'english-coach';
 export const BACKUP_EVERY_DAYS = 7;
 
+/** Sets meta.lastBackupAt in a stores dump (the backup being made, or the file's export time). */
+const withLastBackup = (stores, at) =>
+  ({ ...stores, meta: (stores.meta ?? []).map((m) => (m.id === 'main' ? { ...m, lastBackupAt: at } : m)) });
+
+/** The file already records itself as the latest backup, so a restore doesn't ask for a new one at once. */
 export function buildExport(stores, now = new Date()) {
-  return { app: APP_ID, schemaVersion: SCHEMA_VERSION, exportedAt: now.toISOString(), stores };
+  const exportedAt = now.toISOString();
+  return { app: APP_ID, schemaVersion: SCHEMA_VERSION, exportedAt, stores: withLastBackup(stores, exportedAt) };
+}
+
+/** Older files have lastBackupAt null: count the file itself as the last backup. */
+export function fillLastBackup(dump, exportedAt) {
+  const meta = dump.stores.meta?.find((m) => m.id === 'main');
+  if (!meta || meta.lastBackupAt || !isStr(exportedAt) || Number.isNaN(Date.parse(exportedAt))) return dump;
+  return { ...dump, stores: withLastBackup(dump.stores, exportedAt) };
 }
 
 export function backupFileName(now = new Date()) {
@@ -76,7 +89,7 @@ export function validateImport(data, currentVersion = SCHEMA_VERSION) {
     const field = badField(name, records);
     if (field) return fail(`الجزء ${name} فيه قيمة غير صالحة (${field}). ما تغيّر شي في تقدّمك.`);
   }
-  return { ok: true, dump };
+  return { ok: true, dump: fillLastBackup(dump, data.exportedAt) };
 }
 
 /** True when the last backup (or install, if never backed up) is older than 7 days. */

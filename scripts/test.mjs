@@ -7,7 +7,8 @@ import {
   welcomeBack, emptyStats, markStudied,
 } from '../js/stats.js';
 import { MIGRATIONS, STORES, SCHEMA_VERSION, runMigrations, migrateDump } from '../js/db.js';
-import { buildExport, validateImport, backupDue, backupFileName } from '../js/backup.js';
+import { buildExport, validateImport, backupDue, backupFileName, fillLastBackup } from '../js/backup.js';
+import { formatTime, cueLabel } from '../js/profile.js';
 import { voicesFor, englishVoices, findVoice, usableAccent } from '../js/speech.js';
 
 const days = (...keys) => Object.fromEntries(keys.map((k) => [k, { minutes: 20 }]));
@@ -193,6 +194,28 @@ test('weekly backup prompt', () => {
   assert.equal(backupDue({}, now), false);
 });
 
+test('export stamps lastBackupAt with its own export time', () => {
+  const file = buildExport(goodStores(), new Date('2026-12-19T10:00:00Z'));
+  assert.equal(file.stores.meta[0].lastBackupAt, '2026-12-19T10:00:00.000Z');
+  assert.equal(file.stores.meta[0].createdAt, '2026-12-01T00:00:00.000Z');
+  const r = validateImport(JSON.parse(JSON.stringify(file)));
+  assert.equal(r.dump.stores.meta[0].lastBackupAt, '2026-12-19T10:00:00.000Z');
+});
+
+test('import of an old file without lastBackupAt uses the file exportedAt', () => {
+  const file = { ...buildExport(goodStores(), new Date('2026-12-19T10:00:00Z')) };
+  file.stores = { ...file.stores, meta: [{ id: 'main', createdAt: '2026-12-01T00:00:00.000Z', lastBackupAt: null }] };
+  assert.equal(validateImport(file).dump.stores.meta[0].lastBackupAt, '2026-12-19T10:00:00.000Z');
+  const noField = { ...file, stores: { ...file.stores, meta: [{ id: 'main' }] } };
+  assert.equal(validateImport(noField).dump.stores.meta[0].lastBackupAt, '2026-12-19T10:00:00.000Z');
+  // An existing value is kept; a bad exportedAt changes nothing.
+  const kept = { stores: { meta: [{ id: 'main', lastBackupAt: '2026-12-10T00:00:00.000Z' }] } };
+  assert.equal(fillLastBackup(kept, '2026-12-19T10:00:00.000Z'), kept);
+  const bad = { stores: { meta: [{ id: 'main', lastBackupAt: null }] } };
+  assert.equal(fillLastBackup(bad, 'not a date'), bad);
+  assert.equal(fillLastBackup(bad, undefined), bad);
+});
+
 test('backup file name uses the local date', () => {
   assert.equal(backupFileName(new Date(2026, 11, 19, 23, 30)), 'english-coach-backup-2026-12-19.json');
 });
@@ -236,4 +259,18 @@ test('novelty voices are hidden and enhanced voices come first', async () => {
   assert.equal(pickVoice(voices, null, 'en-US').name, 'Ava (Enhanced)');
   assert.equal(pickVoice(voices, { voiceURI: 'z', name: 'Zarvox' }, 'en-US').name, 'Ava (Enhanced)');
   assert.equal(pickVoice(voices, { voiceURI: 'com.apple.voice.compact.en-US.Samantha' }, 'en-US').name, 'Samantha');
+});
+
+// ---- Time format ---------------------------------------------------------
+
+test('formatTime: Arabic 12-hour with ص/م', () => {
+  assert.equal(formatTime('21:00'), '9:00 م');
+  assert.equal(formatTime('09:30'), '9:30 ص');
+  assert.equal(formatTime('00:05'), '12:05 ص');
+  assert.equal(formatTime('12:00'), '12:00 م');
+  assert.equal(formatTime('23:59'), '11:59 م');
+  assert.equal(formatTime(''), '');
+  assert.equal(formatTime(undefined), '');
+  assert.equal(cueLabel({ kind: 'custom', time: '21:00' }), 'الساعة 9:00 م');
+  assert.equal(cueLabel({ kind: 'isha' }), 'بعد العشاء');
 });

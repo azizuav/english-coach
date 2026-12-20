@@ -46,13 +46,13 @@ Full plan: `PLAN.md`. Do not start a milestone the user has not approved.
 - Arabic translations: clear and natural, Gulf-friendly but understandable to any Arabic reader.
 
 ## Learning engine (decided)
-- Spaced repetition, Anki-style (simplified SM-2): grades Again/Hard/Good/Easy; missed items and weak replies return more often; daily review cap; when due reviews exceed it, new items pause — never shorten intervals. New items ≤5/day at 20 min, ≤8 at 25–30; own sentence for new chunks. Encounters = retrieval/production only (target ≥4 reviews + ≥3 later uses, script-checked, never a learner gate).
+- Spaced repetition, Anki-style (simplified SM-2): grades Again/Hard/Good/Easy; missed items and weak replies return more often; review budgeted in minutes, never show a due count; comeback mode after gaps and Ramadan/travel mode (debate 2) — never shorten intervals. New items ≤5/day at 20 min, ≤8 at 25–30; own sentence for new chunks. Encounters = retrieval/production only (target ≥4 reviews + ≥3 later uses, script-checked, never a learner gate).
 - Placement test ~10 min, 3 parts: vocabulary size (yes/no with pseudowords), adaptive grammar gap-fill, reply-to-situation. Objective items set the level; self-rating (with anchored examples) is secondary. Output e.g. "comprehension B1, speaking A2, start at unit X". Start from the **production** level.
-- Daily lesson built from a proportional time budget (20 / 25 recommended / 30, learner chooses, with an honest time estimate for each): review → new + own sentence → pattern → listening (predict → listen → check → re-listen, 1-min unscored pronunciation) → reply. Light day ≈12 min (review + 2 replies). Resume anywhere. Unit check = soft gate on day 3 of the next unit (<60% → strengthen day); phase exam = gate with retake after 3 days.
+- Daily lesson built from a proportional time budget (20 / 25 recommended / 30, learner chooses, with an honest time estimate for each): review → new + own sentence → pattern → listening (predict → listen → check → re-listen, 1-min unscored pronunciation) → reply. Light day ≈12 min (review + 2 replies). Resume anywhere. Unit check = soft gate on day 3 of the next unit (<60% → "يوم تثبيت"); phase exam = gate with retake after 3 days.
 
 ## Motivation (decided)
-- Penalty-free: weekly streak (5+ study days, light day counts), "welcome back" after gaps, no hearts/ads/gems/leagues/paid items. Level bar and time estimate only from objective delayed checks; monthly "then vs now" screen. Never score pronunciation from keyboard dictation.
-- Full decision record: `research/debate/OUTCOME.md` (PLAN.md marks them [ق-n]).
+- Penalty-free: weekly streak (goal 4 or 5 days, light day counts, Ramadan/travel weeks protected, never show 0), "welcome back" after gaps, no hearts/ads/gems/leagues/paid items. Level bar and time estimate only from objective delayed checks; monthly "then vs now" screen. Never score pronunciation from keyboard dictation.
+- Full decision record: `research/debate/OUTCOME.md` [ق-n] and `research/debate2/OUTCOME.md` [ت-n] (error traps, typed placement, comeback mode, reply formats, type-first cards, offline content cache).
 
 ## Working rules
 - Keep code small and readable; one JS module per concern (db, srs, lesson, listen, reply, placement, speech, stats).

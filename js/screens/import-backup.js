@@ -17,8 +17,8 @@ export function importControl({ label, cls = 'btn block', onDone }) {
     if (!result.ok) { alert(result.error); return; }
     if (!confirm('الاستيراد يستبدل كل تقدّمك الحالي بالنسخة اللي اخترتها. تكمل؟')) return;
     await restoreBackup(result.dump);
-    toast('رجعت النسخة الاحتياطية');
-    onDone();
+    await onDone();
+    toast('رجعت النسخة الاحتياطية'); // after navigating, so it shows on the next screen
   });
   return h('label', { class: cls }, label, input); // the label opens the hidden picker
 }

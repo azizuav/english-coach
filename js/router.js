@@ -1,6 +1,8 @@
 // Hash router: '#/settings' → routes['/settings']. Unknown routes fall back to '/'.
 // A route is an async function () => HTMLElement.
 
+import { clearStaleToast } from './ui.js';
+
 // '#/settings?backup' → path '/settings', query 'backup'.
 const hashParts = () => location.hash.replace(/^#/, '').split('?');
 export const currentPath = () => hashParts()[0] || '/';
@@ -19,6 +21,7 @@ export function startRouter(routes, mount) {
     const view = await route();
     if (id !== renderId) return; // a newer navigation started while we were rendering
     mount.replaceChildren(view);
+    clearStaleToast();
     window.scrollTo(0, 0);
     view.querySelector('h1')?.focus({ preventScroll: true });
   }

@@ -11,7 +11,7 @@
 | 1c | نقاش الخبراء الأربعة على التوصيات (جولتين) | 4 وكلاء | done | 2026-12-19 | `research/debate/OUTCOME.md` | طُبّقت على PLAN.md والوكلاء و CLAUDE.md (2026-12-19) |
 | 1 | التحقق من المصادر + أبحاث أخطاء المتكلمين بالعربي | source-researcher | done | 2026-12-20 | `research/notes/sources-verification.md`, `arabic-l1-errors.md` | EVP رابط معطّل؛ VOA للأرشيف فقط، ELLLO البديل الأساسي A2+/B1؛ ساعات Cambridge متراكمة (الجدول سليم) |
 | 2 | خريطة المنهج | curriculum-designer | todo | | `curriculum/SYLLABUS.md` | بعد المرحلة 1 + موافقة المستخدم على الترتيب |
-| M1 | هيكل PWA + تثبيت + أوفلاين + تخزين بإصدار + نسخ احتياطي + أول تشغيل + فحص صوت الآيفون | pwa-builder | built, testing | 2026-12-20 | الكود (commit 69dfd35)، 14 اختبار ناجح | app-tester ← نشر GitHub Pages ← تجربة الآيفون |
+| M1 | هيكل PWA + تثبيت + أوفلاين + تخزين بإصدار + نسخ احتياطي + أول تشغيل + فحص صوت الآيفون | pwa-builder | live, awaiting iPhone test | 2026-12-20 | https://azizuav.github.io/english-coach/ (18 اختبار ناجح، المختبر PASS) | المستخدم يثبّته على الآيفون ويشغّل فحص الصوت ويرسل الملخص |
 
 ## قرارات معلّقة عند المستخدم
 - الدقائق اليومية: 20 أو 25 (موصى به).
@@ -19,5 +19,5 @@
 - ✅ وافق المستخدم على الخطة 2026-12-19.
 - لهجة النطق (افتراضي أمريكية).
 - ✅ git مضبوط (إيميل GitHub المخفي).
-- إنشاء مستودع عام على GitHub ونشر Pages.
+- ✅ المستودع github.com/azizuav/english-coach (عام) + GitHub Pages مفعّل 2026-12-20.
 - أسئلة الباحث: استبدال 3 روابط قديمة، إضافة Oxford Phrase List / OPAL.

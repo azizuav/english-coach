@@ -20,6 +20,12 @@ export function voicesFor(voices, accent) {
     .sort((a, b) => Number(b.localService) - Number(a.localService) || a.name.localeCompare(b.name));
 }
 
+/** The accent to actually use: British falls back to American when the device has no en-GB voice. */
+export function usableAccent(voices, accent) {
+  if (!voices.length || voicesFor(voices, accent).length) return accent;
+  return 'en-US';
+}
+
 export function englishVoices(voices) {
   return voices.filter((v) => normLang(v.lang).toLowerCase().startsWith('en'));
 }

@@ -1,6 +1,6 @@
 // Home: this week's study days, today's goal ring, start buttons (lesson comes in M2).
 
-import { h, screen, card } from '../ui.js';
+import { h, en, screen, card, soonButton } from '../ui.js';
 import { getMain } from '../db.js';
 import { getProfile, cueLabel } from '../profile.js';
 import { dateKey, weekDays, daysThisWeek, weekStreak, welcomeBack, emptyStats, WEEK_GOAL } from '../stats.js';
@@ -48,9 +48,6 @@ function notices(stats, meta, today) {
   return out;
 }
 
-const soonButton = (label, cls) =>
-  h('button', { class: `btn block ${cls}`, disabled: true }, label, h('span', { class: 'soon' }, 'قريباً'));
-
 export async function homeScreen() {
   const [profile, stats, meta] = await Promise.all([getProfile(), getMain('stats', emptyStats()), getMain('meta')]);
   if (!profile.onboardedAt) {
@@ -63,7 +60,7 @@ export async function homeScreen() {
   const streak = weekStreak(history, today);
 
   return screen({
-    title: 'English Coach',
+    title: en('English Coach'),
     settings: true,
     body: [
       ...notices(stats, meta, today),

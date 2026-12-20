@@ -4,7 +4,7 @@
 import { h, en, screen, card, choiceList, toast } from '../ui.js';
 import { getMain, patchMain } from '../db.js';
 import { getProfile, saveProfile } from '../profile.js';
-import { supported, loadVoices, englishVoices, voicesFor, findVoice, speak, voiceInfo, ACCENTS, RATES } from '../speech.js';
+import { supported, loadVoices, englishVoices, voicesFor, usableAccent, findVoice, speak, voiceInfo, ACCENTS, RATES } from '../speech.js';
 
 const SENTENCE = 'I need to make a decision by Friday.';
 
@@ -61,7 +61,7 @@ function sentenceView() {
   };
 }
 
-function voicePart(profile, onReport) {
+function voicePart(profile, check, onReport) {
   if (!supported()) {
     saveCheck({ speechSupported: false }).then(onReport);
     return card(h('h2', {}, 'صوت الآيفون'), h('p', {}, 'المتصفح هذا ما يدعم النطق (speechSynthesis).'));
@@ -70,10 +70,14 @@ function voicePart(profile, onReport) {
   const status = h('p', { class: 'muted' }, 'يحمّل الأصوات…');
   const select = h('select', { class: 'select', dir: 'ltr', 'aria-label': 'الصوت' });
   const result = h('p', { class: 'muted' });
+  const noBritish = h('p', { class: 'card notice small', role: 'status', hidden: true },
+    'ما فيه صوت بريطاني على هذا الجهاز، بنستخدم الأمريكي.');
   const sentence = sentenceView();
+  const accent = () => usableAccent(state.voices, state.accent);
 
   function fillSelect() {
-    const list = voicesFor(state.voices, state.accent);
+    noBritish.hidden = accent() === state.accent;
+    const list = voicesFor(state.voices, accent());
     select.replaceChildren(h('option', { value: '' }, 'Default'),
       ...list.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === state.voice?.voiceURI },
         `${v.name}${v.localService ? '' : ' (online)'}`)));
@@ -106,7 +110,7 @@ function voicePart(profile, onReport) {
       onReport(await saveCheck({ spoke: true, ended, boundaryEvents: boundaryCount > 0, boundaryCount,
         voice: voice ? voiceInfo(voice) : null, rate: state.rate }));
     };
-    speak(SENTENCE, { voice, lang: state.accent, rate: state.rate }, {
+    speak(SENTENCE, { voice, lang: accent(), rate: state.rate }, {
       onStart: () => sentence.sentenceOn(true),
       onBoundary: (i) => { boundaryCount++; sentence.word(i); },
       onEnd: () => finish(true),
@@ -114,7 +118,16 @@ function voicePart(profile, onReport) {
     });
   }
 
-  const heard = (yes) => async () => { onReport(await saveCheck({ heard: yes })); toast('انحفظ'); };
+  const heardYes = h('button', { class: 'btn', 'aria-pressed': String(check?.heard === true) }, 'سمعته');
+  const heardNo = h('button', { class: 'btn', 'aria-pressed': String(check?.heard === false) }, 'ما سمعت شي');
+  const heard = (yes) => async () => {
+    heardYes.setAttribute('aria-pressed', String(yes));
+    heardNo.setAttribute('aria-pressed', String(!yes));
+    onReport(await saveCheck({ heard: yes }));
+    toast('انحفظ');
+  };
+  heardYes.addEventListener('click', heard(true));
+  heardNo.addEventListener('click', heard(false));
 
   return card(
     h('h2', {}, 'صوت الآيفون'),
@@ -122,15 +135,14 @@ function voicePart(profile, onReport) {
     h('p', { class: 'label' }, 'اللهجة'),
     choiceList('accent', Object.entries(ACCENTS).map(([value, label]) => ({ value, label: `${label} (${value})` })),
       state.accent, async (a) => { state.accent = a; state.voice = null; fillSelect(); await saveProfile({ accent: a, voice: null }); }),
+    noBritish,
     h('label', { class: 'label' }, 'الصوت', select),
     h('p', { class: 'label' }, 'السرعة'),
     choiceList('rate', RATES, state.rate, async (r) => { state.rate = r; await saveProfile({ rate: r }); }),
     sentence.el,
     h('button', { class: 'btn primary block', onclick: listen }, 'اسمع'),
     result,
-    h('div', { class: 'row' },
-      h('button', { class: 'btn', onclick: heard(true) }, 'سمعته'),
-      h('button', { class: 'btn', onclick: heard(false) }, 'ما سمعت شي')),
+    h('div', { class: 'row' }, heardYes, heardNo),
     h('p', { class: 'muted small' },
       'ما سمعت شي؟ تأكد إن الآيفون مو على الصامت (المفتاح على جنب الجوال، أو زر الإجراء ومركز التحكم في الأجهزة الأحدث) وارفع الصوت. Safari يكتم النطق في الوضع الصامت.'));
 }
@@ -186,7 +198,7 @@ export async function speechCheckScreen() {
     back: '#/',
     body: [
       h('p', {}, 'جرّبها على الآيفون نفسه. النتيجة تحدد كيف نبني حصة الاستماع.'),
-      voicePart(profile, summary.update),
+      voicePart(profile, meta.deviceCheck, summary.update),
       dictationPart(meta.deviceCheck, summary.update),
       summary.el,
     ],

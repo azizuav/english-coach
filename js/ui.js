@@ -16,6 +16,10 @@ export function h(tag, attrs = {}, ...children) {
 /** English text inside Arabic UI. */
 export const en = (text, cls) => h('span', { dir: 'ltr', lang: 'en', class: cls }, text);
 
+/** Arabic text with Latin runs (B1, en-US, Safari…) wrapped as English so RTL order stays right. */
+export const mixed = (text) =>
+  String(text).split(/([A-Za-z][\w.-]*(?: [A-Za-z][\w.-]*)*)/).map((part, i) => (i % 2 ? en(part) : part));
+
 const ICONS = {
   back: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   gear: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="butt"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></g><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
@@ -43,11 +47,15 @@ export function choiceList(name, options, selected, onChange) {
     const input = h('input', { type: 'radio', name, value: String(o.value), checked: String(o.value) === String(selected) });
     input.addEventListener('change', () => onChange(o.value));
     return h('label', { class: 'choice' }, input,
-      h('span', { class: 'choice-main' }, h('span', { class: 'choice-label' }, o.label),
+      h('span', { class: 'choice-main' }, h('span', { class: 'choice-label' }, mixed(o.label)),
         o.badge ? h('span', { class: 'badge' }, o.badge) : null),
-      o.sub ? h('span', { class: 'choice-sub' }, o.sub) : null);
+      o.sub ? h('span', { class: 'choice-sub' }, mixed(o.sub)) : null);
   }));
 }
+
+/** A disabled button for a feature that comes later, with a readable "قريباً" badge. */
+export const soonButton = (label, cls = '') =>
+  h('button', { class: `btn block soon-btn ${cls}`, disabled: true }, label, h('span', { class: 'soon' }, 'قريباً'));
 
 let toastTimer;
 export function toast(message) {
@@ -56,6 +64,10 @@ export function toast(message) {
     el = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite' });
     document.body.append(el);
   }
+  // Sit just above the bottom action buttons when the screen has them.
+  const actions = document.querySelector('.actions');
+  const above = actions ? Math.max(0, window.innerHeight - actions.getBoundingClientRect().top) : 0;
+  el.style.setProperty('--toast-above', `${above}px`);
   el.textContent = message;
   el.classList.add('show');
   clearTimeout(toastTimer);

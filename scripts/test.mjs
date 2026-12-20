@@ -8,7 +8,7 @@ import {
 } from '../js/stats.js';
 import { MIGRATIONS, STORES, SCHEMA_VERSION, runMigrations, migrateDump } from '../js/db.js';
 import { buildExport, validateImport, backupDue, backupFileName } from '../js/backup.js';
-import { voicesFor, englishVoices, findVoice } from '../js/speech.js';
+import { voicesFor, englishVoices, findVoice, usableAccent } from '../js/speech.js';
 
 const days = (...keys) => Object.fromEntries(keys.map((k) => [k, { minutes: 20 }]));
 
@@ -116,6 +116,10 @@ const goodStores = () => ({
   profile: [{ id: 'main', dailyMinutes: 25 }],
   stats: [{ id: 'main', history: {} }],
   session: [],
+  cards: [],
+  attempts: [],
+  listens: [],
+  checks: [],
 });
 
 test('export round-trips through validation', () => {
@@ -140,12 +144,44 @@ test('import rejects bad files with an Arabic reason', () => {
     { ...base, stores: { ...base.stores, hacks: [] } },
     { ...base, stores: { ...base.stores, profile: {} } },
     { ...base, stores: { ...base.stores, session: [{ step: 1 }] } }, // missing key 'date'
+    { ...base, stores: { ...base.stores, stats: [{ id: 'main', totalDays: '3' }] } },
+    { ...base, stores: { ...base.stores, stats: [{ id: 'main', history: [] }] } },
+    { ...base, stores: { ...base.stores, meta: [{ id: 'main', lastBackupAt: 5 }] } },
   ];
   for (const c of cases) {
     const r = validateImport(c);
     assert.equal(r.ok, false, JSON.stringify(c)?.slice(0, 80));
     assert.match(r.error, /[\u0600-\u06FF]/);
   }
+});
+
+test('import rejects a file missing the stats store', () => {
+  const { stats, ...rest } = goodStores();
+  const r = validateImport(buildExport(rest));
+  assert.equal(r.ok, false);
+  assert.match(r.error, /stats/);
+  assert.match(r.error, /[\u0600-\u06FF]/);
+});
+
+test('import rejects dailyMinutes "abc" but accepts 20/25/30 or missing', () => {
+  const withMinutes = (m) => buildExport({ ...goodStores(), profile: [{ id: 'main', dailyMinutes: m }] });
+  const r = validateImport(withMinutes('abc'));
+  assert.equal(r.ok, false);
+  assert.match(r.error, /dailyMinutes/);
+  assert.equal(validateImport(withMinutes(17)).ok, false);
+  for (const m of [20, 25, 30]) assert.equal(validateImport(withMinutes(m)).ok, true);
+  assert.equal(validateImport(buildExport({ ...goodStores(), profile: [{ id: 'main' }] })).ok, true);
+});
+
+test('import accepts a real-looking full export', () => {
+  const stores = {
+    ...goodStores(),
+    meta: [{ id: 'main', schemaVersion: 1, createdAt: '2026-12-01T00:00:00.000Z', lastBackupAt: null, deviceCheck: null }],
+    profile: [{ id: 'main', dailyMinutes: 20, cueTime: { kind: 'isha' }, accent: 'en-GB', voice: null, rate: 0.9,
+      onboardingStep: 3, onboardedAt: '2026-12-01T00:00:00.000Z' }],
+    stats: [markStudied(emptyStats(), '2026-12-19', { minutes: 12, light: true })],
+  };
+  assert.equal(validateImport(JSON.parse(JSON.stringify(buildExport(stores)))).ok, true);
 });
 
 test('weekly backup prompt', () => {
@@ -175,4 +211,12 @@ test('voice filtering and lookup', () => {
   assert.equal(findVoice(voices, { voiceURI: 'd' }).name, 'Daniel');
   assert.equal(findVoice(voices, { voiceURI: 'x', name: 'Samantha' }).name, 'Samantha');
   assert.equal(findVoice(voices, null), null);
+});
+
+test('British accent falls back to American only when no en-GB voice exists', () => {
+  const us = [{ name: 'Samantha', lang: 'en-US', voiceURI: 's', localService: true }];
+  assert.equal(usableAccent(us, 'en-GB'), 'en-US');
+  assert.equal(usableAccent([...us, { name: 'Daniel', lang: 'en-GB', voiceURI: 'd', localService: true }], 'en-GB'), 'en-GB');
+  assert.equal(usableAccent([], 'en-GB'), 'en-GB'); // voices not loaded yet: no notice
+  assert.equal(usableAccent(us, 'en-US'), 'en-US');
 });

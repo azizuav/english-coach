@@ -3,6 +3,7 @@
 
 import { dateKey } from './stats.js';
 import { SCHEMA_VERSION, STORES, migrateDump, dumpAll, replaceAll, patchMain, initMeta } from './db.js';
+import { MINUTE_OPTIONS } from './profile.js';
 
 export const APP_ID = 'english-coach';
 export const BACKUP_EVERY_DAYS = 7;
@@ -15,27 +16,67 @@ export function backupFileName(now = new Date()) {
   return `english-coach-backup-${dateKey(now)}.json`;
 }
 
+const isStr = (v) => typeof v === 'string';
+const isObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+const isCount = (v) => Number.isInteger(v) && v >= 0;
+const isDay = (v) => isStr(v) && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const isHistory = (v) => isObj(v) && Object.entries(v).every(([k, day]) => isDay(k) && isObj(day));
+const opt = (test) => (v) => v === undefined || test(v);      // field may be missing
+const nullable = (test) => (v) => v == null || test(v);       // field may be missing or null
+
+/** Key fields checked per store (PLAN §7). Unlisted fields are kept as they are. */
+const FIELDS = {
+  meta: { schemaVersion: opt(Number.isInteger), createdAt: nullable(isStr), lastBackupAt: nullable(isStr),
+    deviceCheck: nullable(isObj) },
+  profile: { dailyMinutes: opt((v) => MINUTE_OPTIONS.some((o) => o.value === v)), cueTime: nullable(isObj),
+    accent: opt(isStr), voice: nullable(isObj), rate: opt(Number.isFinite), onboardingStep: opt(isCount),
+    onboardedAt: nullable(isStr) },
+  stats: { weekStreak: opt(isCount), bestWeekStreak: opt(isCount), daysThisWeek: opt(isCount),
+    totalDays: opt(isCount), points: opt(Number.isFinite), lastStudyDate: nullable(isDay), history: opt(isHistory) },
+  session: { date: isDay },
+};
+
+/** Name of the first bad field in a store's records, or null. */
+function badField(name, records) {
+  for (const r of records) {
+    const bad = Object.entries(FIELDS[name] ?? {}).find(([field, ok]) => !ok(r[field]));
+    if (bad) return bad[0];
+  }
+  return null;
+}
+
 /**
  * Checks a parsed export file. Returns { ok: true, dump } with the dump migrated to the
- * current schema, or { ok: false, error } with an Arabic message.
+ * current schema, or { ok: false, error } with an Arabic message. Every store of the
+ * current schema must be present, so a cut or corrupted file never wipes progress.
  */
 export function validateImport(data, currentVersion = SCHEMA_VERSION) {
   const fail = (error) => ({ ok: false, error });
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return fail('الملف مو نسخة احتياطية صالحة.');
+  if (!isObj(data)) return fail('الملف مو نسخة احتياطية صالحة.');
   if (data.app !== APP_ID) return fail('هذا الملف مو من English Coach.');
   const v = data.schemaVersion;
   if (!Number.isInteger(v) || v < 1) return fail('رقم إصدار البيانات في الملف غير صالح.');
   if (v > currentVersion) return fail('النسخة من إصدار أحدث للتطبيق. حدّث التطبيق ثم جرّب.');
-  if (!data.stores || typeof data.stores !== 'object') return fail('الملف ناقص: ما فيه بيانات.');
+  if (!isObj(data.stores)) return fail('الملف ناقص: ما فيه بيانات.');
   for (const [name, records] of Object.entries(data.stores)) {
     const keyPath = STORES[name];
     if (!keyPath) return fail(`الملف فيه جزء غير معروف: ${name}`);
     if (!Array.isArray(records)) return fail(`الجزء ${name} تالف.`);
-    if (records.some((r) => !r || typeof r !== 'object' || r[keyPath] == null)) {
-      return fail(`الجزء ${name} فيه سجلات تالفة.`);
-    }
+    if (records.some((r) => !isObj(r) || r[keyPath] == null)) return fail(`الجزء ${name} فيه سجلات تالفة.`);
   }
-  return { ok: true, dump: migrateDump(data) };
+  let dump;
+  try {
+    dump = migrateDump(data);
+  } catch {
+    return fail('ما قدرنا نحدّث بيانات النسخة القديمة. الملف يمكن تالف.');
+  }
+  for (const name of Object.keys(STORES)) {
+    const records = dump.stores[name];
+    if (!Array.isArray(records)) return fail(`الملف ناقص: ما فيه جزء ${name}. ما تغيّر شي في تقدّمك.`);
+    const field = badField(name, records);
+    if (field) return fail(`الجزء ${name} فيه قيمة غير صالحة (${field}). ما تغيّر شي في تقدّمك.`);
+  }
+  return { ok: true, dump };
 }
 
 /** True when the last backup (or install, if never backed up) is older than 7 days. */

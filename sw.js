@@ -1,7 +1,7 @@
 // Service worker: precache the app shell, serve cache-first, drop old caches.
 // Bump VERSION on every release so phones fetch the new files.
 
-const VERSION = 'm1-4';
+const VERSION = 'm1-5';
 const CACHE = `english-coach-${VERSION}`;
 
 const SHELL = [
@@ -22,6 +22,7 @@ const SHELL = [
   './js/screens/settings.js',
   './js/screens/speech-check.js',
   './js/screens/cue-picker.js',
+  './js/screens/import-backup.js',
   './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png',

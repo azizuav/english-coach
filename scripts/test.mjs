@@ -1,0 +1,178 @@
+// Unit tests for the pure modules.  Run: node scripts/test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  dateKey, parseKey, addDays, daysBetween, weekStartKey, weekDays, daysThisWeek, weekStreak,
+  welcomeBack, emptyStats, markStudied,
+} from '../js/stats.js';
+import { MIGRATIONS, STORES, SCHEMA_VERSION, runMigrations, migrateDump } from '../js/db.js';
+import { buildExport, validateImport, backupDue, backupFileName } from '../js/backup.js';
+import { voicesFor, englishVoices, findVoice } from '../js/speech.js';
+
+const days = (...keys) => Object.fromEntries(keys.map((k) => [k, { minutes: 20 }]));
+
+// 2026-12-20 is a Sunday → week 2026-12-20 .. 2026-12-26.
+test('date keys are local and round-trip', () => {
+  assert.equal(dateKey(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
+  assert.equal(dateKey(parseKey('2026-12-19')), '2026-12-19');
+  assert.equal(addDays('2026-12-31', 1), '2027-01-01');
+  assert.equal(addDays('2024-03-01', -1), '2024-02-29');
+  assert.equal(daysBetween('2026-12-19', '2027-01-02'), 14);
+});
+
+test('weeks start on Sunday', () => {
+  assert.equal(weekStartKey('2026-12-19'), '2026-12-13'); // Saturday → previous Sunday
+  assert.equal(weekStartKey('2026-12-20'), '2026-12-20');
+  assert.deepEqual(weekDays('2026-12-23'), [
+    '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26']);
+});
+
+test('daysThisWeek counts only the current week', () => {
+  const h = days('2026-12-19', '2026-12-20', '2026-12-22', '2026-12-26');
+  assert.equal(daysThisWeek(h, '2026-12-23'), 3);
+  assert.equal(daysThisWeek({}, '2026-12-23'), 0);
+  assert.equal(daysThisWeek(undefined, '2026-12-23'), 0);
+});
+
+test('weekStreak: needs 5 days, current week never breaks it', () => {
+  const lastWeek = days('2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17');
+  const twoAgo = days('2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-12');
+  assert.equal(weekStreak({ ...lastWeek, ...twoAgo }, '2026-12-21'), 2); // current week in progress
+  assert.equal(weekStreak({ ...lastWeek, ...twoAgo, ...days('2026-12-20', '2026-12-21', '2026-12-22',
+    '2026-12-23', '2026-12-24') }, '2026-12-24'), 3);
+  assert.equal(weekStreak(twoAgo, '2026-12-21'), 0); // last week missed → streak over
+  const four = days('2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16');
+  assert.equal(weekStreak(four, '2026-12-21'), 0);
+});
+
+test('welcomeBack only after a gap of 3+ days', () => {
+  assert.equal(welcomeBack(null, '2026-12-19'), null);
+  assert.equal(welcomeBack('2026-12-18', '2026-12-19'), null);
+  assert.equal(welcomeBack('2026-12-17', '2026-12-19'), null); // 2 rest days are normal
+  assert.match(welcomeBack('2026-12-16', '2026-12-19'), /حيّاك من جديد/);
+});
+
+test('markStudied records a day once and updates counters', () => {
+  let s = emptyStats();
+  s = markStudied(s, '2026-12-20', { minutes: 12, light: true });
+  s = markStudied(s, '2026-12-20', { minutes: 25 });
+  assert.equal(s.totalDays, 1);
+  assert.equal(s.history['2026-12-20'].minutes, 25);
+  assert.equal(s.history['2026-12-20'].light, true);
+  assert.equal(s.lastStudyDate, '2026-12-20');
+  for (const k of ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24']) s = markStudied(s, k);
+  assert.equal(s.daysThisWeek, 5);
+  assert.equal(s.weekStreak, 1);
+  assert.equal(s.bestWeekStreak, 1);
+});
+
+// ---- Migrations ---------------------------------------------------------
+
+function fakeStore() {
+  const stores = {};
+  return {
+    stores,
+    createStore(name, keyPath) {
+      assert.ok(!stores[name], `store ${name} created twice`);
+      stores[name] = { keyPath, indexes: {} };
+    },
+    createIndex(store, name, keyPath) { stores[store].indexes[name] = keyPath; },
+  };
+}
+
+test('migration v1 creates every PLAN §7 store', () => {
+  const api = fakeStore();
+  runMigrations(MIGRATIONS, 0, SCHEMA_VERSION, (m) => m.schema?.(api));
+  assert.deepEqual(Object.keys(api.stores).sort(), Object.keys(STORES).sort());
+  assert.equal(api.stores.session.keyPath, 'date');
+  assert.equal(api.stores.cards.indexes.due, 'due');
+});
+
+test('runMigrations runs only pending versions, in order', () => {
+  const ran = [];
+  const list = [{ version: 3 }, { version: 1 }, { version: 2 }];
+  runMigrations(list, 1, 3, (m) => ran.push(m.version));
+  assert.deepEqual(ran, [2, 3]);
+  ran.length = 0;
+  runMigrations(list, 3, 3, (m) => ran.push(m.version));
+  assert.deepEqual(ran, []);
+});
+
+test('migrateDump applies data migrations and stamps the version', () => {
+  const list = [
+    { version: 1 },
+    { version: 2, data: (d) => ({ ...d, stores: { ...d.stores, profile: d.stores.profile.map((p) => ({ ...p, rate: p.rate ?? 1 })) } }) },
+  ];
+  const out = migrateDump({ schemaVersion: 1, stores: { profile: [{ id: 'main' }] } }, list, 2);
+  assert.equal(out.schemaVersion, 2);
+  assert.equal(out.stores.profile[0].rate, 1);
+});
+
+// ---- Backup -------------------------------------------------------------
+
+const goodStores = () => ({
+  meta: [{ id: 'main', createdAt: '2026-12-01T00:00:00.000Z' }],
+  profile: [{ id: 'main', dailyMinutes: 25 }],
+  stats: [{ id: 'main', history: {} }],
+  session: [],
+});
+
+test('export round-trips through validation', () => {
+  const file = JSON.parse(JSON.stringify(buildExport(goodStores(), new Date('2026-12-19T10:00:00Z'))));
+  assert.equal(file.schemaVersion, SCHEMA_VERSION);
+  assert.equal(file.exportedAt, '2026-12-19T10:00:00.000Z');
+  const r = validateImport(file);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.dump.stores.profile, [{ id: 'main', dailyMinutes: 25 }]);
+});
+
+test('import rejects bad files with an Arabic reason', () => {
+  const base = buildExport(goodStores());
+  const cases = [
+    null,
+    [],
+    { ...base, app: 'other-app' },
+    { ...base, schemaVersion: 0 },
+    { ...base, schemaVersion: '1' },
+    { ...base, schemaVersion: SCHEMA_VERSION + 1 },
+    { ...base, stores: undefined },
+    { ...base, stores: { ...base.stores, hacks: [] } },
+    { ...base, stores: { ...base.stores, profile: {} } },
+    { ...base, stores: { ...base.stores, session: [{ step: 1 }] } }, // missing key 'date'
+  ];
+  for (const c of cases) {
+    const r = validateImport(c);
+    assert.equal(r.ok, false, JSON.stringify(c)?.slice(0, 80));
+    assert.match(r.error, /[\u0600-\u06FF]/);
+  }
+});
+
+test('weekly backup prompt', () => {
+  const now = new Date('2026-12-19T12:00:00Z');
+  assert.equal(backupDue({ createdAt: '2026-12-15T00:00:00Z', lastBackupAt: null }, now), false);
+  assert.equal(backupDue({ createdAt: '2026-12-01T00:00:00Z', lastBackupAt: null }, now), true);
+  assert.equal(backupDue({ createdAt: '2026-12-01T00:00:00Z', lastBackupAt: '2026-12-14T00:00:00Z' }, now), false);
+  assert.equal(backupDue({ createdAt: '2026-11-01T00:00:00Z', lastBackupAt: '2026-12-11T00:00:00Z' }, now), true);
+  assert.equal(backupDue({}, now), false);
+});
+
+test('backup file name uses the local date', () => {
+  assert.equal(backupFileName(new Date(2026, 11, 19, 23, 30)), 'english-coach-backup-2026-12-19.json');
+});
+
+// ---- Speech helpers (pure parts) ---------------------------------------
+
+test('voice filtering and lookup', () => {
+  const voices = [
+    { name: 'Daniel', lang: 'en-GB', voiceURI: 'd', localService: true },
+    { name: 'Samantha', lang: 'en-US', voiceURI: 's', localService: true },
+    { name: 'Google US', lang: 'en_US', voiceURI: 'g', localService: false },
+    { name: 'Maged', lang: 'ar-SA', voiceURI: 'm', localService: true },
+  ];
+  assert.deepEqual(voicesFor(voices, 'en-US').map((v) => v.name), ['Samantha', 'Google US']);
+  assert.equal(englishVoices(voices).length, 3);
+  assert.equal(findVoice(voices, { voiceURI: 'd' }).name, 'Daniel');
+  assert.equal(findVoice(voices, { voiceURI: 'x', name: 'Samantha' }).name, 'Samantha');
+  assert.equal(findVoice(voices, null), null);
+});

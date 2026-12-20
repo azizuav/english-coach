@@ -1,0 +1,194 @@
+// Speech check (PLAN M1, [ق-21]): run once on the real iPhone before listening is built.
+// Tests iPhone voices, word-boundary events and keyboard dictation; stores Meta.deviceCheck.
+
+import { h, en, screen, card, choiceList, toast } from '../ui.js';
+import { getMain, patchMain } from '../db.js';
+import { getProfile, saveProfile } from '../profile.js';
+import { supported, loadVoices, englishVoices, voicesFor, findVoice, speak, voiceInfo, ACCENTS, RATES } from '../speech.js';
+
+const SENTENCE = 'I need to make a decision by Friday.';
+
+const DICTATION = [
+  { value: 'offline', label: 'اشتغل ووضع الطيران شغّال' },
+  { value: 'online', label: 'اشتغل بس مع النت' },
+  { value: 'no', label: 'ما اشتغل' },
+];
+
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const yesNo = (v) => (v == null ? 'not tested' : v ? 'yes' : 'no');
+
+async function saveCheck(patch) {
+  const meta = await getMain('meta');
+  const deviceCheck = { ...meta.deviceCheck, ...patch, updatedAt: new Date().toISOString() };
+  await patchMain('meta', { deviceCheck });
+  return deviceCheck;
+}
+
+/** Plain-text report the user can paste back to us. */
+export function summaryText(c = {}) {
+  const v = c.voice;
+  const names = (lang) => (c.voices ?? []).filter((x) => x.lang === lang).map((x) => x.name).join(', ') || '—';
+  return [
+    `English Coach device check — ${c.updatedAt ?? '—'}`,
+    `Device: ${c.userAgent ?? '—'}`,
+    `Installed to Home Screen: ${yesNo(c.standalone)}`,
+    `speechSynthesis: ${yesNo(c.speechSupported)}`,
+    `English voices: ${c.voices?.length ?? 0} (offline: ${(c.voices ?? []).filter((x) => x.local).length})`,
+    `en-US: ${names('en-US')}`,
+    `en-GB: ${names('en-GB')}`,
+    `Chosen voice: ${v ? `${v.name} (${v.lang}${v.local ? ', offline' : ''})` : 'default'} · rate ${c.rate ?? '—'}`,
+    `Speech started: ${yesNo(c.spoke)} · ended: ${yesNo(c.ended)} · user heard it: ${yesNo(c.heard)}`,
+    `Word boundary events: ${c.boundaryEvents == null ? 'not tested' : c.boundaryEvents ? `yes (${c.boundaryCount})` : 'no → whole-sentence highlight'}`,
+    `Dictation: ${{ offline: 'worked in airplane mode', online: 'worked only online', no: 'did not work' }[c.dictation] ?? 'not tested'}`,
+    `Dictation text: ${c.dictationText ? `"${c.dictationText}"` : '—'}`,
+  ].join('\n');
+}
+
+function sentenceView() {
+  const words = SENTENCE.split(' ');
+  let pos = 0;
+  const spans = words.map((w) => {
+    const s = h('span', { 'data-start': pos }, w);
+    pos += w.length + 1;
+    return s;
+  });
+  const p = h('p', { class: 'en-big', dir: 'ltr', lang: 'en' }, spans.flatMap((s, i) => (i ? [' ', s] : [s])));
+  return {
+    el: p,
+    sentenceOn: (on) => p.classList.toggle('speaking', on),
+    word: (charIndex) => spans.forEach((s) => s.classList.toggle('hl', Number(s.dataset.start) === charIndex)),
+    clear: () => { p.classList.remove('speaking'); spans.forEach((s) => s.classList.remove('hl')); },
+  };
+}
+
+function voicePart(profile, onReport) {
+  if (!supported()) {
+    saveCheck({ speechSupported: false }).then(onReport);
+    return card(h('h2', {}, 'صوت الآيفون'), h('p', {}, 'المتصفح هذا ما يدعم النطق (speechSynthesis).'));
+  }
+  const state = { voices: [], accent: profile.accent, rate: profile.rate, voice: profile.voice };
+  const status = h('p', { class: 'muted' }, 'يحمّل الأصوات…');
+  const select = h('select', { class: 'select', dir: 'ltr', 'aria-label': 'الصوت' });
+  const result = h('p', { class: 'muted' });
+  const sentence = sentenceView();
+
+  function fillSelect() {
+    const list = voicesFor(state.voices, state.accent);
+    select.replaceChildren(h('option', { value: '' }, 'Default'),
+      ...list.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === state.voice?.voiceURI },
+        `${v.name}${v.localService ? '' : ' (online)'}`)));
+  }
+
+  select.addEventListener('change', async () => {
+    const v = state.voices.find((x) => x.voiceURI === select.value);
+    state.voice = v ? voiceInfo(v) : null;
+    await saveProfile({ voice: state.voice });
+  });
+
+  loadVoices().then(async (all) => {
+    state.voices = all;
+    const eng = englishVoices(all);
+    status.textContent = `أصوات إنجليزية: ${eng.length} (بدون نت: ${eng.filter((v) => v.localService).length})`;
+    fillSelect();
+    onReport(await saveCheck({ speechSupported: true, voices: eng.map(voiceInfo) }));
+  });
+
+  function listen() {
+    // Must stay synchronous until speak(): iOS only allows speech inside the tap.
+    let boundaryCount = 0;
+    const voice = findVoice(state.voices, state.voice);
+    const finish = async (ended, error) => {
+      sentence.clear();
+      result.textContent = boundaryCount
+        ? 'أحداث الكلمات: تشتغل (نقدر نبرز كلمة كلمة).'
+        : 'أحداث الكلمات: ما وصلت — نبرز الجملة كاملة، وهذا يكفي.';
+      if (error) result.textContent += ` (خطأ: ${error})`;
+      onReport(await saveCheck({ spoke: true, ended, boundaryEvents: boundaryCount > 0, boundaryCount,
+        voice: voice ? voiceInfo(voice) : null, rate: state.rate }));
+    };
+    speak(SENTENCE, { voice, lang: state.accent, rate: state.rate }, {
+      onStart: () => sentence.sentenceOn(true),
+      onBoundary: (i) => { boundaryCount++; sentence.word(i); },
+      onEnd: () => finish(true),
+      onError: (e) => finish(false, e),
+    });
+  }
+
+  const heard = (yes) => async () => { onReport(await saveCheck({ heard: yes })); toast('انحفظ'); };
+
+  return card(
+    h('h2', {}, 'صوت الآيفون'),
+    status,
+    h('p', { class: 'label' }, 'اللهجة'),
+    choiceList('accent', Object.entries(ACCENTS).map(([value, label]) => ({ value, label: `${label} (${value})` })),
+      state.accent, async (a) => { state.accent = a; state.voice = null; fillSelect(); await saveProfile({ accent: a, voice: null }); }),
+    h('label', { class: 'label' }, 'الصوت', select),
+    h('p', { class: 'label' }, 'السرعة'),
+    choiceList('rate', RATES, state.rate, async (r) => { state.rate = r; await saveProfile({ rate: r }); }),
+    sentence.el,
+    h('button', { class: 'btn primary block', onclick: listen }, 'اسمع'),
+    result,
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', onclick: heard(true) }, 'سمعته'),
+      h('button', { class: 'btn', onclick: heard(false) }, 'ما سمعت شي')),
+    h('p', { class: 'muted small' },
+      'ما سمعت شي؟ تأكد إن الآيفون مو على الصامت (المفتاح على جنب الجوال، أو زر الإجراء ومركز التحكم في الأجهزة الأحدث) وارفع الصوت. Safari يكتم النطق في الوضع الصامت.'));
+}
+
+function dictationPart(check, onReport) {
+  let choice = check?.dictation ?? null;
+  const field = h('textarea', { class: 'field', dir: 'ltr', lang: 'en', rows: '3',
+    placeholder: 'Tap here, then the mic on the keyboard' });
+  field.value = check?.dictationText ?? '';
+  const save = async () => {
+    if (!choice) { toast('اختر النتيجة أول'); return; }
+    onReport(await saveCheck({ dictation: choice, dictationText: field.value.trim() }));
+    toast('انحفظت النتيجة');
+  };
+  return card(
+    h('h2', {}, 'مايك الكيبورد'),
+    h('ol', { class: 'steps' },
+      h('li', {}, 'شغّل وضع الطيران (من مركز التحكم).'),
+      h('li', {}, 'اضغط في الحقل تحت، وخلّ الكيبورد إنجليزي (زر الكرة الأرضية).'),
+      h('li', {}, 'اضغط المايك في الكيبورد وقل:', en(SENTENCE, 'en-line')),
+      h('li', {}, 'اختر وش صار ثم اضغط «سجّل النتيجة». بعدها طفّ وضع الطيران.')),
+    field,
+    choiceList('dictation', DICTATION, choice, (v) => { choice = v; }),
+    h('button', { class: 'btn primary block', onclick: save }, 'سجّل النتيجة'),
+    h('p', { class: 'muted small' }, 'هذا مو تقييم للنطق — الكيبورد يصحّح تلقائياً. نبي نعرف بس إذا المايك يشتغل بدون نت.'));
+}
+
+function summaryPart() {
+  const box = h('textarea', { class: 'field mono', dir: 'ltr', lang: 'en', rows: '12', readonly: true });
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(box.value);
+      toast('انتسخ');
+    } catch {
+      box.select();
+      toast('حدّد النص وانسخه');
+    }
+  };
+  return {
+    el: card(h('h2', {}, 'الملخص'), h('p', { class: 'muted small' }, 'انسخه وأرسله لنا بعد التجربة.'), box,
+      h('button', { class: 'btn block', onclick: copy }, 'انسخ الملخص')),
+    update: (c) => { box.value = summaryText(c); },
+  };
+}
+
+export async function speechCheckScreen() {
+  const [profile, meta] = await Promise.all([getProfile(), getMain('meta')]);
+  const summary = summaryPart();
+  const base = await saveCheck({ userAgent: navigator.userAgent, standalone: isStandalone() });
+  summary.update(base);
+  return screen({
+    title: 'تجربة الصوت والمايك',
+    back: '#/',
+    body: [
+      h('p', {}, 'جرّبها على الآيفون نفسه. النتيجة تحدد كيف نبني حصة الاستماع.'),
+      voicePart(profile, summary.update),
+      dictationPart(meta.deviceCheck, summary.update),
+      summary.el,
+    ],
+  });
+}

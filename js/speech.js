@@ -13,11 +13,41 @@ export const supported = () => typeof window !== 'undefined' && 'speechSynthesis
 
 const normLang = (lang) => (lang || '').replace('_', '-');
 
-/** English voices for an accent ('en-US' | 'en-GB'), offline voices first. */
+// Apple novelty/effect voices (singing, robot, whisper…) and the robotic Eloquence set:
+// not usable for learning pronunciation, so they never appear.
+const NOVELTY = new Set(['albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'deranged',
+  'good news', 'hysterical', 'jester', 'junior', 'kathy', 'organ', 'pipe organ', 'princess', 'ralph',
+  'superstar', 'trinoids', 'whisper', 'wobble', 'zarvox', 'fred', 'eddy', 'flo', 'grandma', 'grandpa',
+  'reed', 'rocko', 'sandy', 'shelley']);
+const baseName = (v) => (v.name || '').toLowerCase().replace(/\s*\(.*\)\s*$/, '').trim();
+
+/** True for natural voices fit for learning (drops Apple novelty and Eloquence voices). */
+export function isLearningVoice(v) {
+  const uri = (v.voiceURI || '').toLowerCase();
+  if (uri.includes('eloquence') || uri.includes('speech.synthesis.voice.')) return false;
+  return !NOVELTY.has(baseName(v));
+}
+
+/** 2 = Premium, 1 = Enhanced, 0 = standard. */
+export function voiceQuality(v) {
+  const s = `${v.name} ${v.voiceURI}`.toLowerCase();
+  if (s.includes('premium')) return 2;
+  if (s.includes('enhanced')) return 1;
+  return 0;
+}
+
+/** Learning voices for an accent ('en-US' | 'en-GB'): best quality first, then offline, then name. */
 export function voicesFor(voices, accent) {
   return voices
-    .filter((v) => normLang(v.lang).toLowerCase() === accent.toLowerCase())
-    .sort((a, b) => Number(b.localService) - Number(a.localService) || a.name.localeCompare(b.name));
+    .filter((v) => normLang(v.lang).toLowerCase() === accent.toLowerCase() && isLearningVoice(v))
+    .sort((a, b) => voiceQuality(b) - voiceQuality(a)
+      || Number(b.localService) - Number(a.localService) || a.name.localeCompare(b.name));
+}
+
+/** The saved voice if it is still a learning voice, else the best one for the accent. */
+export function pickVoice(voices, saved, accent) {
+  const own = findVoice(voices.filter(isLearningVoice), saved);
+  return own ?? voicesFor(voices, accent)[0] ?? null;
 }
 
 /** The accent to actually use: British falls back to American when the device has no en-GB voice. */
@@ -27,7 +57,7 @@ export function usableAccent(voices, accent) {
 }
 
 export function englishVoices(voices) {
-  return voices.filter((v) => normLang(v.lang).toLowerCase().startsWith('en'));
+  return voices.filter((v) => normLang(v.lang).toLowerCase().startsWith('en') && isLearningVoice(v));
 }
 
 /** Resolves with the voice list; waits for `voiceschanged` (or gives up after `ms`). */

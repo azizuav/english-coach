@@ -4,7 +4,7 @@
 import { h, en, screen, card, choiceList, toast } from '../ui.js';
 import { getMain, patchMain } from '../db.js';
 import { getProfile, saveProfile } from '../profile.js';
-import { supported, loadVoices, englishVoices, voicesFor, usableAccent, findVoice, speak, voiceInfo, ACCENTS, RATES } from '../speech.js';
+import { supported, loadVoices, englishVoices, voicesFor, usableAccent, findVoice, pickVoice, voiceQuality, speak, voiceInfo, ACCENTS, RATES } from '../speech.js';
 
 const SENTENCE = 'I need to make a decision by Friday.';
 
@@ -72,15 +72,18 @@ function voicePart(profile, check, onReport) {
   const result = h('p', { class: 'muted' });
   const noBritish = h('p', { class: 'card notice small', role: 'status', hidden: true },
     'ما فيه صوت بريطاني على هذا الجهاز، بنستخدم الأمريكي.');
+  const noEnhanced = h('p', { class: 'card notice small', hidden: true },
+    'لصوت أوضح: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← English، ونزّل صوت Enhanced أو Premium (مثل Ava أو Zoe).');
   const sentence = sentenceView();
   const accent = () => usableAccent(state.voices, state.accent);
 
   function fillSelect() {
     noBritish.hidden = accent() === state.accent;
     const list = voicesFor(state.voices, accent());
-    select.replaceChildren(h('option', { value: '' }, 'Default'),
+    select.replaceChildren(h('option', { value: '' }, 'تلقائي — أفضل صوت'),
       ...list.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === state.voice?.voiceURI },
         `${v.name}${v.localService ? '' : ' (online)'}`)));
+    noEnhanced.hidden = !state.voices.length || list.some((v) => voiceQuality(v) > 0);
   }
 
   select.addEventListener('change', async () => {
@@ -100,7 +103,7 @@ function voicePart(profile, check, onReport) {
   function listen() {
     // Must stay synchronous until speak(): iOS only allows speech inside the tap.
     let boundaryCount = 0;
-    const voice = findVoice(state.voices, state.voice);
+    const voice = pickVoice(state.voices, state.voice, accent());
     const finish = async (ended, error) => {
       sentence.clear();
       result.textContent = boundaryCount
@@ -136,6 +139,7 @@ function voicePart(profile, check, onReport) {
     choiceList('accent', Object.entries(ACCENTS).map(([value, label]) => ({ value, label: `${label} (${value})` })),
       state.accent, async (a) => { state.accent = a; state.voice = null; fillSelect(); await saveProfile({ accent: a, voice: null }); }),
     noBritish,
+    noEnhanced,
     h('label', { class: 'label' }, 'الصوت', select),
     h('p', { class: 'label' }, 'السرعة'),
     choiceList('rate', RATES, state.rate, async (r) => { state.rate = r; await saveProfile({ rate: r }); }),

@@ -220,3 +220,20 @@ test('British accent falls back to American only when no en-GB voice exists', ()
   assert.equal(usableAccent([], 'en-GB'), 'en-GB'); // voices not loaded yet: no notice
   assert.equal(usableAccent(us, 'en-US'), 'en-US');
 });
+
+test('novelty voices are hidden and enhanced voices come first', async () => {
+  const { isLearningVoice, pickVoice } = await import('../js/speech.js');
+  const voices = [
+    { name: 'Bubbles', lang: 'en-US', voiceURI: 'com.apple.speech.synthesis.voice.Bubbles', localService: true },
+    { name: 'Grandma (English (US))', lang: 'en-US', voiceURI: 'com.apple.eloquence.en-US.Grandma', localService: true },
+    { name: 'Zarvox', lang: 'en-US', voiceURI: 'z', localService: true },
+    { name: 'Samantha', lang: 'en-US', voiceURI: 'com.apple.voice.compact.en-US.Samantha', localService: true },
+    { name: 'Ava (Enhanced)', lang: 'en-US', voiceURI: 'com.apple.voice.enhanced.en-US.Ava', localService: true },
+  ];
+  assert.deepEqual(voicesFor(voices, 'en-US').map((v) => v.name), ['Ava (Enhanced)', 'Samantha']);
+  assert.equal(englishVoices(voices).length, 2);
+  assert.equal(isLearningVoice(voices[0]), false);
+  assert.equal(pickVoice(voices, null, 'en-US').name, 'Ava (Enhanced)');
+  assert.equal(pickVoice(voices, { voiceURI: 'z', name: 'Zarvox' }, 'en-US').name, 'Ava (Enhanced)');
+  assert.equal(pickVoice(voices, { voiceURI: 'com.apple.voice.compact.en-US.Samantha' }, 'en-US').name, 'Samantha');
+});

@@ -2,7 +2,7 @@
 // The pure functions at the top run under node:test.
 
 import { dateKey } from './stats.js';
-import { SCHEMA_VERSION, STORES, migrateDump, dumpAll, replaceAll, patchMain, initMeta } from './db.js';
+import { SCHEMA_VERSION, STORES, migrateDump, dumpAll, replaceAll, getMain, patchMain, initMeta } from './db.js';
 import { MINUTE_OPTIONS } from './profile.js';
 
 export const APP_ID = 'english-coach';
@@ -42,10 +42,13 @@ const FIELDS = {
   meta: { schemaVersion: opt(Number.isInteger), createdAt: nullable(isStr), lastBackupAt: nullable(isStr),
     deviceCheck: nullable(isObj) },
   profile: { dailyMinutes: opt((v) => MINUTE_OPTIONS.some((o) => o.value === v)), cueTime: nullable(isObj),
+    weekGoal: opt((v) => v === 4 || v === 5), mode: opt((v) => ['normal', 'ramadan', 'travel', 'pause'].includes(v)),
+    cueTimes: opt(Array.isArray),
     accent: opt(isStr), voice: nullable(isObj), rate: opt(Number.isFinite), onboardingStep: opt(isCount),
     onboardedAt: nullable(isStr) },
   stats: { weekStreak: opt(isCount), bestWeekStreak: opt(isCount), daysThisWeek: opt(isCount),
-    totalDays: opt(isCount), points: opt(Number.isFinite), lastStudyDate: nullable(isDay), history: opt(isHistory) },
+    totalDays: opt(isCount), points: opt(Number.isFinite), lastStudyDate: nullable(isDay), history: opt(isHistory),
+    studyWeeks: opt(isCount), protectedWeeks: opt(Array.isArray) },
   session: { date: isDay },
 };
 
@@ -89,7 +92,12 @@ export function validateImport(data, currentVersion = SCHEMA_VERSION) {
     const field = badField(name, records);
     if (field) return fail(`الجزء ${name} فيه قيمة غير صالحة (${field}). ما تغيّر شي في تقدّمك.`);
   }
-  return { ok: true, dump: fillLastBackup(dump, data.exportedAt) };
+  return { ok: true, dump: dropDeviceCheck(fillLastBackup(dump, data.exportedAt)) };
+}
+
+/** meta.deviceCheck describes the old phone's speech test: never restored. */
+function dropDeviceCheck(dump) {
+  return { ...dump, stores: { ...dump.stores, meta: dump.stores.meta.map((m) => ({ ...m, deviceCheck: null })) } };
 }
 
 /** True when the last backup (or install, if never backed up) is older than 7 days. */
@@ -149,6 +157,8 @@ export async function readBackup(file) {
 
 /** Replaces all progress with a validated dump. */
 export async function restoreBackup(dump) {
+  const { deviceCheck } = await getMain('meta');
   await replaceAll(dump.stores);
+  if (deviceCheck) await patchMain('meta', { deviceCheck });
   await initMeta(); // stamps the current schemaVersion, or creates Meta if the file had none
 }

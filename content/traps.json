@@ -1,0 +1,1115 @@
+{
+  "_doc": "Arab-learner error traps. Regex (flags i) matched against the normalized learner reply. The app shows ONE trap tip_ar as a hint, never fix_en. Each trap: >=5 hits, >=5 misses, must not match any model/alternative (scripts/check-traps.mjs). typedOnly = spelling, check typed text only. fromUnit = first unit that teaches the pattern.",
+  "version": 1,
+  "traps": [
+    {
+      "id": "be-missing-adj",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 1,
+      "pattern": "(?:^|\\b(?:and|but|because|so|sorry|yes|no|hi|hello|said|that|think|when|if|then|well|now|today|yesterday)\\s+)(?:i|he|she|we|they)\\s+(?:tired|busy|happy|late|ready|hungry|sick|angry|free|sorry|married|ill|hot|cold|thirsty|worried|sad)\\b",
+      "flags": "i",
+      "tip_ar": "بالعربي نقول (أنا تعبان) بدون فعل، بس بالإنجليزي الجملة مع الصفة تحتاج فعل ربط. شوف الكلمة اللي بين الضمير والصفة.",
+      "fix_en": "I am tired today.",
+      "hits": [
+        "I tired today.",
+        "She busy now.",
+        "We late for the meeting.",
+        "They ready.",
+        "He hungry.",
+        "Sorry, I sick this week.",
+        "She busy today."
+      ],
+      "misses": [
+        "I am tired today.",
+        "I'm busy now.",
+        "She is busy now.",
+        "Are you ready?",
+        "He's hungry.",
+        "I get tired quickly."
+      ]
+    },
+    {
+      "id": "be-missing-from-noun",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 1,
+      "pattern": "(?:^|\\b(?:and|but|so|hi|hello|yes|no|because|sorry|that|when|if|then|well|now|today)\\s+)(?:i|he|she|we|they)\\s+(?:(?:from|interested|responsible|good|at)|(?:(?:a|an)\\s+)?(?:teacher|engineer|doctor|nurse|manager|accountant|student|driver|pilot|lawyer|cashier|technician|employee))\\b",
+      "flags": "i",
+      "tip_ar": "بالعربي نقول (أنا من الدوحة) و(أنا معلم) بدون فعل، بس بالإنجليزي لازم am/is/are بعد الضمير: قبل from وقبل الصفة وقبل المهنة. شوف الكلمة اللي بعد الضمير.",
+      "fix_en": "I'm from Doha. I'm a teacher.",
+      "hits": [
+        "I from Doha.",
+        "My name is Omar and I from Kuwait.",
+        "She from Muscat.",
+        "We interested in football.",
+        "I responsible for the schedule.",
+        "He good at cooking.",
+        "I teacher.",
+        "Hi, I engineer in a bank.",
+        "She a doctor.",
+        "He teacher at a school."
+      ],
+      "misses": [
+        "I'm from Doha.",
+        "She is from Muscat.",
+        "We live far from the city.",
+        "They are interested in cars.",
+        "I come from Doha.",
+        "Where are you from?",
+        "I'm a teacher.",
+        "He is an engineer.",
+        "I work with an engineer.",
+        "I met a teacher yesterday."
+      ]
+    },
+    {
+      "id": "be-missing-ing",
+      "scope": "grammar",
+      "fromUnit": "0.2",
+      "priority": 1,
+      "pattern": "(?:^|\\b(?:and|but|because|so|sorry|yes|no|hi|hello|said|that|think|when|if|then|well|now|today|yesterday)\\s+)(?:i|he|she|we|they|you|it)\\s+(?!bring\\b|sing\\b|swing\\b|spring\\b|string\\b|cling\\b|fling\\b|sting\\b|wring\\b)\\w{2,}ing\\b",
+      "flags": "i",
+      "tip_ar": "الفعل اللي ينتهي بـ ing لحاله ما يكفي. ينقصك فعل مساعد قبله، مثل ما ينقص الجملة العربية الفعل الظاهر.",
+      "fix_en": "She is working now.",
+      "hits": [
+        "She working now.",
+        "I studying English.",
+        "They waiting outside.",
+        "My brother said, he coming soon.",
+        "We eating lunch.",
+        "Yes, I working today.",
+        "I am busy. I driving.",
+        "He sitting here."
+      ],
+      "misses": [
+        "She is working now.",
+        "I am studying English.",
+        "He brings tea.",
+        "They sing well.",
+        "We were eating lunch.",
+        "Yes, I think so."
+      ]
+    },
+    {
+      "id": "be-plus-base-verb",
+      "scope": "grammar",
+      "fromUnit": "0.2",
+      "priority": 2,
+      "pattern": "\\b(?:i am|i'm|he is|he's|she is|she's|we are|we're|they are|they're|you are|you're)\\s+(?:go|work|live|have|study|play|eat|drive|speak|come|agree|know|think)\\b(?![-\\w])",
+      "flags": "i",
+      "tip_ar": "استخدمت فعل be وبعده فعل عادي بدون ing. اختر واحد: إما be مع ing، أو الفعل لحاله بدون be.",
+      "fix_en": "I agree with you. / He is going to school.",
+      "hits": [
+        "I am agree with you.",
+        "He is go to school every day.",
+        "We are live in Doha.",
+        "She's work in a bank.",
+        "They are have a car.",
+        "I'm know him."
+      ],
+      "misses": [
+        "I agree with you.",
+        "He is going to school every day.",
+        "We live in Doha.",
+        "She works in a bank.",
+        "They have a car.",
+        "I am working."
+      ]
+    },
+    {
+      "id": "subject-it-missing",
+      "scope": "grammar",
+      "fromUnit": "0.2",
+      "priority": 2,
+      "pattern": "(?:^|\\b(?:hi|hello|yes|no|and|but|so|because|today)\\s+)(?:is|was)\\s+(?:very\\s+|so\\s+|too\\s+|really\\s+)?(?:raining|snowing|hot|cold|late|difficult|easy|important|possible|good|bad|expensive|far|near|beautiful|nice|crowded|closed|open|windy|humid|dangerous|true)\\b",
+      "flags": "i",
+      "tip_ar": "بالعربي نقدر نبدأ بالفعل بدون فاعل (حار اليوم). بالإنجليزي كل جملة لازم لها فاعل ظاهر قبل is.",
+      "fix_en": "It is very hot today.",
+      "hits": [
+        "Is very hot today.",
+        "Is raining now.",
+        "Is difficult to find parking.",
+        "Was too late, so I left.",
+        "Is important to arrive early.",
+        "Hi, is very crowded here."
+      ],
+      "misses": [
+        "It is very hot today.",
+        "It's raining now.",
+        "Is it far from here?",
+        "Is the road closed?",
+        "Is he late?",
+        "It was too late."
+      ]
+    },
+    {
+      "id": "question-wh-no-aux",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 1,
+      "pattern": "(?:^|\\b(?:hi|hello|so|and|but|ok|okay|sorry|please|then|well)\\s+)(?:where|why|when|what time|how long|how often|how much|how many|how)\\s+(?:you|he|she|they|we)\\s+(?:live|work|go|come|start|finish|study|travel|leave|are|is|like|want|need|do|have|get|arrive|eat|play|buy|sleep|from)s?\\b",
+      "flags": "i",
+      "tip_ar": "السؤال بكلمة استفهام بالعربي ما يتغير ترتيبه. بالإنجليزي بعد كلمة السؤال يجي مساعد قبل الفاعل.",
+      "fix_en": "Where do you live?",
+      "hits": [
+        "Where you live?",
+        "Why he is late?",
+        "What time you start?",
+        "How you go to work?",
+        "Where you from?",
+        "Hi, how often she travels?",
+        "What time you get up?",
+        "Where you live?",
+        "How long you work here?",
+        "Where he work?",
+        "How often you go out?"
+      ],
+      "misses": [
+        "Where do you live?",
+        "Why is he late?",
+        "What time do you start?",
+        "How do you go to work?",
+        "Where are you from?",
+        "I know where you live.",
+        "Do you know where he works?"
+      ]
+    },
+    {
+      "id": "negative-no-do",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 1,
+      "pattern": "(?<!\\b(?:do|does|did|would|will|can|could|should|must|is|are|was|were|am|have|has|had)\\s)\\b(?:i|you|we|they|he|she)\\s+(?:no|not)\\s+(?:like|want|know|have|speak|understand|need|go|work|think|eat|drink|live)\\b|(?<=^|\\b(?:and|but|because|so|then|when|if|that)\\s+)(?:my|our|his|her|their|your|the)\\s+(?:(?:other|older|younger|old|new|best|elder)\\s+)?[a-z]+\\s+(?:no|not)\\s+(?:like|want|know|have|speak|understand|need|go|work|think|eat|drink|live)\\b",
+      "flags": "i",
+      "tip_ar": "ما نقول (أنا لا أحب) بكلمة النفي مباشرة قبل الفعل. بالإنجليزي النفي في الحاضر يحتاج مساعد.",
+      "fix_en": "I don't like tea.",
+      "hits": [
+        "I no like tea.",
+        "I not understand.",
+        "He not work here.",
+        "We no have time.",
+        "They not know the answer.",
+        "She not want coffee.",
+        "My other brother not live here.",
+        "My sister not like coffee.",
+        "Because my dad not speak English, we talk in Arabic.",
+        "She is nice and my friend not know the area.",
+        "My team not work on Fridays."
+      ],
+      "misses": [
+        "I don't like tea.",
+        "I do not understand.",
+        "He doesn't work here.",
+        "Do you not like it?",
+        "No, I know him.",
+        "I think not.",
+        "Why did you not go?",
+        "My brother does not live here.",
+        "My sister is not like her mother.",
+        "My sister doesn't like coffee.",
+        "Because my dad does not speak English, we talk in Arabic.",
+        "The bus does not go there."
+      ]
+    },
+    {
+      "id": "verb-3s-missing",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 2,
+      "pattern": "(?:(?<!\\b(?:do|does|did|can|cannot|could|will|would|should|must|may|might|shall|not|\\w+n't)\\s)(?<!\\b(?:do|does|did|can|could|will|would|should|must|shall|may|might)\\s+(?:[a-z']+\\s+){0,2})\\b(?:he|she)|(?<=^|\\b(?:and|but|because|so|then|when|if|that)\\s+)(?<!\\b(?:do|does|did|can|could|will|would|should|must|shall|may|might)\\s+(?:[a-z']+\\s+){0,2})(?:my|our|his|her|their|your|the|this)\\s+(?:(?:other|older|younger|old|new|best|elder|oldest|youngest)\\s+)?(?:brother|sister|wife|husband|father|mother|dad|mom|son|daughter|friend|boss|manager|colleague|cousin|uncle|aunt|teacher|doctor|driver|neighbor|neighbour|roommate|boyfriend|girlfriend|company|office|bank|school|university|shop|store|hotel|restaurant|hospital|flight|bus|train|car|phone|computer|meeting|class|course|city))\\s+(?:work|live|go|like|want|need|have|play|study|speak|come|know|drive|make|take|get|start|finish|love|eat|watch|help|say|think|teach|travel|leave|buy)\\b(?![-'])",
+      "flags": "i",
+      "tip_ar": "مع he و she في الحاضر الفعل يأخذ علامة زيادة في آخره. قارن فعلك بفعل I و they.",
+      "fix_en": "He works in a bank.",
+      "hits": [
+        "He work in a bank.",
+        "She live in Doha.",
+        "My brother said he want a car.",
+        "She like coffee.",
+        "He drive to work every day.",
+        "I think she need help.",
+        "My brother work for a bank.",
+        "My wife study at university.",
+        "My other brother work nights.",
+        "Because my dad work nights, he is tired.",
+        "She is nice and my friend live near me."
+      ],
+      "misses": [
+        "He works in a bank.",
+        "She lives in Doha.",
+        "Does he work in a bank?",
+        "He can drive to work.",
+        "Why doesn't she like coffee?",
+        "She is a teacher.",
+        "Do you and he work together?",
+        "Do you and my brother work together?",
+        "My brothers work for a bank.",
+        "The students work hard.",
+        "I saw my brother work hard.",
+        "My wife works at university.",
+        "She works at the bank."
+      ]
+    },
+    {
+      "id": "verb-s-after-aux",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 2,
+      "pattern": "(?<!\\b(?:the|a|this|that|each|every|one|metal|tin|empty|full)\\s)\\b(?:does|did|can|cannot|could|will|would|should|must)\\s+(?:not\\s+)?(?:(?:he|she|it|you|i|they|we)\\s+)?(?:works|lives|goes|likes|wants|needs|has|plays|studies|speaks|comes|knows|drives|makes|takes|gets|starts|finishes|eats|watches|helps|says|thinks|loves|travels|buys|leaves|finds|keeps|visits|calls|asks|wants|tells)\\b",
+      "flags": "i",
+      "tip_ar": "بعد does وبقية المساعدة الفعل يرجع لشكله البسيط. العلامة الزيادة تنحط مرة وحدة بس.",
+      "fix_en": "Does he work here?",
+      "hits": [
+        "Does he works here?",
+        "She doesn't likes tea.",
+        "Can he comes tomorrow?",
+        "He will starts at nine.",
+        "I can't finds my keys.",
+        "When does it starts?"
+      ],
+      "misses": [
+        "Does he work here?",
+        "She likes tea.",
+        "He can come tomorrow.",
+        "He says he knows her.",
+        "It will take time.",
+        "A can has a lid."
+      ]
+    },
+    {
+      "id": "past-after-did",
+      "scope": "grammar",
+      "fromUnit": "0.3",
+      "priority": 1,
+      "pattern": "\\bdid\\s+(?:not\\s+)?(?:(?:he|she|it|you|i|they|we)\\s+)?(?:went|came|saw|took|made|ate|had|got|bought|wrote|spoke|gave|knew|worked|played|liked|wanted|needed|visited|arrived|started|finished|watched|studied|called|asked|cooked|lived|stayed|opened|did)\\b",
+      "flags": "i",
+      "tip_ar": "did يشيل علامة الماضي من الفعل اللي بعده. الماضي ينعلّم مرة وحدة بس في الجملة.",
+      "fix_en": "Did you go to work?",
+      "hits": [
+        "Did you went to work?",
+        "I didn't saw him.",
+        "Did he came late?",
+        "She didn't wanted to wait.",
+        "Did they arrived on time?",
+        "Did you visited the mall?",
+        "Did you did it?",
+        "Did you did your homework?",
+        "I did did the test.",
+        "Why did he did that?",
+        "She did did it."
+      ],
+      "misses": [
+        "Did you go to work?",
+        "I didn't see him.",
+        "He went home.",
+        "Did he come late?",
+        "I did my homework yesterday.",
+        "We visited Dubai last year."
+      ]
+    },
+    {
+      "id": "tense-past-time-present-verb",
+      "scope": "grammar",
+      "fromUnit": "0.3",
+      "priority": 1,
+      "pattern": "\\b(?:yesterday|last (?:night|week|month|year|weekend|summer)),?\\s+(?<!\\b(?:did|do|does|will|would|can|could|should|must|have|has|had|am|is|are|was|were|shall)\\s+(?:[a-z']+\\s+){0,4})(?:i|we|he|she|they|you|(?:my|our|his|her|their|your|the)\\s+[a-z]+(?:\\s+and\\s+(?:i|we|he|she|they|you))?)\\s+(?:(?:go|come|see|eat|have|buy|take|meet|work|play|visit|watch|study|call|drive|make|get|stay|start|finish|travel|speak|write|sleep|wake|forget|send|feel|cook|relax|spend|do)|am|is|are)\\b|(?<=^|\\b(?:and|but|because|so|then|when|if|that)\\s+)(?<!\\b(?:did|do|does|will|would|can|could|should|must|have|has|had|am|is|are|was|were|shall)\\s+(?:[a-z']+\\s+){0,4})(?:i|we|he|she|they|you|(?:my|our|his|her|their|your|the)\\s+[a-z]+(?:\\s+and\\s+(?:i|we|he|she|they|you))?)\\s+(?:go|come|see|eat|have|buy|take|meet|work|play|visit|watch|study|call|drive|make|get|stay|start|finish|travel|speak|write|sleep|wake|forget|send|feel|cook|relax|spend|do)\\b(?:(?!\\b(?:did|didn't|than|was|were|had|used|will|would)\\b)[^.!?])*?\\b(?:yesterday|last (?:night|week|month|year|weekend|summer)|(?:two|three|four|five|six|\\d+) (?:days|weeks|months|years) ago)\\b",
+      "flags": "i",
+      "tip_ar": "كلمة مثل أمس أو الأسبوع الماضي تعني الفعل لازم يكون بصيغة الماضي. الفعل عندك يبدو بصيغة الحاضر.",
+      "fix_en": "Yesterday I went to the mall.",
+      "hits": [
+        "Yesterday I go to the mall.",
+        "Yesterday, we eat at home.",
+        "Last night he work late.",
+        "Last week they visit Dubai.",
+        "I go to the market yesterday.",
+        "We watch a film last night.",
+        "She visit her aunt two days ago.",
+        "Yesterday I am tired.",
+        "My brother go out last weekend.",
+        "Last weekend my family and I go.",
+        "I sleep late last night.",
+        "Yesterday my sister feel sick.",
+        "Last night I forget my keys."
+      ],
+      "misses": [
+        "Yesterday I went to the mall.",
+        "I went to the market yesterday.",
+        "I go to the gym every day.",
+        "Last week we visited Dubai.",
+        "I go to the gym more than I did last year.",
+        "I will go next week.",
+        "She visited her aunt two days ago.",
+        "Where did you go last weekend?",
+        "Did you watch the match last night?",
+        "Who did you meet last week?",
+        "Did my family and I go last weekend?",
+        "I watched my brother play football last night.",
+        "What did she do last summer?",
+        "Yesterday I was tired.",
+        "I saw you go out last night."
+      ]
+    },
+    {
+      "id": "modal-plus-to",
+      "scope": "grammar",
+      "fromUnit": "0.4",
+      "priority": 1,
+      "pattern": "(?<!\\b(?:the|a|his|her|my|your|their|our|free|strong|good|political)\\s)\\b(?:can|cannot|could|will|would|should|must|may|might)\\s+(?:not\\s+)?to\\s+(?:be|go|see|have|do|come|get|take|make|speak|swim|drive|help|buy|eat|work|use|call|meet|visit|read|write|play|stay|give|find)\\b",
+      "flags": "i",
+      "tip_ar": "بعد can و will و should الفعل يجي مباشرة بعدها. كلمة to تنحط بعد أفعال ثانية بس.",
+      "fix_en": "I can swim.",
+      "hits": [
+        "I can to swim.",
+        "She must to go home.",
+        "You should to see a doctor.",
+        "We will to meet at five.",
+        "They might to come late.",
+        "He can't to drive."
+      ],
+      "misses": [
+        "I can swim.",
+        "I want to go.",
+        "You should see a doctor.",
+        "We will meet at five.",
+        "I'd like to go.",
+        "She has the will to go on."
+      ]
+    },
+    {
+      "id": "modal-wrong-verb-form",
+      "scope": "grammar",
+      "fromUnit": "0.4",
+      "priority": 1,
+      "pattern": "\\b(?:can|could|will|would|should|must|can't|cannot|won't|shouldn't|couldn't)\\s+(?:(?:not|never|also|always|just)\\s+)?(?:went|came|saw|took|made|ate|got|bought|wrote|spoke|gave|knew|worked|played|goes|comes|works|likes|wants|has|going|coming|working|doing|speaking|eating|studying|helping|visiting|watching)\\b",
+      "flags": "i",
+      "tip_ar": "بعد المساعد (can / will / should) لازم الفعل بشكله البسيط بدون ing وبدون علامة الماضي أو علامة he.",
+      "fix_en": "I can speak English.",
+      "hits": [
+        "I can speaking English.",
+        "She will goes there.",
+        "He must went home.",
+        "You should coming early.",
+        "They can works here.",
+        "We could went together."
+      ],
+      "misses": [
+        "I can speak English.",
+        "She will go there.",
+        "He must go home.",
+        "You should come early.",
+        "You should be working.",
+        "I could see it.",
+        "We can't wait."
+      ]
+    },
+    {
+      "id": "want-need-without-to",
+      "scope": "grammar",
+      "fromUnit": "0.4",
+      "priority": 1,
+      "pattern": "\\b(?:want|wants|wanted|need|needs|needed|decide|decided|hope|hoped|plan|planned|try|tried)\\s+(?:go|buy|eat|see|visit|study|speak|learn|travel|drink|have|do|take|meet|watch|call|make|get|find|ask|stay|start)\\b(?!\\s+(?:date|time|day|point|line)\\b)",
+      "flags": "i",
+      "tip_ar": "بعض الأفعال تحتاج to قبل الفعل الثاني. الجملة العربية ما تحتاجها فتنساها بسهولة.",
+      "fix_en": "I want to go home.",
+      "hits": [
+        "I want go home.",
+        "She needs buy a car.",
+        "We decided travel in June.",
+        "I hope see you soon.",
+        "He tried call me.",
+        "I need get a ticket."
+      ],
+      "misses": [
+        "I want to go home.",
+        "She needs to buy a car.",
+        "I need a car.",
+        "We plan to travel in June.",
+        "I need help.",
+        "I hope to see you soon.",
+        "Please check the plan start date.",
+        "The plan start time is eight."
+      ]
+    },
+    {
+      "id": "lookforward-base-verb",
+      "scope": "grammar",
+      "fromUnit": "b1",
+      "priority": 2,
+      "pattern": "\\blook(?:s|ed|ing)?\\s+forward\\s+to\\s+(?:see|meet|hear|visit|work|talk|speak|have|go|start|come|get|read|do)\\b",
+      "flags": "i",
+      "tip_ar": "في العبارة look forward to الكلمة to هي حرف جر مو جزء من الفعل، فالفعل اللي بعدها يتغير.",
+      "fix_en": "I look forward to seeing you.",
+      "hits": [
+        "I look forward to see you.",
+        "We are looking forward to meet you.",
+        "Looking forward to hear from you.",
+        "I look forward to work with you.",
+        "We are looking forward to visit Doha.",
+        "She looks forward to have a baby."
+      ],
+      "misses": [
+        "I look forward to seeing you.",
+        "I'm looking forward to meeting you.",
+        "I look forward to a quick reply.",
+        "I look forward to it.",
+        "We looked forward to the trip.",
+        "I want to see you."
+      ]
+    },
+    {
+      "id": "preposition-plus-base-verb",
+      "scope": "grammar",
+      "fromUnit": "0.6",
+      "priority": 2,
+      "pattern": "\\b(?:before|after|by|for|without|instead of|about|of)\\s+(?:go|see|buy|eat|do|make|get|have|speak|learn|take|come|start|call|read|write|meet|visit|drink|say)\\b(?![-'\\w])",
+      "flags": "i",
+      "tip_ar": "بعد حرف الجر (after / without / before / instead of) الفعل ياخذ صيغة ثانية مو الشكل البسيط.",
+      "fix_en": "I went home after eating dinner.",
+      "hits": [
+        "I went home after eat dinner.",
+        "She left without say goodbye.",
+        "Thank you for call me.",
+        "Call me before come.",
+        "We took a taxi instead of go by bus.",
+        "He is thinking about buy a car."
+      ],
+      "misses": [
+        "I went home after eating dinner.",
+        "She left without saying goodbye.",
+        "Thank you for calling me.",
+        "Call me before you come.",
+        "We took a taxi instead of going by bus.",
+        "I'm going for a walk.",
+        "Thanks for the visit."
+      ]
+    },
+    {
+      "id": "prep-married-with",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 3,
+      "pattern": "\\bmarried\\s+with\\b",
+      "flags": "i",
+      "tip_ar": "حرف الجر هنا مو ترجمة (متزوج مع). الإنجليزي يستخدم حرف ثاني تماماً.",
+      "fix_en": "She is married to a teacher.",
+      "hits": [
+        "She is married with a teacher.",
+        "I am married with a nurse.",
+        "He got married with her sister.",
+        "My brother is married with an engineer.",
+        "Are you married with someone?"
+      ],
+      "misses": [
+        "She is married to a teacher.",
+        "I'm married.",
+        "He got married last year.",
+        "She got married in May.",
+        "Are you married?"
+      ]
+    },
+    {
+      "id": "prep-depend",
+      "scope": "grammar",
+      "fromUnit": "0.4",
+      "priority": 2,
+      "pattern": "\\bdepend(?:s|ed|ing)?\\s+(?:of|in|from|at|to)\\b",
+      "flags": "i",
+      "tip_ar": "الفعل depend يمشي مع حرف جر محدد، وحرف الجر العربي (يعتمد على) ما ينقل حرفياً.",
+      "fix_en": "It depends on the weather.",
+      "hits": [
+        "It depends of the weather.",
+        "It depends in the price.",
+        "That depends from you.",
+        "It depends at the traffic.",
+        "We depend to him."
+      ],
+      "misses": [
+        "It depends on the weather.",
+        "It depends.",
+        "We depend on him.",
+        "She depended on her father.",
+        "It depends on the price."
+      ]
+    },
+    {
+      "id": "prep-arrive-to",
+      "scope": "grammar",
+      "fromUnit": "0.3",
+      "priority": 2,
+      "pattern": "\\barriv(?:e|es|ed|ing)\\s+to\\b(?!\\s+(?:find|see|discover|learn|hear|a|an)\\b)",
+      "flags": "i",
+      "tip_ar": "الفعل arrive ما ياخذ نفس حرف الجر اللي نقوله بالعربي (وصل إلى). غيّر الحرف حسب المكان.",
+      "fix_en": "We arrived in Doha.",
+      "hits": [
+        "We arrived to Doha.",
+        "I will arrive to the hotel at six.",
+        "She arrives to work at eight.",
+        "They arrived to the airport late.",
+        "When you arrive to the office, call me."
+      ],
+      "misses": [
+        "We arrived in Doha.",
+        "I arrived at the hotel.",
+        "They arrive at eight.",
+        "We arrived home late.",
+        "I want to arrive early.",
+        "We arrived to find the shop closed."
+      ]
+    },
+    {
+      "id": "prep-go-to-home",
+      "scope": "grammar",
+      "fromUnit": "0.2",
+      "priority": 1,
+      "pattern": "\\b(?:go|goes|went|going|come|comes|came|coming|return|returned)\\s+to\\s+home\\b",
+      "flags": "i",
+      "tip_ar": "كلمة home هنا تشتغل مثل كلمة (هناك) ما تحتاج حرف جر قبلها بعد أفعال الحركة.",
+      "fix_en": "I go home at five.",
+      "hits": [
+        "I go to home at five.",
+        "She went to home early.",
+        "We are going to home now.",
+        "I came to home late.",
+        "He returned to home yesterday."
+      ],
+      "misses": [
+        "I go home at five.",
+        "She went home early.",
+        "We are going to my home.",
+        "I go to the house.",
+        "Welcome to the home page."
+      ]
+    },
+    {
+      "id": "discuss-about",
+      "scope": "grammar",
+      "fromUnit": "0.6",
+      "priority": 2,
+      "pattern": "\\bdiscuss(?:es|ed|ing)?\\s+about\\b",
+      "flags": "i",
+      "tip_ar": "الفعل discuss يأخذ مفعول مباشر. ما تحتاج حرف جر بعده مثل ما نقول (نناقش في/عن).",
+      "fix_en": "We discussed the plan.",
+      "hits": [
+        "We discussed about the plan.",
+        "Let us discuss about the price.",
+        "They discuss about work.",
+        "I want to discuss about my salary.",
+        "We are discussing about the trip."
+      ],
+      "misses": [
+        "We discussed the plan.",
+        "Let's talk about it.",
+        "We had a discussion about the price.",
+        "I'll discuss it with him.",
+        "They discuss it every week."
+      ]
+    },
+    {
+      "id": "explain-me",
+      "scope": "grammar",
+      "fromUnit": "0.5",
+      "priority": 2,
+      "pattern": "\\b(?:explain|explains|explained|explaining)\\s+(?:me|him|her|us|them)\\s+(?:the|this|that|these|those|how|what|why|where|when|about|a|an|it|everything|something|my|your|our|their|his)\\b",
+      "flags": "i",
+      "tip_ar": "الفعل explain ما يقبل الشخص مباشرة بعده مثل العربي (اشرح لي). في ترتيب ثاني لازم.",
+      "fix_en": "Can you explain it to me?",
+      "hits": [
+        "Can you explain me the menu?",
+        "He explained us the rules.",
+        "Please explain me this.",
+        "She explains them the price.",
+        "Could you explain me how it works?"
+      ],
+      "misses": [
+        "Can you explain it to me?",
+        "He explained the rules to us.",
+        "Please explain this to me.",
+        "Explain everything.",
+        "Could you explain how it works?",
+        "He explained them clearly.",
+        "She explained them well."
+      ]
+    },
+    {
+      "id": "listen-wait-no-prep",
+      "scope": "grammar",
+      "fromUnit": "0.5",
+      "priority": 2,
+      "pattern": "\\b(?:listen|listens|listened|listening|wait|waits|waited|waiting)\\s+(?:me|him|us|them|you|the|music|news|radio)\\b",
+      "flags": "i",
+      "tip_ar": "الأفعال listen و wait ما تنتقل مباشرة للمفعول مثل (استمع له / انتظرني). تحتاج كلمة صغيرة بينها وبين الشي.",
+      "fix_en": "Listen to me. / Wait for me.",
+      "hits": [
+        "Listen me, please.",
+        "I listen music in the car.",
+        "We waited him for an hour.",
+        "I am waiting the bus.",
+        "Please wait me here.",
+        "She listens the news every day."
+      ],
+      "misses": [
+        "Listen to me, please.",
+        "I listen to music in the car.",
+        "We waited for him for an hour.",
+        "I am waiting for the bus.",
+        "Please wait for me here.",
+        "Wait a minute.",
+        "I'll wait here."
+      ]
+    },
+    {
+      "id": "prep-weekday-in-at",
+      "scope": "grammar",
+      "fromUnit": "0.2",
+      "priority": 1,
+      "pattern": "\\b(?:in|at)\\s+(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)s?\\b(?!\\s+(?:traffic|prayers?|crowds?|market|edition|school|brunch|club|class)\\b|'s)",
+      "flags": "i",
+      "tip_ar": "مع أيام الأسبوع حرف الجر غير الحرف اللي نستخدمه مع الأشهر والسنين.",
+      "fix_en": "I work on Sunday.",
+      "hits": [
+        "I work in Sunday.",
+        "See you at Friday.",
+        "The meeting is in Monday.",
+        "We travel in Thursday.",
+        "He called at Saturday."
+      ],
+      "misses": [
+        "I work on Sunday.",
+        "See you on Friday.",
+        "The meeting is on Monday.",
+        "We were stuck in Friday traffic.",
+        "We meet on Tuesdays.",
+        "Monday is busy.",
+        "She teaches at Sunday school."
+      ]
+    },
+    {
+      "id": "plural-after-number",
+      "scope": "grammar",
+      "fromUnit": "0.2",
+      "priority": 1,
+      "pattern": "\\b(?:two|three|four|five|six|seven|eight|nine|ten|twelve|many|several|[2-9]|\\d{2,})\\s+(?:book|car|day|week|month|year|hour|minute|friend|room|kid|student|brother|sister|bag|phone|ticket|meeting|person)\\b(?!\\s+(?:old|walk|trip|drive|break|flight|ride|class|course|journey|delay|visit|stay|test|lesson|holiday|vacation)\\b|-)",
+      "flags": "i",
+      "tip_ar": "بالعربي المعدود بعد الرقم (3 إلى 10) ياخذ شكل معين. بالإنجليزي أي عدد فوق الواحد يخلي الاسم يتغير في آخره.",
+      "fix_en": "I have two brothers.",
+      "hits": [
+        "I have two brother.",
+        "We waited five minute.",
+        "He has three car.",
+        "I met many friend.",
+        "The trip took two day.",
+        "I work here for ten year."
+      ],
+      "misses": [
+        "I have two brothers.",
+        "We waited five minutes.",
+        "She has two children.",
+        "It was a ten year old car.",
+        "She has one brother.",
+        "We waited ten minutes.",
+        "It was a ten minute walk.",
+        "We had a two day trip.",
+        "She took a five minute break."
+      ]
+    },
+    {
+      "id": "uncountable-plural",
+      "scope": "grammar",
+      "fromUnit": "0.5",
+      "priority": 2,
+      "pattern": "\\b(?:informations|advices|furnitures|equipments|luggages|homeworks|newses|moneys|peoples|childs|childrens|womans|foots|tooths)\\b|\\ban?\\s+(?:information|advice|furniture|equipment|luggage|homework|news|money)\\b",
+      "flags": "i",
+      "tip_ar": "بعض الأسماء الإنجليزية ما تجمع وما ياخذ a، مع إنها تجمع أو تعد بالعربي. وبعض الجموع شاذة.",
+      "fix_en": "I need some information.",
+      "hits": [
+        "I need some informations.",
+        "Thanks for your advices.",
+        "We bought new furnitures.",
+        "Pack your luggages.",
+        "Three childs are in the car.",
+        "I need an advice.",
+        "She has a homework tonight."
+      ],
+      "misses": [
+        "I need some information.",
+        "Thanks for your advice.",
+        "We bought new furniture.",
+        "Pack your luggage.",
+        "Three children are in the car.",
+        "I need a piece of advice.",
+        "I have good news.",
+        "There are many people."
+      ]
+    },
+    {
+      "id": "relative-resumptive-pronoun",
+      "scope": "grammar",
+      "fromUnit": "b1",
+      "priority": 2,
+      "pattern": "\\b(?:the|a|an|this|that|these|those|my|our)\\s+\\w+\\s+(?:that|which|who|whom)\\s+(?:i|we|you|they|he|she)\\s+(?:bought|saw|met|booked|rented|cooked|made|ate|visited|read|watched|liked|took|lost|found|wrote|drove|ordered|tried|forgot|loved|needed|sold|chose|used|opened|fixed|have|like|love|need|use|buy|see|know)\\s+(?:it|him|her|them)\\b",
+      "flags": "i",
+      "tip_ar": "بالعربي نعيد الضمير في الجملة الموصولة (الكتاب اللي اشتريته). بالإنجليزي الاسم الموصول يكفي وما نعيده.",
+      "fix_en": "This is the book that I bought.",
+      "hits": [
+        "This is the book that I bought it.",
+        "The man who I met him is kind.",
+        "The car which we rented it is new.",
+        "The hotel that they booked it was nice.",
+        "I love the shirt which I bought it.",
+        "That is the restaurant that we visited it."
+      ],
+      "misses": [
+        "This is the book that I bought.",
+        "The man who I met is kind.",
+        "I know that I bought it.",
+        "The book that I gave him was old.",
+        "The food that she cooked was good.",
+        "The man who I met told me about it."
+      ]
+    },
+    {
+      "id": "say-with-person",
+      "scope": "grammar",
+      "fromUnit": "0.3",
+      "priority": 2,
+      "pattern": "\\b(?:say|says|said|saying)\\s+(?:me|us|him)\\b",
+      "flags": "i",
+      "tip_ar": "الفعل say ما ياخذ الشخص مباشرة. في فعل ثاني يشتغل مع الشخص بدون حرف.",
+      "fix_en": "He told me to wait.",
+      "hits": [
+        "He said me to wait.",
+        "Don't say me that.",
+        "She says us the news.",
+        "I said him yes.",
+        "Please say me the price."
+      ],
+      "misses": [
+        "He told me to wait.",
+        "He said to me to wait.",
+        "She said hello.",
+        "Say hello to him.",
+        "Please tell me the price."
+      ]
+    },
+    {
+      "id": "collocation-make-do",
+      "scope": "grammar",
+      "fromUnit": "0.3",
+      "priority": 1,
+      "pattern": "\\b(?:make|makes|made|making)\\s+(?:a\\s+|my\\s+|the\\s+|his\\s+|her\\s+|our\\s+|your\\s+|their\\s+)?(?:homework|shower|sport)\\b|\\b(?:make|makes|made|making)\\s+a\\s+(?:party|photo)\\b(?!\\s+(?:album|book|collage|frame|hat|hats|bag|bags|favors))|\\b(?:do|does|did|doing)\\s+(?:a|an|many)\\s+(?:big\\s+|small\\s+|huge\\s+)?(?:mistakes?|decisions?|appointments?|suggestions?|noise|progress)\\b",
+      "flags": "i",
+      "tip_ar": "الأفعال make و do و take و have ما تتبادل. كل كلمة تمشي مع فعلها، والعربي يستخدم (سوّى) لكل شي.",
+      "fix_en": "I did my homework. / I made a mistake.",
+      "hits": [
+        "I make my homework every night.",
+        "She makes shower after work.",
+        "We made a party for him.",
+        "I make sport on Friday.",
+        "Let's make a photo.",
+        "I did a mistake.",
+        "You do many mistakes.",
+        "She did a decision."
+      ],
+      "misses": [
+        "I did my homework every night.",
+        "She takes a shower after work.",
+        "We had a party for him.",
+        "I play sports on Friday.",
+        "Let's take a photo.",
+        "I made a mistake.",
+        "You make many mistakes.",
+        "She made a decision.",
+        "Let us make an appointment.",
+        "We made a photo album."
+      ]
+    },
+    {
+      "id": "wish-for-hope",
+      "scope": "grammar",
+      "fromUnit": "b1",
+      "priority": 2,
+      "pattern": "\\bi\\s+wish\\s+(?:you|he|she|they|we)\\s+(?:enjoy|enjoys|will|can|have|get|succeed|pass|win|arrive|come|feel|like|go|see|visit)\\b",
+      "flags": "i",
+      "tip_ar": "كلمة wish بمعنى (أتمنى لك) تنقال مع نوع معين من الجمل. التمنّي لشي قادم أو ممكن يعتمد على فعل ثاني.",
+      "fix_en": "I hope you enjoy the trip.",
+      "hits": [
+        "I wish you enjoy the trip.",
+        "I wish you will pass the test.",
+        "I wish you can come.",
+        "I wish he get better soon.",
+        "I wish they have a safe trip."
+      ],
+      "misses": [
+        "I hope you enjoy the trip.",
+        "I wish you luck.",
+        "I wish you a safe trip.",
+        "I wish I could come.",
+        "I wish you had called.",
+        "I wish she were here.",
+        "I wish you well."
+      ]
+    },
+    {
+      "id": "word-job-vs-work",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 1,
+      "pattern": "\\b(?:go|goes|going|went|come|comes|came|late)\\s+to\\s+(?:the\\s+)?job\\b(?!\\s+(?:interview|fair|site|training))|\\b(?:have|has|had|find|found|got|get|need|want|lost|lose|change|changed)\\s+(?:a|an)\\s+(?:new\\s+|good\\s+|great\\s+|better\\s+|nice\\s+)?work\\b(?!\\s+(?:ethic|permit|schedule|space|life|experience|group|force|day|week|team|visa|environment|order|plan|session|of|meeting|call|email|phone|laptop|trip|dinner|party|break|appointment|colleague|friend|project)\\b)",
+      "flags": "i",
+      "tip_ar": "job و work يبانوا نفس الشي بالعربي (شغل). work تنقال عن النشاط، job عن الوظيفة نفسها. فكّر أي وحدة المقصودة في جملتك.",
+      "fix_en": "I go to work at seven. / I found a new job.",
+      "hits": [
+        "I go to job at seven.",
+        "She is going to the job early.",
+        "He came to job late.",
+        "I found a new work.",
+        "I have a work in Doha.",
+        "I need a good work."
+      ],
+      "misses": [
+        "I go to work at seven.",
+        "I found a new job.",
+        "I have a lot of work.",
+        "She has a good work ethic.",
+        "I lost my job.",
+        "I got the job.",
+        "I go to my job interview on Monday.",
+        "I found new work as a driver.",
+        "I go to my job by bus.",
+        "I have a work meeting at ten."
+      ]
+    },
+    {
+      "id": "there-is-missing",
+      "scope": "grammar",
+      "fromUnit": "0.4",
+      "priority": 2,
+      "pattern": "\\b(?:in|at|near)\\s+(?:my|our|the|this)\\s+\\w+\\s+(?:has|have)\\s+(?:a|an|many|some|two|three|a lot of|lots of|no|one|\\d+)\\b",
+      "flags": "i",
+      "tip_ar": "بالعربي نقول (في مدينتي حدائق كثيرة). الإنجليزي ما يبدأ هالجملة بالمكان وبعدها has مباشرة.",
+      "fix_en": "There are many parks in my city.",
+      "hits": [
+        "In my city have many parks.",
+        "In my office has a small kitchen.",
+        "At the hotel have a pool.",
+        "In the village have two shops.",
+        "In our house has three rooms."
+      ],
+      "misses": [
+        "There are many parks in my city.",
+        "In my office there is a small kitchen.",
+        "My city has many parks.",
+        "The hotel has a pool.",
+        "At the hotel we have a pool.",
+        "In my house I have three rooms."
+      ]
+    },
+    {
+      "id": "adjective-after-noun",
+      "scope": "grammar",
+      "fromUnit": "0.3",
+      "priority": 2,
+      "pattern": "\\b(?:a|an)\\s+(?:car|house|city|food|man|woman|book|hotel|phone|bag|room|shirt|restaurant)\\s+(?:big|small|nice|beautiful|expensive|cheap|fast|red|white|black|blue|green|tall|old)\\b(?!\\s+enough\\b)",
+      "flags": "i",
+      "tip_ar": "الصفة في الإنجليزي تجي قبل الاسم، عكس العربي (سيارة كبيرة). رتّب الكلمتين.",
+      "fix_en": "I have a big car.",
+      "hits": [
+        "I have a car big.",
+        "She lives in a house beautiful.",
+        "We stayed in a hotel nice.",
+        "I want a phone cheap.",
+        "He bought a bag red."
+      ],
+      "misses": [
+        "I have a big car.",
+        "She lives in a beautiful house.",
+        "The hotel is nice.",
+        "I want a cheap phone.",
+        "We need a house big enough for six.",
+        "I found the hotel nice."
+      ]
+    },
+    {
+      "id": "comparative-errors",
+      "scope": "grammar",
+      "fromUnit": "0.6",
+      "priority": 2,
+      "pattern": "\\b(?:more|most)\\s+(?:better|best|worse|worst|easier|easiest|cheaper|cheapest|bigger|biggest|faster|fastest|older|oldest|nicer|nicest|taller|smaller)\\b|\\b(?:bigger|smaller|better|worse|cheaper|faster|slower|older|younger|easier|harder|taller|nicer|higher|more expensive|more beautiful|more difficult|more interesting|more comfortable)\\s+(?:from\\b(?!\\s+(?:now|then|here|there|today|tomorrow))|then\\s+(?:me|you|him|her|us|them|my|your|his|our|their|the|a|an|that|this|it)\\b)",
+      "flags": "i",
+      "tip_ar": "المقارنة في الإنجليزي ما تحتاج كلمة زيادة مع الصفة اللي فيها علامة، وكلمة (من) تتغير في المقارنة.",
+      "fix_en": "It is cheaper than that one.",
+      "hits": [
+        "This one is more better.",
+        "It is more cheaper here.",
+        "He is the most best player.",
+        "Doha is bigger from my city.",
+        "This phone is cheaper from that one.",
+        "She is taller then me.",
+        "It is more expensive from the other."
+      ],
+      "misses": [
+        "This one is better.",
+        "It is cheaper here.",
+        "He is the best player.",
+        "Doha is bigger than my city.",
+        "It will be better from now on.",
+        "It is more expensive than that one.",
+        "It is the most expensive."
+      ]
+    },
+    {
+      "id": "age-with-have",
+      "scope": "grammar",
+      "fromUnit": "0.1",
+      "priority": 2,
+      "pattern": "\\b(?:i|he|she|we|they|my \\w+)\\s+(?:have|has)\\s+(?:\\d+|\\w+ty|\\w+teen)\\s+years?\\s+old\\b|\\b(?:have|has)\\s+\\d{2}\\s+years?\\s*(?:[.!?,]|$)",
+      "flags": "i",
+      "tip_ar": "بالعربي (عندي 25 سنة). بالإنجليزي العمر يتقال بفعل ثاني غير فعل الملكية.",
+      "fix_en": "I am 25 years old.",
+      "hits": [
+        "I have 25 years old.",
+        "My brother has 30 years old.",
+        "She has twenty years old.",
+        "He has fifteen years old.",
+        "I have 28 years."
+      ],
+      "misses": [
+        "I am 25 years old.",
+        "My brother is 30 years old.",
+        "I have 25 years of experience.",
+        "I have 10 years until I retire.",
+        "She is twenty."
+      ]
+    },
+    {
+      "id": "quantity-much-many",
+      "scope": "grammar",
+      "fromUnit": "0.2",
+      "priority": 2,
+      "pattern": "\\bhow\\s+many\\s+(?:money|water|time|information|luggage|rice|food|homework|traffic)\\b|\\bhow\\s+much\\s+(?:books|cars|friends|people|days|hours|years|students|brothers|children|rooms|minutes|times|bags|tickets|kilometers|pages)\\b",
+      "flags": "i",
+      "tip_ar": "بالعربي كلمة (كم) واحدة. بالإنجليزي في كلمتين، وكل وحدة تتعلق بنوع الاسم اللي بعدها.",
+      "fix_en": "How much money do you have?",
+      "hits": [
+        "How many money do you have?",
+        "How many time do we need?",
+        "How much people are coming?",
+        "How much days are you staying?",
+        "How many water do you drink?"
+      ],
+      "misses": [
+        "How much money do you have?",
+        "How many days are you staying?",
+        "How much time do we need?",
+        "How many people are coming?",
+        "How many times did you call?"
+      ]
+    },
+    {
+      "id": "perfect-with-since-for",
+      "scope": "grammar",
+      "fromUnit": "b1",
+      "priority": 2,
+      "pattern": "\\b(?:i am|i'm|we are|we're|they are|they're|he is|he's|she is|she's)\\s+(?:living|working|studying|learning|using|teaching|driving)\\b[^.!?]*\\bsince\\s+(?:\\d+|last|two|three|four|five|six|seven|eight|ten|yesterday)\\b|\\b(?:i|we|they)\\s+(?:live|work|study|learn|know)\\b[^.!?]*\\bsince\\s+(?:\\d+|last|two|three|four|five|six|seven|eight|ten|yesterday)\\b|\\b(?:i|we|they)\\s+(?:live|work|study|learn|know)\\b[^.!?]*\\bfrom\\s+(?:\\d+|two|three|four|five|six|a)\\s+(?:years?|months?|weeks?|days?)\\b",
+      "flags": "i",
+      "tip_ar": "لما تتكلم عن شي بدأ في الماضي وما زال مستمر، الإنجليزي ما يستخدم الحاضر البسيط ولا المستمر مثل العربي.",
+      "fix_en": "I have lived here since 2019.",
+      "hits": [
+        "I am living here since 2019.",
+        "I'm working here since last year.",
+        "I live in Doha since 2020.",
+        "We work together since five years.",
+        "I know him since ten years.",
+        "I know him from five years.",
+        "We study English from two years."
+      ],
+      "misses": [
+        "I have lived here since 2019.",
+        "I've worked here since last year.",
+        "I live in Doha with my family.",
+        "I've known him for ten years.",
+        "I work here from Sunday to Thursday.",
+        "Since 2019 I have lived here."
+      ]
+    },
+    {
+      "id": "double-linker",
+      "scope": "grammar",
+      "fromUnit": "b1",
+      "priority": 3,
+      "pattern": "^because(?:\\s+\\w+){2,9}?\\s+so\\s+(?:i|we|he|she|they|you|it|the)\\b|^although(?:\\s+\\w+){2,9}?\\s+but\\s+(?:i|we|he|she|they|you|it|the)\\b",
+      "flags": "i",
+      "tip_ar": "بالعربي ممكن نستخدم أداتين ربط في نفس الجملة. بالإنجليزي واحدة تكفي.",
+      "fix_en": "Because it was late, I went home.",
+      "hits": [
+        "Because it was late, so I went home.",
+        "Because the road was closed, so we turned back.",
+        "Although it was cold, but we went out.",
+        "Although he is busy, but he helped me.",
+        "Although the price is high, but I like it."
+      ],
+      "misses": [
+        "Because it was late, I went home.",
+        "It was late, so I went home.",
+        "I went home because it was late.",
+        "Although it was cold, we went out.",
+        "It was cold, but we went out."
+      ]
+    },
+    {
+      "id": "spelling-danger-words",
+      "scope": "spelling",
+      "fromUnit": "0.1",
+      "priority": 2,
+      "pattern": "\\b(?:becouse|becuase|becaus|diffrent|diferent|beatiful|beautifull|togather|freind|frend|tommorow|tomorow|intresting|intersting|comfertable|definately|recieve|goverment|enviroment|wich|wensday|wendsday|alot)\\b",
+      "flags": "i",
+      "tip_ar": "في كلمة مكتوبة غلط، غالباً حرف علة ناقص أو بمكان غلط. دقق في الكلمات اللي طويلة أو فيها حروف متحركة كثيرة.",
+      "fix_en": "because / different / beautiful / together / friend / tomorrow",
+      "typedOnly": true,
+      "hits": [
+        "I came becouse I was late.",
+        "It is a diffrent idea.",
+        "She is beatiful.",
+        "We went togather.",
+        "My freind is here.",
+        "I will call you tommorow.",
+        "I have alot of work."
+      ],
+      "misses": [
+        "I came because I was late.",
+        "It is a different idea.",
+        "She is beautiful.",
+        "We went together.",
+        "My friend is here.",
+        "I will call you tomorrow.",
+        "I have a lot of work."
+      ]
+    },
+    {
+      "id": "spelling-think-thing",
+      "scope": "spelling",
+      "fromUnit": "0.1",
+      "priority": 3,
+      "pattern": "\\b(?:i|we|you|they|do not|did not)\\s+thing\\b",
+      "flags": "i",
+      "tip_ar": "think و thing كلمتين مختلفتين بالمعنى وبالحرف الأخير. هنا المعنى يحتاج الثانية.",
+      "fix_en": "I think so.",
+      "typedOnly": true,
+      "hits": [
+        "I thing it is good.",
+        "Do you thing so?",
+        "We thing you are right.",
+        "I don't thing so.",
+        "They thing it is late."
+      ],
+      "misses": [
+        "I think so.",
+        "What is that thing?",
+        "Every little thing helps.",
+        "The first thing I do is call.",
+        "Do you think so?",
+        "I do my thing."
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@ export function startRouter(routes, mount) {
   let renderId = 0;
   async function render() {
     const id = ++renderId;
+    clearStaleToast(); // the old screen's toast goes at once, not after the next screen loads
     const route = routes[currentPath()] ?? routes['/'];
     const view = await route();
     if (id !== renderId) return; // a newer navigation started while we were rendering

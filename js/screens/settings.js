@@ -9,6 +9,7 @@ import { dateKey, emptyStats, markStudied } from '../stats.js';
 import { makeBackupFile, saveBackup } from '../backup.js';
 import { cuePicker } from './cue-picker.js';
 import { importControl } from './import-backup.js';
+import { goalModeSection, contentSection } from './plan-settings.js';
 
 function lessonSection(profile, saved) {
   const options = MINUTE_OPTIONS.map(({ value, label, badge }) => ({ value, label, badge }));
@@ -118,6 +119,8 @@ export async function settingsScreen() {
     back: '#/',
     body: [
       lessonSection(profile, saved),
+      goalModeSection(profile, saved),
+      await contentSection(profile),
       voiceSection(profile),
       backup.el,
       await storageSection(),

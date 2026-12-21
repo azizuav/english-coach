@@ -76,6 +76,8 @@ export function toast(message) {
 }
 
 /** Called on every route render: a toast from another screen disappears at once. */
+export const hideToast = () => document.querySelector('.toast.show')?.classList.remove('show');
+
 export function clearStaleToast() {
   const el = document.querySelector('.toast.show');
   if (el && el.dataset.hash !== location.hash) el.classList.remove('show');

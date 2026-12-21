@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "phase": "phase0",
+  "units": [
+    { "id": "b0-01", "label": "0.1", "type": "unit", "title_ar": "أنا وشغلي", "title_en": "Who I am", "canDo_ar": "أعرّف بنفسي",
+      "studyDays": { "at20": 8, "at25": 6 }, "patternIds": ["p-be", "p-ps"], "itemIds": ["b0-01-c01", "b0-01-c02", "b0-01-c03", "b0-01-c04", "b0-01-c05", "b0-01-c06", "b0-01-c07"],
+      "replyIds": ["b0-01-r01", "b0-01-r02", "b0-01-r03", "b0-01-r04"], "checkReplyIds": ["b0-01-r05"], "storyId": "b0-01-s1" },
+    { "id": "b0-02", "label": "0.2", "type": "unit", "title_ar": "الروتين", "title_en": "Daily routine", "canDo_ar": "أحكي روتيني",
+      "studyDays": { "at20": "7-9", "at25": "5-6" }, "patternIds": [], "itemIds": ["b0-02-c01"], "replyIds": [] },
+    { "id": "r0-a", "label": "r0-a", "type": "review", "title_ar": "تثبيت", "title_en": "Review", "studyDays": { "at20": 4, "at25": "3-4" },
+      "patternIds": [], "itemIds": [], "replyIds": [] }
+  ],
+  "items": [
+    { "id": "b0-01-c01", "unitId": "b0-01", "en": "Nice to meet you.", "ar": "تشرفنا", "variants": [], "example_en": "Nice to meet you, Sara.", "example_ar": "تشرفنا يا سارة." },
+    { "id": "b0-01-c02", "unitId": "b0-01", "en": "Let me introduce myself.", "ar": "خلني أعرّفك بنفسي", "variants": ["Let me introduce myself"] },
+    { "id": "b0-01-c03", "unitId": "b0-01", "en": "I'm from (city).", "ar": "أنا من (مدينة)", "variants": [] },
+    { "id": "b0-01-c04", "unitId": "b0-01", "en": "I live with my family.", "ar": "أسكن مع عائلتي", "variants": [] },
+    { "id": "b0-01-c05", "unitId": "b0-01", "en": "I work for a company.", "ar": "أشتغل في شركة", "variants": ["I work at a company"], "spellings": ["I work for a compny"] },
+    { "id": "b0-01-c06", "unitId": "b0-01", "en": "I work in a team.", "ar": "أشتغل ضمن فريق", "variants": [] },
+    { "id": "b0-01-c07", "unitId": "b0-01", "en": "I'm married.", "ar": "أنا متزوج", "variants": [] },
+    { "id": "seed-01", "unitId": "b0-01", "en": "How are you?", "ar": "كيف حالك", "seed": true },
+    { "id": "b0-02-c01", "unitId": "b0-02", "en": "I wake up early.", "ar": "أصحى بدري", "variants": [] }
+  ],
+  "patterns": [
+    { "id": "p-be", "title_ar": "am / is / are", "explain_ar": "لازم فعل ربط بين الضمير والصفة.", "formula": "I'm / he's + adjective",
+      "examples": [{ "en": "I'm married.", "ar": "أنا متزوج." }],
+      "drills": [{ "prompt_ar": "أنا متزوج", "answer_en": "I'm married.", "alternatives": ["I am married."], "itemIds": ["b0-01-c07"] },
+        { "prompt_ar": "هو من الرياض", "answer_en": "He's from Riyadh.", "alternatives": ["He is from Riyadh."] },
+        { "prompt_ar": "نحن في الشركة", "answer_en": "We're at the company." }] },
+    { "id": "p-ps", "title_ar": "الحاضر البسيط", "explain_ar": "مع he/she نضيف s.", "formula": "he/she + verb+s", "examples": [],
+      "drills": [{ "prompt_ar": "أخوي يشتغل في بنك", "answer_en": "My brother works for a bank." }] }
+  ],
+  "replies": [
+    { "id": "b0-01-r01", "unitId": "b0-01", "format": "short", "prompt_ar": "عرّف بنفسك: اسمك ومن وين.", "model_en": "Nice to meet you. I'm from Riyadh.",
+      "alternatives_en": ["Hello, nice to meet you. I am from Riyadh."], "keyChunks": ["b0-01-c01", "b0-01-c03"], "tip_ar": "I'm from تحتاج I'm.", "trapIds": ["be-missing-adj"] },
+    { "id": "b0-01-r02", "unitId": "b0-01", "format": "short", "prompt_en": "Where do you work?", "model_en": "I work for a company in Riyadh.",
+      "alternatives_en": ["I work in a team at a company."], "keyChunks": ["b0-01-c05"], "tip_ar": "for a company." },
+    { "id": "b0-01-r03", "unitId": "b0-01", "format": "short", "anchor": true, "prompt_ar": "عرّف بنفسك بثلاث جمل.", "model_en": "I'm from Riyadh. I work for a company. I live with my family.",
+      "alternatives_en": ["I am from Riyadh. I work in a team."], "keyChunks": ["b0-01-c03", "b0-01-c05", "b0-01-c04"], "tip_ar": "ابدأ بـ I'm." },
+    { "id": "b0-01-r04", "unitId": "b0-01", "format": "message", "minWords": 12, "prompt_ar": "اكتب رسالة قصيرة تعرّف فيها بنفسك.",
+      "model_en": "Hello everyone. I'm Omar and I'm from Riyadh. I work for a company and I live with my family. I want to improve my English.",
+      "alternatives_en": ["Hi all. I am Omar. I work in a team at a company in Riyadh and I'm married."], "keyChunks": ["b0-01-c05"], "selfCheck_ar": ["ذكرت اسمك؟", "ذكرت شغلك؟"], "tip_ar": "ابدأ بتحية." },
+    { "id": "b0-01-r05", "unitId": "b0-01", "format": "short", "prompt_ar": "قل إنك متزوج.", "model_en": "I'm married.", "alternatives_en": ["I am married."], "keyChunks": ["b0-01-c07"] }
+  ],
+  "stories": [
+    { "id": "b0-01-s1", "unitId": "b0-01", "title_en": "Orientation Day", "title_ar": "يوم التعارف", "summary_model_en": "Omar meets Mona. They talk about work.",
+      "glossary": [{ "word": "introduce", "ar": "يعرّف", "itemId": "b0-01-c02" }, { "word": "team", "ar": "فريق" }],
+      "segments": [
+        { "id": "b0-01-s1.1", "predict_ar": "وش تتوقع يصير؟",
+          "sentences": [{ "id": "b0-01-s1.1.1", "en": "Nice to meet you.", "ar": "تشرفنا." },
+            { "id": "b0-01-s1.1.2", "en": "Please speak slowly.", "ar": "تكلم ببطء.", "soundFocus": "p-b" },
+            { "id": "b0-01-s1.1.3", "en": "I speak a little English.", "ar": "أتكلم إنجليزي قليل.", "soundFocus": "clusters" },
+            { "id": "b0-01-s1.1.4", "en": "I work for a company.", "ar": "أشتغل في شركة.", "soundFocus": "p-b" }],
+          "questions": [{ "q_ar": "مين يتكلم؟", "options": ["Omar", "Mona"], "answer": 0, "explain_ar": "عمر." }] },
+        { "id": "b0-01-s1.2", "predict_ar": "وش بعد؟", "sentences": [{ "id": "b0-01-s1.2.1", "en": "I work in a team.", "ar": "أشتغل ضمن فريق." }],
+          "questions": [{ "q_ar": "وين يشتغل؟", "options": ["team", "bank"], "answer": 0, "explain_ar": "فريق." }] }
+      ] }
+  ]
+}

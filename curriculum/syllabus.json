@@ -1,0 +1,4169 @@
+{
+  "version": 1,
+  "generated": "2026-12-21",
+  "status": "DRAFT - unit order awaits user approval",
+  "levelNote": "Word levels are the designer's reading of Oxford 3000; raw list is not in the repo; verify before content ships.",
+  "units": [
+    {
+      "id": "b0-01",
+      "label": "0.1",
+      "type": "unit",
+      "phase": "Bridge",
+      "cefr": "A2+",
+      "title_ar": "أنا وشغلي",
+      "title_en": "Who I am and what I do",
+      "canDo": "Can introduce myself, say where I live and work, describe my family and job in simple sentences, and ask a new person basic questions.",
+      "canDo_ar": "أقدر أعرّف بنفسي: من أنا، وين أشتغل وأسكن، عن عائلتي وشغلي، وأسأل شخص جديد أسئلة بسيطة.",
+      "patterns": [
+        "p-be",
+        "p-ps",
+        "p-psq"
+      ],
+      "studyDays": {
+        "at20": 8,
+        "at25": 6
+      },
+      "newItemsPerDay20": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        0
+      ],
+      "targetWords": [
+        {
+          "id": "b0-01-c01",
+          "word": "Nice to meet you.",
+          "headword": "meet",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c02",
+          "word": "Let me introduce myself.",
+          "headword": "introduce",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c03",
+          "word": "I'm from (city).",
+          "headword": "from",
+          "pos": "prep",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c04",
+          "word": "I live with my family.",
+          "headword": "family",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c05",
+          "word": "I live close to work.",
+          "headword": "close",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c06",
+          "word": "I work for a company.",
+          "headword": "company",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c07",
+          "word": "I work in a team.",
+          "headword": "team",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c08",
+          "word": "I work from home.",
+          "headword": "home",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c09",
+          "word": "I work long hours.",
+          "headword": "hour",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c10",
+          "word": "I work full-time.",
+          "headword": "full-time",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c11",
+          "word": "I'm responsible for (the schedule).",
+          "headword": "responsible",
+          "pos": "adj",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c12",
+          "word": "I deal with customers.",
+          "headword": "customer",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c13",
+          "word": "I use English at work.",
+          "headword": "use",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c14",
+          "word": "I need English for my job.",
+          "headword": "job",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c15",
+          "word": "I'm married.",
+          "headword": "married",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c16",
+          "word": "I have two kids.",
+          "headword": "kid",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c17",
+          "word": "My brother works for a bank.",
+          "headword": "bank",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c18",
+          "word": "She studies at university.",
+          "headword": "university",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c19",
+          "word": "He doesn't live here.",
+          "headword": "live",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c20",
+          "word": "I don't work on weekends.",
+          "headword": "weekend",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c21",
+          "word": "What do you do?",
+          "headword": "do",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-01-c22",
+          "word": "Where do you work?",
+          "headword": "work",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-01-c23",
+          "word": "Do you like your job?",
+          "headword": "like",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-01-c24",
+          "word": "Do you live near here?",
+          "headword": "near",
+          "pos": "prep",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c25",
+          "word": "How about you?",
+          "headword": "about",
+          "pos": "prep",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-01-c26",
+          "word": "What do you do in your free time?",
+          "headword": "free time",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c27",
+          "word": "I'm interested in (football).",
+          "headword": "interested",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c28",
+          "word": "I'm good at (cooking).",
+          "headword": "good",
+          "pos": "adj",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c29",
+          "word": "I'm not very good at (English).",
+          "headword": "very",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c30",
+          "word": "I speak Arabic and a little English.",
+          "headword": "speak",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c31",
+          "word": "I want to improve my English.",
+          "headword": "improve",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c32",
+          "word": "I really enjoy my work.",
+          "headword": "enjoy",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-01-c33",
+          "word": "I don't understand. Please speak slowly.",
+          "headword": "slowly",
+          "pos": "adv",
+          "cefr": "A2",
+          "source": "oxford3000"
+        }
+      ],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [
+        {
+          "id": "b0-01-r01",
+          "format": "short",
+          "prompt_ar": "أول يوم في دورة إنجليزي. شخص جنبك مدّ يده وسلّم. عرّف بنفسك: اسمك ومن وين.",
+          "keyChunks": [
+            "b0-01-c01",
+            "b0-01-c03",
+            "b0-01-c02"
+          ],
+          "trapIds": [
+            "t-be-missing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-01-r02",
+          "format": "short",
+          "prompt_ar": "جارك الجديد سألك: What do you do? جاوبه عن شغلك ووين تشتغل.",
+          "keyChunks": [
+            "b0-01-c06",
+            "b0-01-c09",
+            "b0-01-c21"
+          ],
+          "trapIds": [
+            "t-be-missing",
+            "t-spell-core"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-01-r03",
+          "format": "short",
+          "prompt_ar": "في مؤتمر، ضيف أجنبي جنبك على الغدا. عرّف بنفسك بـ 3 جمل: من أنت، وين تشتغل، وين تسكن. (مرجعي)",
+          "keyChunks": [
+            "b0-01-c03",
+            "b0-01-c06",
+            "b0-01-c05",
+            "b0-01-c04"
+          ],
+          "trapIds": [
+            "t-be-missing",
+            "t-3s-missing"
+          ],
+          "anchor": true,
+          "job": false
+        },
+        {
+          "id": "b0-01-r04",
+          "format": "short",
+          "prompt_ar": "زميلك سألك عن عائلتك. قل إنك متزوج وعندك ولدين (غيّر حسب وضعك) وتسكن مع عائلتك.",
+          "keyChunks": [
+            "b0-01-c15",
+            "b0-01-c16",
+            "b0-01-c04"
+          ],
+          "trapIds": [
+            "t-be-missing",
+            "t-am-verb"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-01-r05",
+          "format": "short",
+          "prompt_ar": "مديرك الجديد يبي يعرف شغلك. قل له إنك مسؤول عن شي محدد وتتعامل مع العملاء وتستخدم الإنجليزي في الشغل.",
+          "keyChunks": [
+            "b0-01-c11",
+            "b0-01-c12",
+            "b0-01-c07",
+            "b0-01-c13"
+          ],
+          "trapIds": [
+            "t-3s-missing"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-01-r06",
+          "format": "questions",
+          "prompt_ar": "جارتك الجديدة أجنبية. اسألها 3 أسئلة: وين تشتغل، هل تسكن قريب، وش تسوي بوقت فراغها.",
+          "keyChunks": [
+            "b0-01-c22",
+            "b0-01-c24",
+            "b0-01-c26"
+          ],
+          "trapIds": [
+            "t-q-no-aux",
+            "t-does-3s"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-01-r07",
+          "format": "short",
+          "prompt_ar": "صديقك الأجنبي سألك عن أهلك. قل: أخوي يشتغل في بنك، وزوجتي تدرس في الجامعة، وأخوك الثاني ما يسكن هنا.",
+          "keyChunks": [
+            "b0-01-c17",
+            "b0-01-c18",
+            "b0-01-c19"
+          ],
+          "trapIds": [
+            "t-3s-missing",
+            "t-dont-3s"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-01-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة \"يوم التعارف\". أعد القصة بـ 3 جمل: من عمر، وين يشتغل، وش تسوي منى.",
+          "keyChunks": [
+            "b0-01-c06",
+            "b0-01-c17",
+            "b0-01-c18"
+          ],
+          "trapIds": [
+            "t-3s-missing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-01-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت أول، بعدين اكتبها: قدّم نفسك لمجموعة في 3 جمل وقل إنك تبي تحسّن إنجليزيك.",
+          "keyChunks": [
+            "b0-01-c02",
+            "b0-01-c30",
+            "b0-01-c31"
+          ],
+          "trapIds": [],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-01-r10",
+          "format": "message",
+          "prompt_ar": "اكتب رسالة قصيرة (30–40 كلمة) لمجموعة تعلّم إنجليزي على الإنترنت: عرّف بنفسك، شغلك، واهتمامك.",
+          "keyChunks": [
+            "b0-01-c27",
+            "b0-01-c28",
+            "b0-01-c32",
+            "b0-01-c30",
+            "b0-01-c31"
+          ],
+          "trapIds": [
+            "t-be-missing",
+            "t-spell-core"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "Orientation Day",
+        "words": "110-140"
+      },
+      "status": "brief-ready-except-job-replies"
+    },
+    {
+      "id": "b0-02",
+      "label": "0.2",
+      "type": "unit",
+      "phase": "Bridge",
+      "cefr": "A2+",
+      "title_ar": "يومي العادي",
+      "title_en": "My daily routine",
+      "canDo": "Can describe a normal day and what I am doing right now, say how often I do things, and ask others about their day.",
+      "canDo_ar": "أقدر أوصف يومي العادي ووش أسوي الحين، وأقول كم مرة أسوي الشي، وأسأل غيري عن يومه.",
+      "patterns": [
+        "p-freq",
+        "p-pc",
+        "p-ps-pc"
+      ],
+      "studyDays": {
+        "at20": 8,
+        "at25": 6
+      },
+      "newItemsPerDay20": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        0
+      ],
+      "targetWords": [
+        {
+          "id": "b0-02-c01",
+          "word": "I wake up at six.",
+          "headword": "wake up",
+          "pos": "phr v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c02",
+          "word": "I get up early.",
+          "headword": "get up",
+          "pos": "phr v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c03",
+          "word": "I have breakfast at home.",
+          "headword": "breakfast",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c04",
+          "word": "I take a shower.",
+          "headword": "shower",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c05",
+          "word": "I take the kids to school.",
+          "headword": "school",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c06",
+          "word": "I drive to work.",
+          "headword": "drive",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c07",
+          "word": "It takes about half an hour.",
+          "headword": "take",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c08",
+          "word": "There's a lot of traffic.",
+          "headword": "traffic",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c09",
+          "word": "I start work at eight.",
+          "headword": "start",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c10",
+          "word": "I have a meeting at ten.",
+          "headword": "meeting",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c11",
+          "word": "I check my emails first.",
+          "headword": "check",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c12",
+          "word": "I have lunch around one.",
+          "headword": "around",
+          "pos": "prep",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c13",
+          "word": "I finish work at four.",
+          "headword": "finish",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c14",
+          "word": "I get home late.",
+          "headword": "late",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c15",
+          "word": "I cook dinner for the kids.",
+          "headword": "cook",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c16",
+          "word": "I watch TV in the evening.",
+          "headword": "evening",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c17",
+          "word": "I go to bed at eleven.",
+          "headword": "bed",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c18",
+          "word": "I usually walk after dinner.",
+          "headword": "usually",
+          "pos": "adv",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c19",
+          "word": "I always / never skip breakfast.",
+          "headword": "always",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c20",
+          "word": "Sometimes I work from home.",
+          "headword": "sometimes",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c21",
+          "word": "I visit my parents on Fridays.",
+          "headword": "Friday",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c22",
+          "word": "in the morning / in the afternoon / at night",
+          "headword": "morning",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c23",
+          "word": "What time do you get up?",
+          "headword": "time",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-02-c24",
+          "word": "How do you get to work?",
+          "headword": "get",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-02-c25",
+          "word": "What are you doing?",
+          "headword": "do",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-02-c26",
+          "word": "I'm busy right now.",
+          "headword": "busy",
+          "pos": "adj",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c27",
+          "word": "I'm on my way.",
+          "headword": "way",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "original"
+        },
+        {
+          "id": "b0-02-c28",
+          "word": "I'm driving. Call me later.",
+          "headword": "drive",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c29",
+          "word": "I'm waiting for a call.",
+          "headword": "wait",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c30",
+          "word": "I'm working on a report.",
+          "headword": "report",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c31",
+          "word": "He's having a meeting.",
+          "headword": "meeting",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c32",
+          "word": "She's talking to a customer.",
+          "headword": "talk",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-02-c33",
+          "word": "Sorry, I'm running late.",
+          "headword": "late",
+          "pos": "adj",
+          "cefr": "B1",
+          "source": "original"
+        },
+        {
+          "id": "b0-02-c34",
+          "word": "At the moment I work from home.",
+          "headword": "moment",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        }
+      ],
+      "recycleFrom": [
+        "b0-01"
+      ],
+      "recycleItems": [
+        "b0-01-c06",
+        "b0-01-c08",
+        "b0-01-c09",
+        "b0-01-c05",
+        "b0-01-c20",
+        "b0-01-c21",
+        "b0-01-c22",
+        "b0-01-c24",
+        "b0-01-c26",
+        "b0-01-c25",
+        "b0-01-c19",
+        "b0-01-c17",
+        "b0-01-c16",
+        "b0-01-c13",
+        "b0-01-c27"
+      ],
+      "situations": [
+        {
+          "id": "b0-02-r01",
+          "format": "short",
+          "prompt_ar": "صديق أجنبي سأل: What time do you get up? جاوبه وقل وش تسوي بعدها (فطور/دش).",
+          "keyChunks": [
+            "b0-02-c02",
+            "b0-02-c01",
+            "b0-02-c03",
+            "b0-02-c04",
+            "b0-02-c22"
+          ],
+          "trapIds": [
+            "t-prep-daypart",
+            "t-3s-missing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-02-r02",
+          "format": "short",
+          "prompt_ar": "زميلك سألك كيف تروح الشغل وكم تاخذ وقت.",
+          "keyChunks": [
+            "b0-02-c24",
+            "b0-02-c06",
+            "b0-02-c07",
+            "b0-02-c08"
+          ],
+          "trapIds": [
+            "t-be-base-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-02-r03",
+          "format": "short",
+          "prompt_ar": "صف يوم الدوام العادي بـ 4 جمل: من لما توصل لين ترجع البيت. (مرجعي)",
+          "keyChunks": [
+            "b0-02-c09",
+            "b0-02-c10",
+            "b0-02-c11",
+            "b0-02-c12",
+            "b0-02-c13",
+            "b0-02-c18"
+          ],
+          "trapIds": [
+            "t-3s-missing",
+            "t-prep-daypart"
+          ],
+          "anchor": true,
+          "job": true
+        },
+        {
+          "id": "b0-02-r04",
+          "format": "short",
+          "prompt_ar": "ضيف أجنبي سأل: وش تسوي بعد الشغل؟ ومتى تنام؟",
+          "keyChunks": [
+            "b0-02-c15",
+            "b0-02-c16",
+            "b0-02-c17",
+            "b0-02-c19"
+          ],
+          "trapIds": [
+            "t-prep-daypart"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-02-r05",
+          "format": "short",
+          "prompt_ar": "زميلك اتصل وسأل: Where are you? أنت في الزحمة وفي طريقك وبتتأخر شوي.",
+          "keyChunks": [
+            "b0-02-c27",
+            "b0-02-c28",
+            "b0-02-c33",
+            "b0-02-c08"
+          ],
+          "trapIds": [
+            "t-be-base-ing",
+            "t-stative-ing"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-02-r06",
+          "format": "questions",
+          "prompt_ar": "اسأل زميلك الجديد عن روتينه: متى يصحى، كيف يروح الشغل، وش يسوي يوم الجمعة.",
+          "keyChunks": [
+            "b0-02-c23",
+            "b0-02-c24",
+            "b0-02-c21"
+          ],
+          "trapIds": [
+            "t-q-no-aux",
+            "t-prep-day"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-02-r07",
+          "format": "short",
+          "prompt_ar": "أختك اتصلت وسألت: What are you doing? قل إنك تطبخ والأولاد يتفرجون على التلفزيون.",
+          "keyChunks": [
+            "b0-02-c25",
+            "b0-02-c15",
+            "b0-02-c16"
+          ],
+          "trapIds": [
+            "t-be-base-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-02-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة خالد (يومه العادي ويومه اليوم). أعدها بـ 3 جمل: وش يسوي عادةً، ووش يسوي اليوم.",
+          "keyChunks": [
+            "b0-02-c18",
+            "b0-02-c27",
+            "b0-02-c31",
+            "b0-02-c34"
+          ],
+          "trapIds": [
+            "t-3s-missing",
+            "t-be-base-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-02-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت أول ثم اكتبها: وش تسوي الحين، ووش تسوي عادةً في هالوقت.",
+          "keyChunks": [
+            "b0-02-c34",
+            "b0-02-c18",
+            "b0-02-c26"
+          ],
+          "trapIds": [
+            "t-now-present-simple"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-02-r10",
+          "format": "message",
+          "prompt_ar": "اكتب لزميل أجنبي (30–40 كلمة) عن يومك العادي وش تسوي هذا الأسبوع بالتحديد.",
+          "keyChunks": [
+            "b0-02-c18",
+            "b0-02-c20",
+            "b0-02-c30",
+            "b0-02-c09",
+            "b0-02-c13"
+          ],
+          "trapIds": [
+            "t-be-base-ing",
+            "t-prep-day"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "Khalid's Long Morning",
+        "words": "120-150"
+      },
+      "status": "brief-ready-except-job-replies"
+    },
+    {
+      "id": "b0-03",
+      "label": "0.3",
+      "type": "unit",
+      "phase": "Bridge",
+      "cefr": "A2+",
+      "title_ar": "وش سويت أمس والويكند؟",
+      "title_en": "What I did yesterday and last weekend",
+      "canDo": "Can say what I did yesterday or last weekend, say what I did not do, and ask someone about their weekend or trip.",
+      "canDo_ar": "أقدر أقول وش سويت أمس أو الويكند الماضي، وش ما سويت، وأسأل غيري عن ويكنده أو رحلته.",
+      "patterns": [
+        "p-was",
+        "p-past-reg",
+        "p-past-irr",
+        "p-past-negq"
+      ],
+      "studyDays": {
+        "at20": 8,
+        "at25": 6
+      },
+      "newItemsPerDay20": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "targetWords": [
+        {
+          "id": "b0-03-c01",
+          "word": "How was your weekend?",
+          "headword": "weekend",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-03-c02",
+          "word": "It was great. / It was a quiet weekend.",
+          "headword": "quiet",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c03",
+          "word": "I was at home all day.",
+          "headword": "all",
+          "pos": "det",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c04",
+          "word": "We were tired after the trip.",
+          "headword": "tired",
+          "pos": "adj",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c05",
+          "word": "The weather was nice.",
+          "headword": "weather",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c06",
+          "word": "What did you do last weekend?",
+          "headword": "last",
+          "pos": "adj",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-03-c07",
+          "word": "I went shopping.",
+          "headword": "shopping",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c08",
+          "word": "I went out with my friends.",
+          "headword": "out",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c09",
+          "word": "I visited my parents.",
+          "headword": "visit",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c10",
+          "word": "I stayed at home.",
+          "headword": "stay",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c11",
+          "word": "I met a friend for coffee.",
+          "headword": "coffee",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c12",
+          "word": "We had dinner at a restaurant.",
+          "headword": "restaurant",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c13",
+          "word": "I watched a movie.",
+          "headword": "movie",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c14",
+          "word": "I saw a match with my brother.",
+          "headword": "match",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c15",
+          "word": "We played football.",
+          "headword": "play",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c16",
+          "word": "I cooked lunch for the family.",
+          "headword": "cook",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c17",
+          "word": "I bought a new phone.",
+          "headword": "buy",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c18",
+          "word": "We traveled to another city.",
+          "headword": "travel",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c19",
+          "word": "I spent time with my family.",
+          "headword": "spend",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c20",
+          "word": "I relaxed at home.",
+          "headword": "relax",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c21",
+          "word": "I slept a lot.",
+          "headword": "sleep",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c22",
+          "word": "I woke up late.",
+          "headword": "wake up",
+          "pos": "phr v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c23",
+          "word": "I didn't do anything special.",
+          "headword": "special",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c24",
+          "word": "I didn't go out.",
+          "headword": "out",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c25",
+          "word": "I didn't have time.",
+          "headword": "time",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c26",
+          "word": "Did you have a good weekend?",
+          "headword": "good",
+          "pos": "adj",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-03-c27",
+          "word": "Where did you go?",
+          "headword": "go",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-03-c28",
+          "word": "Who did you go with?",
+          "headword": "with",
+          "pos": "prep",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-03-c29",
+          "word": "How was your trip?",
+          "headword": "trip",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c30",
+          "word": "What time did you get home?",
+          "headword": "home",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-03-c31",
+          "word": "I had a great time.",
+          "headword": "time",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c32",
+          "word": "It was too hot. / It was too far.",
+          "headword": "too",
+          "pos": "adv",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c33",
+          "word": "I forgot my keys.",
+          "headword": "forget",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c34",
+          "word": "I felt sick yesterday.",
+          "headword": "sick",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-03-c35",
+          "word": "I sent an email to my manager.",
+          "headword": "manager",
+          "pos": "n",
+          "cefr": "A2",
+          "source": "oxford3000"
+        }
+      ],
+      "recycleFrom": [
+        "b0-01",
+        "b0-02"
+      ],
+      "recycleItems": [
+        "b0-01-c22",
+        "b0-01-c17",
+        "b0-01-c16",
+        "b0-01-c26",
+        "b0-01-c27",
+        "b0-01-c32",
+        "b0-01-c24",
+        "b0-02-c01",
+        "b0-02-c14",
+        "b0-02-c10",
+        "b0-02-c11",
+        "b0-02-c23",
+        "b0-02-c21",
+        "b0-02-c26",
+        "b0-02-c06",
+        "b0-02-c08",
+        "b0-02-c17",
+        "b0-02-c05",
+        "b0-02-c15",
+        "b0-02-c16",
+        "b0-02-c12"
+      ],
+      "situations": [
+        {
+          "id": "b0-03-r01",
+          "format": "short",
+          "prompt_ar": "زميلك سأل: How was your weekend? قل إنه كان هادي وكنت في البيت مع العائلة.",
+          "keyChunks": [
+            "b0-03-c01",
+            "b0-03-c02",
+            "b0-03-c03",
+            "b0-03-c10",
+            "b0-03-c09"
+          ],
+          "trapIds": [
+            "t-be-missing",
+            "t-in-weekend"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-03-r02",
+          "format": "short",
+          "prompt_ar": "زميلك سألك: What did you do at work yesterday? جاوبه بجملتين.",
+          "keyChunks": [
+            "b0-02-c10",
+            "b0-02-c11",
+            "b0-03-c35"
+          ],
+          "trapIds": [
+            "t-irreg-overreg",
+            "t-did-past"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-03-r03",
+          "format": "short",
+          "prompt_ar": "احكِ عن آخر ويكند: وين رحت ووش سويت (4 جمل). (مرجعي)",
+          "keyChunks": [
+            "b0-03-c08",
+            "b0-03-c09",
+            "b0-03-c19",
+            "b0-03-c31",
+            "b0-03-c06"
+          ],
+          "trapIds": [
+            "t-irreg-overreg",
+            "t-in-weekend"
+          ],
+          "anchor": true,
+          "job": false
+        },
+        {
+          "id": "b0-03-r04",
+          "format": "short",
+          "prompt_ar": "قل إنك ما سويت شي مميز، ما طلعت، وما كان عندك وقت.",
+          "keyChunks": [
+            "b0-03-c23",
+            "b0-03-c24",
+            "b0-03-c25"
+          ],
+          "trapIds": [
+            "t-did-past"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-03-r05",
+          "format": "short",
+          "prompt_ar": "مديرك سأل عن التقرير. قل إنك أرسلت الإيميل أمس بس نسيت ترفق ملف (أو غيّر حسب شغلك).",
+          "keyChunks": [
+            "b0-03-c35",
+            "b0-03-c33"
+          ],
+          "trapIds": [
+            "t-irreg-overreg",
+            "t-yesterday-night"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-03-r06",
+          "format": "questions",
+          "prompt_ar": "زميلك رجع من رحلة. اسأله 3 أسئلة: وين راح، مع مين، وكيف كانت الرحلة.",
+          "keyChunks": [
+            "b0-03-c27",
+            "b0-03-c28",
+            "b0-03-c29",
+            "b0-03-c26"
+          ],
+          "trapIds": [
+            "t-q-no-aux",
+            "t-did-past"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-03-r07",
+          "format": "short",
+          "prompt_ar": "سافرت مدينة ثانية وكان الجو حار جداً والمشوار بعيد وتعبتوا.",
+          "keyChunks": [
+            "b0-03-c18",
+            "b0-03-c05",
+            "b0-03-c32",
+            "b0-03-c04"
+          ],
+          "trapIds": [
+            "t-be-missing",
+            "t-irreg-overreg"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-03-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة \"صباح الاثنين\". أعدها بـ 3–4 جمل: وين راح حمد وش سوت لينا.",
+          "keyChunks": [
+            "b0-03-c08",
+            "b0-03-c10",
+            "b0-03-c33"
+          ],
+          "trapIds": [
+            "t-irreg-overreg",
+            "t-3s-missing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-03-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت أول ثم اكتبها: وش سويت أمس من الصبح لين ما نمت.",
+          "keyChunks": [
+            "b0-03-c22",
+            "b0-03-c12",
+            "b0-03-c21",
+            "b0-03-c30"
+          ],
+          "trapIds": [
+            "t-tense-yesterday-present"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-03-r10",
+          "format": "message",
+          "prompt_ar": "اكتب لصديق أجنبي (30–40 كلمة) عن ويكندك: وين رحت وش سويت، واسأله سؤال عن ويكنده. (يشبه رد 2 في اختبار التحديد)",
+          "keyChunks": [
+            "b0-03-c06",
+            "b0-03-c11",
+            "b0-03-c08",
+            "b0-03-c31",
+            "b0-03-c01"
+          ],
+          "trapIds": [
+            "t-irreg-overreg",
+            "t-did-past",
+            "t-q-no-aux"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "Monday Morning",
+        "words": "130-150"
+      },
+      "status": "brief-ready-except-job-replies"
+    },
+    {
+      "id": "r0-a",
+      "label": "r0-a",
+      "type": "review",
+      "phase": "Bridge",
+      "cefr": "A2+",
+      "title_ar": "تثبيت 1: الحاضر والماضي",
+      "title_en": "Consolidation 1: present and past",
+      "canDo": "Can choose between present simple, present continuous and past simple by the time signal, and form questions with am/is/are, do/does and did.",
+      "canDo_ar": "أقدر أختار الزمن الصحيح (حاضر عادي، حاضر مستمر، ماضي) من كلمة الوقت، وأكوّن الأسئلة بـ is/do/did.",
+      "patterns": [
+        "p-contrast-tense",
+        "p-aux-choice",
+        "p-3p-forms"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "newItemsPerDay20": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "targetWords": [],
+      "recycleFrom": [
+        "b0-01",
+        "b0-02",
+        "b0-03"
+      ],
+      "recycleItems": [
+        "b0-01-c01",
+        "b0-01-c02",
+        "b0-01-c03",
+        "b0-01-c06",
+        "b0-01-c11",
+        "b0-01-c12",
+        "b0-01-c15",
+        "b0-01-c16",
+        "b0-01-c17",
+        "b0-01-c18",
+        "b0-01-c19",
+        "b0-01-c20",
+        "b0-01-c22",
+        "b0-01-c23",
+        "b0-01-c24",
+        "b0-01-c26",
+        "b0-01-c27",
+        "b0-01-c30",
+        "b0-01-c31",
+        "b0-01-c32",
+        "b0-02-c01",
+        "b0-02-c02",
+        "b0-02-c09",
+        "b0-02-c10",
+        "b0-02-c11",
+        "b0-02-c13",
+        "b0-02-c14",
+        "b0-02-c15",
+        "b0-02-c17",
+        "b0-02-c18",
+        "b0-02-c19",
+        "b0-02-c21",
+        "b0-02-c23",
+        "b0-02-c24",
+        "b0-02-c25",
+        "b0-02-c26",
+        "b0-02-c27",
+        "b0-02-c30",
+        "b0-02-c31",
+        "b0-02-c32",
+        "b0-02-c33",
+        "b0-02-c34",
+        "b0-02-c08",
+        "b0-02-c28",
+        "b0-03-c01",
+        "b0-03-c06",
+        "b0-03-c08",
+        "b0-03-c09",
+        "b0-03-c10",
+        "b0-03-c11",
+        "b0-03-c17",
+        "b0-03-c19",
+        "b0-03-c20",
+        "b0-03-c22",
+        "b0-03-c23",
+        "b0-03-c24",
+        "b0-03-c26",
+        "b0-03-c27",
+        "b0-03-c28",
+        "b0-03-c31",
+        "b0-03-c33",
+        "b0-03-c35",
+        "b0-03-c32",
+        "b0-03-c34"
+      ],
+      "situations": [
+        {
+          "id": "r0-a-r01",
+          "format": "short",
+          "prompt_ar": "قل وش تسوي عادةً في شغلك، وبعدين وش تسوي بالتحديد الحين.",
+          "keyChunks": [
+            "b0-02-c18",
+            "b0-02-c09",
+            "b0-02-c30",
+            "b0-02-c34"
+          ],
+          "trapIds": [
+            "t-now-present-simple",
+            "t-be-base-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-a-r02",
+          "format": "short",
+          "prompt_ar": "قل وش تسوي عادةً في الويكند ووش سويت الويكند الماضي.",
+          "keyChunks": [
+            "b0-02-c21",
+            "b0-03-c08",
+            "b0-03-c09",
+            "b0-03-c31"
+          ],
+          "trapIds": [
+            "t-tense-yesterday-present",
+            "t-in-weekend"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-a-r03",
+          "format": "short",
+          "prompt_ar": "نفس موقف 0.1 (مرجعي): ضيف أجنبي جنبك على الغدا، عرّف بنفسك وبشغلك وبروتينك وبويكندك (5–6 جمل).",
+          "keyChunks": [
+            "b0-01-c03",
+            "b0-01-c06",
+            "b0-02-c18",
+            "b0-03-c08"
+          ],
+          "trapIds": [
+            "t-be-missing",
+            "t-3s-missing",
+            "t-tense-yesterday-present"
+          ],
+          "anchor": true,
+          "job": false
+        },
+        {
+          "id": "r0-a-r04",
+          "format": "short",
+          "prompt_ar": "زميلك الأجنبي سأل ليش تأخرت أمس. شرح له وش صار (زحمة، نسيت شي) وإنك عادةً توصل بدري.",
+          "keyChunks": [
+            "b0-02-c08",
+            "b0-03-c33",
+            "b0-02-c33",
+            "b0-02-c18"
+          ],
+          "trapIds": [
+            "t-tense-yesterday-present",
+            "t-did-past"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "r0-a-r05",
+          "format": "short",
+          "prompt_ar": "مديرك اتصل: Where are you? أنت في الطريق، وطلعت متأخر لأنك نمت متأخر أمس.",
+          "keyChunks": [
+            "b0-02-c27",
+            "b0-03-c22",
+            "b0-03-c21",
+            "b0-02-c33"
+          ],
+          "trapIds": [
+            "t-be-base-ing",
+            "t-irreg-overreg"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "r0-a-r06",
+          "format": "questions",
+          "prompt_ar": "زميل جديد: اسأله 5 أسئلة: واحد عن شغله (do)، واحد عن اللي يسويه الحين (are)، واحد عن أمس (did)، واحد عن الويكند (was)، وواحد عن وقته الحر.",
+          "keyChunks": [
+            "b0-01-c21",
+            "b0-02-c25",
+            "b0-03-c06",
+            "b0-03-c01",
+            "b0-01-c26"
+          ],
+          "trapIds": [
+            "t-q-no-aux",
+            "t-does-3s",
+            "t-did-past"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-a-r07",
+          "format": "short",
+          "prompt_ar": "اوصف أخوك أو أختك في 3 جمل: وش يسوي عادةً، ووش يسوي الحين، ووش سوّى أمس.",
+          "keyChunks": [
+            "b0-01-c17",
+            "b0-02-c31",
+            "b0-03-c09"
+          ],
+          "trapIds": [
+            "t-3s-missing",
+            "t-be-base-ing",
+            "t-did-past"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-a-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة المكالمة (اليومي، اليوم، أمس). أعدها بـ 4 جمل.",
+          "keyChunks": [
+            "b0-02-c18",
+            "b0-02-c27",
+            "b0-03-c33",
+            "b0-02-c08"
+          ],
+          "trapIds": [
+            "t-tense-yesterday-present",
+            "t-3s-missing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-a-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت ثم اكتبها: يومك أمس مقابل يومك العادي.",
+          "keyChunks": [
+            "b0-03-c22",
+            "b0-02-c18",
+            "b0-02-c14",
+            "b0-02-c17"
+          ],
+          "trapIds": [
+            "t-tense-yesterday-present"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-a-r10",
+          "format": "message",
+          "prompt_ar": "اكتب (30–40 كلمة): وش تسوي عادةً في الويكند ووش سويت الويكند الماضي، واسأل صديقك سؤال. (يُكتب مرة ثانية بعد رسالة 0.3)",
+          "keyChunks": [
+            "b0-02-c18",
+            "b0-02-c21",
+            "b0-03-c08",
+            "b0-03-c31",
+            "b0-03-c06"
+          ],
+          "trapIds": [
+            "t-tense-yesterday-present",
+            "t-did-past"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "The Phone Call",
+        "words": "130-150"
+      },
+      "status": "brief-ready-except-job-replies"
+    },
+    {
+      "id": "b0-04",
+      "label": "0.4",
+      "type": "unit",
+      "phase": "Bridge",
+      "cefr": "A2+",
+      "title_ar": "خططي",
+      "title_en": "My plans",
+      "canDo": "Can talk about plans and arrangements, make a quick decision or promise, and ask about someone's plans.",
+      "canDo_ar": "أقدر أتكلم عن خططي وترتيباتي، وأقرر أو أعد بسرعة، وأسأل عن خطط غيري.",
+      "patterns": [
+        "p-going-to",
+        "p-will",
+        "p-pc-future"
+      ],
+      "studyDays": {
+        "at20": 8,
+        "at25": 5
+      },
+      "newItemsPerDay20": null,
+      "targetWords": [
+        {
+          "id": "b0-04-c01",
+          "word": "What are you going to do this weekend?",
+          "headword": "weekend",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c02",
+          "word": "I'm going to visit my parents next week.",
+          "headword": "next",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c03",
+          "word": "We're going to stay for a week.",
+          "headword": "stay",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c04",
+          "word": "I plan to start a new course.",
+          "headword": "plan",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c05",
+          "word": "I'm meeting a friend tonight.",
+          "headword": "tonight",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c06",
+          "word": "We're flying on Sunday.",
+          "headword": "fly",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c07",
+          "word": "I'll call you tomorrow.",
+          "headword": "call",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c08",
+          "word": "Don't worry, I'll help you.",
+          "headword": "worry",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c09",
+          "word": "I won't be late.",
+          "headword": "late",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c10",
+          "word": "Maybe I'll stay at home.",
+          "headword": "maybe",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c11",
+          "word": "I'm not sure yet.",
+          "headword": "sure",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c12",
+          "word": "Are you free on Friday?",
+          "headword": "free",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c13",
+          "word": "Let's meet at the mall at six.",
+          "headword": "meet",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c14",
+          "word": "I'm going to book a flight.",
+          "headword": "book",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c15",
+          "word": "I need to buy a ticket.",
+          "headword": "ticket",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c16",
+          "word": "I have to pack my bag.",
+          "headword": "pack",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c17",
+          "word": "We leave at six in the morning.",
+          "headword": "leave",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c18",
+          "word": "We arrive on Monday evening.",
+          "headword": "arrive",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c19",
+          "word": "It's going to rain tomorrow.",
+          "headword": "rain",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c20",
+          "word": "The forecast says it will be hot.",
+          "headword": "forecast",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c21",
+          "word": "I'm looking forward to the weekend.",
+          "headword": "look forward to",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c22",
+          "word": "I hope you enjoy the trip.",
+          "headword": "hope",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c23",
+          "word": "I haven't decided. -> I don't know yet.",
+          "headword": "know",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c24",
+          "word": "I have to finish it by Thursday.",
+          "headword": "finish",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c25",
+          "word": "We're starting a new project next month.",
+          "headword": "project",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c26",
+          "word": "I want to visit my cousin in another city.",
+          "headword": "cousin",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c27",
+          "word": "I'm taking a few days off in March.",
+          "headword": "day off",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        }
+      ],
+      "recycleFrom": [
+        "b0-01",
+        "b0-02",
+        "b0-03"
+      ],
+      "recycleItems": [
+        "b0-01-c04",
+        "b0-01-c07",
+        "b0-01-c10",
+        "b0-01-c14",
+        "b0-01-c28",
+        "b0-01-c29",
+        "b0-02-c03",
+        "b0-02-c04",
+        "b0-02-c07",
+        "b0-02-c22",
+        "b0-02-c29",
+        "b0-03-c14",
+        "b0-02-c21",
+        "b0-02-c28",
+        "b0-03-c01",
+        "b0-03-c05",
+        "b0-03-c09",
+        "b0-03-c12",
+        "b0-03-c16",
+        "b0-03-c19",
+        "b0-03-c23",
+        "b0-03-c26",
+        "b0-03-c30",
+        "b0-03-c33"
+      ],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline-provisional-words"
+    },
+    {
+      "id": "b0-05",
+      "label": "0.5",
+      "type": "unit",
+      "phase": "Bridge",
+      "cefr": "A2+",
+      "title_ar": "أطلب وأستأذن",
+      "title_en": "Asking and requesting",
+      "canDo": "Can make polite requests, ask permission, make offers and say yes or no politely at work, in restaurants and in shops.",
+      "canDo_ar": "أقدر أطلب وأستأذن وأعرض مساعدة وأرد بنعم أو لا بأدب في الشغل والمطعم والمحل.",
+      "patterns": [
+        "p-can-could",
+        "p-idlike",
+        "p-wouldyoulike"
+      ],
+      "studyDays": {
+        "at20": 8,
+        "at25": 5
+      },
+      "newItemsPerDay20": null,
+      "targetWords": [
+        {
+          "id": "b0-05-c01",
+          "word": "Can I have a glass of water?",
+          "headword": "glass",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c02",
+          "word": "Could you help me with this?",
+          "headword": "help",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c03",
+          "word": "I'd like a table for two, please.",
+          "headword": "table",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c04",
+          "word": "Would you like some tea?",
+          "headword": "tea",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c05",
+          "word": "Could I see the menu, please?",
+          "headword": "menu",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c06",
+          "word": "Could we have the bill, please?",
+          "headword": "bill",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c07",
+          "word": "Can I pay by card?",
+          "headword": "pay",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c08",
+          "word": "Could I borrow your pen?",
+          "headword": "borrow",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c09",
+          "word": "Could you lend me your charger?",
+          "headword": "lend",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c10",
+          "word": "Could you send me the details?",
+          "headword": "send",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c11",
+          "word": "Could you say that again, please?",
+          "headword": "again",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c12",
+          "word": "Could you speak more slowly?",
+          "headword": "slowly",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c13",
+          "word": "Can I ask you a question?",
+          "headword": "ask",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c14",
+          "word": "Do you mind if I open the window?",
+          "headword": "mind",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c15",
+          "word": "Is it OK if I leave early today?",
+          "headword": "leave",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c16",
+          "word": "Is it possible to change my appointment?",
+          "headword": "possible",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c17",
+          "word": "Could I take a day off next week?",
+          "headword": "day off",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c18",
+          "word": "Could you do me a favor?",
+          "headword": "favor",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c19",
+          "word": "Sure, go ahead. / Of course.",
+          "headword": "sure",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c20",
+          "word": "I'm sorry, I can't. I'm busy.",
+          "headword": "sorry",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c21",
+          "word": "No problem. / Thanks for your help.",
+          "headword": "problem",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c22",
+          "word": "I'd like to book a table for Friday.",
+          "headword": "book",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c23",
+          "word": "I'd like to order, please.",
+          "headword": "order",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c24",
+          "word": "Can you tell me where the exit is?",
+          "headword": "tell",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c25",
+          "word": "Could you give me a hand?",
+          "headword": "hand",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c26",
+          "word": "How do you spell that?",
+          "headword": "spell",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c27",
+          "word": "What does this word mean?",
+          "headword": "mean",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c28",
+          "word": "Could you wait a moment, please?",
+          "headword": "wait",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        }
+      ],
+      "recycleFrom": [
+        "b0-01",
+        "b0-03",
+        "b0-02"
+      ],
+      "recycleItems": [
+        "b0-01-c33",
+        "b0-03-c29",
+        "b0-03-c30",
+        "b0-01-c05",
+        "b0-01-c07",
+        "b0-01-c08",
+        "b0-01-c09",
+        "b0-01-c10",
+        "b0-01-c11",
+        "b0-01-c12",
+        "b0-01-c13",
+        "b0-01-c14",
+        "b0-02-c22",
+        "b0-02-c29",
+        "b0-03-c02",
+        "b0-03-c05",
+        "b0-03-c09",
+        "b0-03-c13",
+        "b0-03-c16",
+        "b0-03-c20",
+        "b0-03-c23",
+        "b0-03-c27",
+        "b0-03-c31",
+        "b0-03-c34"
+      ],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline-provisional-words"
+    },
+    {
+      "id": "b0-06",
+      "label": "0.6",
+      "type": "unit",
+      "phase": "Bridge",
+      "cefr": "B1-",
+      "title_ar": "أحب وأفضّل وأرى",
+      "title_en": "Likes and simple opinions",
+      "canDo": "Can say what I like and prefer, give a simple opinion with a reason, and agree or disagree politely.",
+      "canDo_ar": "أقدر أقول وش أحب وأفضّل، وأعطي رأي بسيط مع سبب، وأوافق أو أخالف بأدب.",
+      "patterns": [
+        "p-like-prefer",
+        "p-because-so",
+        "p-opinion"
+      ],
+      "studyDays": {
+        "at20": 8,
+        "at25": 5
+      },
+      "newItemsPerDay20": null,
+      "targetWords": [
+        {
+          "id": "b0-06-c01",
+          "word": "I like it because it is cheap.",
+          "headword": "cheap",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c02",
+          "word": "I love spending time with my family.",
+          "headword": "love",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c03",
+          "word": "I prefer tea to coffee.",
+          "headword": "prefer",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c04",
+          "word": "My favorite food is machboos.",
+          "headword": "favorite",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c05",
+          "word": "I like it because it is easy to use.",
+          "headword": "easy",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c06",
+          "word": "I think it is a good idea.",
+          "headword": "idea",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c07",
+          "word": "In my opinion, it is too expensive.",
+          "headword": "opinion",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c08",
+          "word": "I agree with you.",
+          "headword": "agree",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c09",
+          "word": "I don't agree. I think it is too small.",
+          "headword": "disagree",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c10",
+          "word": "I'm not sure about that.",
+          "headword": "sure",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c11",
+          "word": "That's a good idea.",
+          "headword": "idea",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c12",
+          "word": "That sounds great.",
+          "headword": "sound",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c13",
+          "word": "It depends on the price.",
+          "headword": "depend",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c14",
+          "word": "What do you think?",
+          "headword": "think",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c15",
+          "word": "Why do you like it?",
+          "headword": "why",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c16",
+          "word": "Do you agree?",
+          "headword": "agree",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c17",
+          "word": "Me too. / Me neither.",
+          "headword": "too",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c18",
+          "word": "I think so. / I don't think so.",
+          "headword": "think",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c19",
+          "word": "The film was boring, so I left.",
+          "headword": "boring",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c20",
+          "word": "It was an exciting game.",
+          "headword": "exciting",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c21",
+          "word": "I find it very interesting.",
+          "headword": "interesting",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c22",
+          "word": "I don't mind waiting.",
+          "headword": "mind",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c23",
+          "word": "It's too expensive, so I'm not going to buy it.",
+          "headword": "expensive",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c24",
+          "word": "The chair is really comfortable.",
+          "headword": "comfortable",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c25",
+          "word": "I like the city because it is safe.",
+          "headword": "safe",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c26",
+          "word": "I'm bored. / I'm excited.",
+          "headword": "bored",
+          "pos": "mixed",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c27",
+          "word": "I really like it, but it's a bit small.",
+          "headword": "really",
+          "pos": "mixed",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c28",
+          "word": "I like everything except the price.",
+          "headword": "except",
+          "pos": "mixed",
+          "cefr": "B1",
+          "source": "oxford3000"
+        }
+      ],
+      "recycleFrom": [
+        "b0-03",
+        "b0-01",
+        "b0-02"
+      ],
+      "recycleItems": [
+        "b0-03-c15",
+        "b0-03-c16",
+        "b0-01-c04",
+        "b0-01-c15",
+        "b0-01-c18",
+        "b0-01-c21",
+        "b0-01-c23",
+        "b0-01-c25",
+        "b0-01-c28",
+        "b0-01-c29",
+        "b0-01-c30",
+        "b0-01-c31",
+        "b0-02-c23",
+        "b0-02-c30",
+        "b0-03-c02",
+        "b0-03-c06",
+        "b0-03-c10",
+        "b0-03-c13",
+        "b0-03-c17",
+        "b0-03-c20",
+        "b0-03-c24",
+        "b0-03-c27",
+        "b0-03-c30",
+        "b0-03-c34"
+      ],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline-provisional-words"
+    },
+    {
+      "id": "r0-b",
+      "label": "r0-b",
+      "type": "review",
+      "phase": "Bridge",
+      "cefr": "B1-",
+      "title_ar": "تثبيت 2: خطط وطلبات وآراء",
+      "title_en": "Consolidation 2: plans, requests, opinions",
+      "canDo": "Can choose between going to / will / present continuous, and between can / could / would like, and justify an opinion with because or so.",
+      "canDo_ar": "أقدر أميّز بين going to وwill والحاضر المستمر للمستقبل، وبين can وcould وwould like، وأعلّل رأيي.",
+      "patterns": [
+        "p-contrast-future",
+        "p-contrast-request",
+        "p-because-so"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "newItemsPerDay20": null,
+      "targetWords": [],
+      "recycleFrom": [
+        "b0-02",
+        "b0-03",
+        "b0-01"
+      ],
+      "recycleItems": [
+        "b0-02-c20",
+        "b0-03-c02",
+        "b0-03-c03",
+        "b0-03-c04",
+        "b0-03-c05",
+        "b0-03-c07",
+        "b0-03-c12",
+        "b0-03-c13",
+        "b0-03-c18",
+        "b0-03-c21",
+        "b0-03-c25",
+        "b0-01-c01",
+        "b0-01-c02",
+        "b0-01-c03",
+        "b0-01-c33",
+        "b0-02-c02",
+        "b0-02-c03",
+        "b0-02-c04",
+        "b0-02-c05",
+        "b0-02-c06",
+        "b0-02-c07",
+        "b0-02-c09",
+        "b0-02-c12",
+        "b0-02-c13",
+        "b0-02-c16",
+        "b0-02-c18",
+        "b0-02-c19",
+        "b0-02-c22",
+        "b0-02-c24",
+        "b0-02-c25",
+        "b0-02-c27",
+        "b0-02-c28",
+        "b0-02-c29",
+        "b0-02-c30",
+        "b0-02-c31",
+        "b0-02-c32",
+        "b0-02-c33",
+        "b0-02-c34",
+        "b0-03-c01",
+        "b0-03-c06"
+      ],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-01",
+      "label": "b1-01",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "السفر والمطار",
+      "title_en": "Travel and the airport",
+      "canDo": "Can handle the theme \"Travel and the airport\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-present-perfect-experience"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-02",
+      "label": "b1-02",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "الفندق",
+      "title_en": "Hotel",
+      "canDo": "Can handle the theme \"Hotel\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-pp-just-already-yet"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-03",
+      "label": "b1-03",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "المطعم",
+      "title_en": "Restaurant",
+      "canDo": "Can handle the theme \"Restaurant\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-comparatives-superlatives"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r1-a",
+      "label": "r1-a",
+      "type": "review",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "تثبيت: ماضي ومضارع تام",
+      "title_en": "Consolidation: past simple vs present perfect",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation: past simple vs present perfect).",
+      "patterns": [
+        "p-contrast-pp-past"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-04",
+      "label": "b1-04",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "التسوّق والإرجاع",
+      "title_en": "Shopping and returns",
+      "canDo": "Can handle the theme \"Shopping and returns\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-have-to-must"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-05",
+      "label": "b1-05",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "الصحة والطبيب",
+      "title_en": "Health and the doctor",
+      "canDo": "Can handle the theme \"Health and the doctor\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-should",
+        "p-for-since"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-06",
+      "label": "b1-06",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "الاتجاهات",
+      "title_en": "Directions",
+      "canDo": "Can handle the theme \"Directions\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-indirect-questions-basic"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r1-b",
+      "label": "r1-b",
+      "type": "review",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "تثبيت: التزامات ونصائح وأسئلة",
+      "title_en": "Consolidation: obligation, advice, questions",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation: obligation, advice, questions).",
+      "patterns": [
+        "p-contrast-modals"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-07",
+      "label": "b1-07",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "الهاتف والمواعيد",
+      "title_en": "Phone and appointments",
+      "canDo": "Can handle the theme \"Phone and appointments\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-first-conditional"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-08",
+      "label": "b1-08",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "العمل والاجتماعات",
+      "title_en": "Work and meetings",
+      "canDo": "Can handle the theme \"Work and meetings\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-connectors-because-so-but-although"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-09",
+      "label": "b1-09",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "الهوايات",
+      "title_en": "Hobbies",
+      "canDo": "Can handle the theme \"Hobbies\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-gerund-infinitive"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r1-c",
+      "label": "r1-c",
+      "type": "review",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "تثبيت: شرط وروابط",
+      "title_en": "Consolidation: conditionals and linkers",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation: conditionals and linkers).",
+      "patterns": [
+        "p-contrast-conditional-connectors"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-10",
+      "label": "b1-10",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "وصف الأشخاص والأماكن",
+      "title_en": "Describing people and places",
+      "canDo": "Can handle the theme \"Describing people and places\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-relative-clauses-basic"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-11",
+      "label": "b1-11",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "المشاكل والشكاوى",
+      "title_en": "Problems and complaints",
+      "canDo": "Can handle the theme \"Problems and complaints\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-past-continuous"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b1-12",
+      "label": "b1-12",
+      "type": "unit",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "سرد قصة",
+      "title_en": "Telling a story",
+      "canDo": "Can handle the theme \"Telling a story\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-narrative-past-simple-continuous"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r1-d",
+      "label": "r1-d",
+      "type": "review",
+      "phase": "B1",
+      "cefr": "B1",
+      "title_ar": "تثبيت نهاية B1 + اختبار المرحلة",
+      "title_en": "Consolidation and phase exam",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation and phase exam).",
+      "patterns": [
+        "p-contrast-narrative"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-01",
+      "label": "b2-01",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "الرأي والنقاش",
+      "title_en": "Opinions and discussion",
+      "canDo": "Can handle the theme \"Opinions and discussion\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-second-conditional"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-02",
+      "label": "b2-02",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "الإقناع",
+      "title_en": "Persuasion",
+      "canDo": "Can handle the theme \"Persuasion\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-advanced-connectors"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-03",
+      "label": "b2-03",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "العمل: إيميلات واجتماعات وتفاوض",
+      "title_en": "Work: emails, meetings, negotiation",
+      "canDo": "Can handle the theme \"Work: emails, meetings, negotiation\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-phrasal-verbs",
+        "p-register"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r2-a",
+      "label": "r2-a",
+      "type": "review",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "تثبيت 1",
+      "title_en": "Consolidation 1",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation 1).",
+      "patterns": [
+        "p-contrast-conditionals"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-04",
+      "label": "b2-04",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "التقنية",
+      "title_en": "Technology",
+      "canDo": "Can handle the theme \"Technology\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-passive"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-05",
+      "label": "b2-05",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "الأخبار",
+      "title_en": "News",
+      "canDo": "Can handle the theme \"News\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-reported-speech"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-06",
+      "label": "b2-06",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "البيئة",
+      "title_en": "Environment",
+      "canDo": "Can handle the theme \"Environment\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-relative-clauses"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r2-b",
+      "label": "r2-b",
+      "type": "review",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "تثبيت 2",
+      "title_en": "Consolidation 2",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation 2).",
+      "patterns": [
+        "p-contrast-passive-reported"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-07",
+      "label": "b2-07",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "التعليم",
+      "title_en": "Education",
+      "canDo": "Can handle the theme \"Education\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-wish-if-only"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-08",
+      "label": "b2-08",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "المال",
+      "title_en": "Money",
+      "canDo": "Can handle the theme \"Money\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-third-conditional"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-09",
+      "label": "b2-09",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "العلاقات",
+      "title_en": "Relationships",
+      "canDo": "Can handle the theme \"Relationships\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-modals-deduction"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r2-c",
+      "label": "r2-c",
+      "type": "review",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "تثبيت 3",
+      "title_en": "Consolidation 3",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation 3).",
+      "patterns": [
+        "p-contrast-conditionals-wish"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-10",
+      "label": "b2-10",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "الإعلام",
+      "title_en": "Media",
+      "canDo": "Can handle the theme \"Media\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-reporting-verbs-hedged-claims"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-11",
+      "label": "b2-11",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "الصحة النفسية",
+      "title_en": "Mental health",
+      "canDo": "Can handle the theme \"Mental health\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-gerund-infinitive-advanced"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "b2-12",
+      "label": "b2-12",
+      "type": "unit",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "التخطيط والمشاريع",
+      "title_en": "Planning and projects",
+      "canDo": "Can handle the theme \"Planning and projects\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-future-perfect-continuous"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r2-d",
+      "label": "r2-d",
+      "type": "review",
+      "phase": "B2",
+      "cefr": "B2",
+      "title_ar": "تثبيت نهاية B2 + اختبار المرحلة",
+      "title_en": "Consolidation and phase exam",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation and phase exam).",
+      "patterns": [
+        "p-contrast-future"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-01",
+      "label": "c1-01",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "التعبير المهذّب (hedging)",
+      "title_en": "Hedging and diplomatic language",
+      "canDo": "Can handle the theme \"Hedging and diplomatic language\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-hedging"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-02",
+      "label": "c1-02",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "الكتابة الرسمية",
+      "title_en": "Formal writing",
+      "canDo": "Can handle the theme \"Formal writing\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-nominalisation"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-03",
+      "label": "c1-03",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "العرض والتقديم",
+      "title_en": "Presentations",
+      "canDo": "Can handle the theme \"Presentations\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-cleft"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r3-a",
+      "label": "r3-a",
+      "type": "review",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "تثبيت 1",
+      "title_en": "Consolidation 1",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation 1).",
+      "patterns": [
+        "p-contrast-register"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-04",
+      "label": "c1-04",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "النقاش المجرد",
+      "title_en": "Abstract discussion",
+      "canDo": "Can handle the theme \"Abstract discussion\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-concession-contrast"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-05",
+      "label": "c1-05",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "النقد والتقييم",
+      "title_en": "Critique and evaluation",
+      "canDo": "Can handle the theme \"Critique and evaluation\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-inversion"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-06",
+      "label": "c1-06",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "الأسلوب غير الرسمي الطبيعي",
+      "title_en": "Natural informal style",
+      "canDo": "Can handle the theme \"Natural informal style\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-common-idioms-ellipsis"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r3-b",
+      "label": "r3-b",
+      "type": "review",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "تثبيت 2",
+      "title_en": "Consolidation 2",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation 2).",
+      "patterns": [
+        "p-contrast-style"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-07",
+      "label": "c1-07",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "التفاوض والإقناع المتقدّم",
+      "title_en": "Advanced negotiation and persuasion",
+      "canDo": "Can handle the theme \"Advanced negotiation and persuasion\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-mixed-conditionals"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-08",
+      "label": "c1-08",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "وصف البيانات والاتجاهات",
+      "title_en": "Describing data and trends",
+      "canDo": "Can handle the theme \"Describing data and trends\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-participle-clauses"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-09",
+      "label": "c1-09",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "الحكايات والسرد",
+      "title_en": "Anecdotes and storytelling",
+      "canDo": "Can handle the theme \"Anecdotes and storytelling\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-narrative-tenses-discourse"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "c1-10",
+      "label": "c1-10",
+      "type": "unit",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "إدارة الاجتماعات والتلخيص",
+      "title_en": "Chairing and summarising",
+      "canDo": "Can handle the theme \"Chairing and summarising\" in everyday/work situations using the unit's pattern(s) (details when the brief is written).",
+      "patterns": [
+        "p-advanced-collocations"
+      ],
+      "studyDays": {
+        "at20": "7-9",
+        "at25": "5-6"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    },
+    {
+      "id": "r3-c",
+      "label": "r3-c",
+      "type": "review",
+      "phase": "C1",
+      "cefr": "C1",
+      "title_ar": "تثبيت نهاية C1 + اختبار المرحلة",
+      "title_en": "Consolidation and phase exam",
+      "canDo": "Mixed review: choose the right pattern in context (Consolidation and phase exam).",
+      "patterns": [
+        "p-contrast-all"
+      ],
+      "studyDays": {
+        "at20": 4,
+        "at25": "3-4"
+      },
+      "targetWords": [],
+      "recycleFrom": [],
+      "recycleItems": [],
+      "situations": [],
+      "storyOutline": null,
+      "status": "outline"
+    }
+  ],
+  "seedChunks": [
+    "seed-01 How are you?",
+    "seed-02 Fine, thank you.",
+    "seed-03 My name is…",
+    "seed-04 Good morning.",
+    "seed-05 Thank you very much.",
+    "seed-06 Excuse me."
+  ],
+  "traps": [
+    {
+      "id": "t-be-missing",
+      "fromUnit": "b0-01",
+      "pattern": "\\b(i|you|we|they)\\s+(from|married|single|tired|busy|happy|ready)\\b",
+      "tip_ar": "بالإنجليزي لازم am/is/are: I'm from… / I'm married",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-q-no-aux",
+      "fromUnit": "b0-01",
+      "pattern": "\\b(where|what|why|how|when)\\s+(you|he|she|they|we)\\s+(live|work|go|like|want|study|do)\\b",
+      "tip_ar": "السؤال يبي do/does: Where do you work? (scope: units up to b1-05; embedded questions come later)",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "medium: \"what you do\" inside statements",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-3s-missing",
+      "fromUnit": "b0-01",
+      "pattern": "\\b(he|she)\\s+(work|live|study|like|have|go|want|need|speak|play)\\b",
+      "tip_ar": "مع he/she الفعل ياخذ s: she works",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-dont-3s",
+      "fromUnit": "b0-01",
+      "pattern": "\\b(he|she|it)\\s+(don'?t|do not)\\b",
+      "tip_ar": "مع he/she نقول doesn't",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-does-3s",
+      "fromUnit": "b0-01",
+      "pattern": "\\bdoes\\s+(he|she|it)\\s+\\w+(?<!s)(s|es)\\b",
+      "tip_ar": "بعد does الفعل يرجع بسيط: Does she work…? (needs exclusion list: miss, pass, guess, focus)",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "medium",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-am-verb",
+      "fromUnit": "b0-01",
+      "pattern": "\\bi\\s*(am|\\'m)\\s+(work|live|like|study|go|have|need|want)\\b",
+      "tip_ar": "ما نجمع am مع فعل: I work / I'm a teacher",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-spell-core",
+      "fromUnit": "b0-01",
+      "pattern": "\\b(becouse|becuse|diffrent|beatiful|togather|wich|compeny|famly|marred|intrested|wekend|weekand)\\b",
+      "tip_ar": "انتبه للتهجئة (typed only)",
+      "typedOnly": true,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-be-base-ing",
+      "fromUnit": "b0-02",
+      "pattern": "\\b(i'?m|i am|he'?s|she'?s|is|are)\\s+(go|work|drive|have|eat|wait|talk|do|cook)\\b",
+      "tip_ar": "مع am/is/are نضيف -ing: I'm driving",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-stative-ing",
+      "fromUnit": "b0-02",
+      "pattern": "\\b(i'?m|i am|he'?s|she'?s)\\s+(knowing|wanting|liking|needing|loving|understanding)\\b",
+      "tip_ar": "know/want/like/need ما نستخدمها بـ -ing: I want…",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-prep-daypart",
+      "fromUnit": "b0-02",
+      "pattern": "\\b(at the (morning|afternoon|evening)|in the night)\\b",
+      "tip_ar": "in the morning / in the evening / at night",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-prep-day",
+      "fromUnit": "b0-02",
+      "pattern": "\\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\\b",
+      "tip_ar": "مع الأيام نقول on: on Fridays",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-irreg-overreg",
+      "fromUnit": "b0-03",
+      "pattern": "\\b(goed|buyed|eated|haved|maked|taked|comed|seed|writed|meeted|gived|getted|sleeped|spended|forgetted|feeled|sended)\\b",
+      "tip_ar": "الماضي الشاذ: went / bought / ate…",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-did-past",
+      "fromUnit": "b0-03",
+      "pattern": "\\b(did|didn'?t|did not)\\s+(you\\s+|he\\s+|she\\s+|they\\s+|we\\s+|i\\s+)?(went|had|saw|ate|got|made|took|came|bought|met|spent|slept|forgot|felt|sent|drove|gave|was|were)\\b",
+      "tip_ar": "بعد did/didn't الفعل يرجع بسيط: Did you go?",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-yesterday-night",
+      "fromUnit": "b0-03",
+      "pattern": "\\byesterday night\\b",
+      "tip_ar": "نقول last night",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-in-weekend",
+      "fromUnit": "b0-03",
+      "pattern": "\\bin the weekend\\b",
+      "tip_ar": "on the weekend / at the weekend",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-tense-yesterday-present",
+      "fromUnit": "r0-a",
+      "pattern": "\\b(yesterday|last (night|weekend|week))\\b[^.?!]{0,30}\\b(i|we|they|he|she) (go|have|see|eat|play|watch|meet|visit|buy)\\b",
+      "tip_ar": "كلمة yesterday/last = ماضي",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "medium",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-now-present-simple",
+      "fromUnit": "r0-a",
+      "pattern": "\\b(right now|at the moment)\\b[^.?!]{0,20}\\b(i|we|they) (work|drive|have|eat|wait|cook)\\b",
+      "tip_ar": "الحين/at the moment = I'm working",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "medium",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-will-to",
+      "fromUnit": "b0-04",
+      "pattern": "\\b(i|we|you|he|she|they) will to\\b",
+      "tip_ar": "بعد will فعل بدون to: I'll call you",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-look-forward-base",
+      "fromUnit": "b0-04",
+      "pattern": "\\blook(ing)? forward to (see|meet|go|visit|work)\\b",
+      "tip_ar": "looking forward to + -ing: seeing you",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-wish-hope",
+      "fromUnit": "b0-04",
+      "pattern": "\\bi wish you (enjoy|have|will|can|go|come|get)\\b",
+      "tip_ar": "للتمنّي للمستقبل نقول hope: I hope you enjoy it",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-borrow-lend",
+      "fromUnit": "b0-05",
+      "pattern": "\\b(can|could) you borrow me\\b",
+      "tip_ar": "lend لك، borrow منك: Could you lend me…? / Could I borrow…?",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-modal-form",
+      "fromUnit": "b0-05",
+      "pattern": "\\b(can|could|would|will)\\s+(you|i|we)\\s+(came|went|gave|took|said|helped|to go|to help)\\b",
+      "tip_ar": "بعد can/could فعل بسيط بدون to",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-am-agree",
+      "fromUnit": "b0-06",
+      "pattern": "\\bi\\s*(am|\\'m)\\s+agree\\b",
+      "tip_ar": "I agree (بدون am)",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-because-so",
+      "fromUnit": "b0-06",
+      "pattern": "\\bbecause\\b[^.?!]{3,40}\\bso (i|we|he|she|they|it)\\b",
+      "tip_ar": "because أو so، مو الاثنين في نفس الجملة",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "medium: \"so\" as intensifier excluded by the subject pronoun",
+      "note": "pattern is a PROPOSAL, untested"
+    },
+    {
+      "id": "t-prefer-than",
+      "fromUnit": "b0-06",
+      "pattern": "\\bprefer\\b[^.?!]{1,25}\\bthan\\b",
+      "tip_ar": "prefer A to B",
+      "typedOnly": false,
+      "hits": [],
+      "misses": [],
+      "risk": "low",
+      "note": "pattern is a PROPOSAL, untested"
+    }
+  ],
+  "placement": {
+    "grammarTyped": [
+      {
+        "id": "G1",
+        "unitId": "b0-01",
+        "patternId": "p-ps",
+        "spec": "He ___ (not live) here. -> doesn't live",
+        "typed": true
+      },
+      {
+        "id": "G2",
+        "unitId": "b0-01",
+        "patternId": "p-psq",
+        "spec": "___ you work near here? -> Do",
+        "typed": true
+      },
+      {
+        "id": "G3",
+        "unitId": "b0-02",
+        "patternId": "p-freq",
+        "spec": "My brother usually ___ (get) up at six. -> gets",
+        "typed": true
+      },
+      {
+        "id": "G4",
+        "unitId": "b0-02",
+        "patternId": "p-pc",
+        "spec": "Right now I ___ (drive) to the office. -> 'm driving",
+        "typed": true
+      },
+      {
+        "id": "G5",
+        "unitId": "b0-03",
+        "patternId": "p-past-irr",
+        "spec": "Last weekend we ___ (go) to my parents. -> went",
+        "typed": true
+      },
+      {
+        "id": "G6",
+        "unitId": "b0-03",
+        "patternId": "p-past-negq",
+        "spec": "___ you have a good weekend? -> Did",
+        "typed": true
+      },
+      {
+        "id": "G7",
+        "unitId": "b0-04",
+        "patternId": "p-going-to",
+        "spec": "We're ___ to visit Muscat next month. -> going",
+        "typed": true
+      },
+      {
+        "id": "G8",
+        "unitId": "b0-04",
+        "patternId": "p-will",
+        "spec": "Don't worry, I ___ help you. -> 'll / will",
+        "typed": true
+      },
+      {
+        "id": "G9",
+        "unitId": "b0-05",
+        "patternId": "p-can-could",
+        "spec": "___ you help me with this, please? -> Could / Can",
+        "typed": true
+      },
+      {
+        "id": "G10",
+        "unitId": "b0-05",
+        "patternId": "p-idlike",
+        "spec": "I'd like ___ a table for two. -> to book",
+        "typed": true
+      },
+      {
+        "id": "G11",
+        "unitId": "b0-06",
+        "patternId": "p-like-prefer",
+        "spec": "I prefer tea ___ coffee. -> to",
+        "typed": true
+      },
+      {
+        "id": "G12",
+        "unitId": "b0-06",
+        "patternId": "p-because-so",
+        "spec": "I like the city ___ it is safe. -> because",
+        "typed": true
+      },
+      {
+        "id": "G13",
+        "unitId": "b1-01",
+        "patternId": "p-present-perfect-experience",
+        "spec": "I ___ never ___ (be) to London. -> have been",
+        "typed": true
+      },
+      {
+        "id": "G14",
+        "unitId": "b1-01",
+        "patternId": "p-present-perfect-experience",
+        "spec": "___ you ever ___ (try) this? -> Have tried",
+        "typed": true
+      },
+      {
+        "id": "G15",
+        "unitId": "b1-03",
+        "patternId": "p-comparatives-superlatives",
+        "spec": "This phone is ___ (cheap) than that one. -> cheaper",
+        "typed": true
+      },
+      {
+        "id": "G16",
+        "unitId": "b1-04",
+        "patternId": "p-have-to-must",
+        "spec": "You ___ show your passport at check-in. -> have to / must",
+        "typed": true
+      },
+      {
+        "id": "G17",
+        "unitId": "b1-07",
+        "patternId": "p-first-conditional",
+        "spec": "If it ___ (rain) tomorrow, we ___ (stay) at home. -> rains, will stay",
+        "typed": true
+      },
+      {
+        "id": "G18",
+        "unitId": "b1-11",
+        "patternId": "p-past-continuous",
+        "spec": "I ___ (wait) when he called. -> was waiting",
+        "typed": true
+      },
+      {
+        "id": "G19",
+        "unitId": "b2-01",
+        "patternId": "p-second-conditional",
+        "spec": "If I ___ (have) more time, I would study more. -> had",
+        "typed": true
+      },
+      {
+        "id": "G20",
+        "unitId": "b2-04",
+        "patternId": "p-passive",
+        "spec": "The report ___ (finish) yesterday. -> was finished",
+        "typed": true
+      }
+    ],
+    "replyMapping": [
+      {
+        "reply": "R1",
+        "prompt": "introduce yourself and your job",
+        "maps": [
+          "b0-01",
+          "b0-02"
+        ]
+      },
+      {
+        "reply": "R2",
+        "prompt": "last weekend + one question back",
+        "maps": [
+          "b0-03"
+        ]
+      }
+    ],
+    "startRule": "start = earliest unit among the lower of (grammar result, reply result); see SYLLABUS.md"
+  },
+  "exam": {
+    "bridge": {
+      "after": "r0-b",
+      "parts": [
+        "vocab 40 typed chunks",
+        "patterns 20 typed (new items, not the placement ones)",
+        "writing 30-40 words with Arabic self-check rubric",
+        "listening ~90-word clip + 5 questions"
+      ],
+      "pass": "75% each part",
+      "retake": "after 3 days, different items"
+    }
+  }
+}

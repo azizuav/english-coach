@@ -26,6 +26,20 @@ export const ESTIMATE_NOTE =
   'تقدير تقريبي مبني على ساعات التعلّم، وبعد ما تبدأ يُعاد حسابه كل شهر من سرعتك الحقيقية. ' +
   'اليوم الخفيف (~12 د) يُحسب يوم دراسة.';
 
+export const GOAL_OPTIONS = [
+  { value: 4, label: '4 أيام في الأسبوع' },
+  { value: 5, label: '5 أيام في الأسبوع' },
+];
+
+export const GOAL_NOTE = 'الأسبوع ينحسب إذا وصلت هدفك. اليوم الخفيف يُحسب يوم دراسة.';
+
+export const MODE_OPTIONS = [
+  { value: 'normal', label: 'عادي' },
+  { value: 'ramadan', label: 'رمضان', sub: 'درس خفيف ~12 د، جديد ≤2 باليوم، الوحدة ما تتقدّم، وسلسلتك محمية.' },
+  { value: 'travel', label: 'سفر', sub: 'نفس وضع رمضان: درس خفيف وسلسلة محمية.' },
+  { value: 'pause', label: 'إيقاف قبل السفر', sub: 'بدون درس، وسلسلتك محمية. ترجع متى ما تبي.' },
+];
+
 export const CUE_PRESETS = [
   { value: 'fajr', label: 'بعد الفجر' },
   { value: 'dhuhr', label: 'بعد الظهر' },
@@ -36,11 +50,23 @@ export const CUE_PRESETS = [
 export const DEFAULT_PROFILE = {
   dailyMinutes: 25,
   cueTime: null,          // { kind: 'fajr'|'dhuhr'|'isha'|'custom', time?: 'HH:MM' }
+  cueTimes: [],           // named study times (صباحي / ليلي / إجازة)
+  weekGoal: 4,            // study days per week: 4 | 5
+  mode: 'normal',         // 'normal' | 'ramadan' | 'travel' | 'pause'
+  pace: { secPerCard: null, secPerReply: null },
+  job: null,              // { title, place, withWhom, tasks[] }
+  offers: {},             // last-offered date/key per offer: calibration, plan, thenNow, mode
+  comebackSince: null,    // date comeback mode started
   accent: 'en-US',
   voice: null,            // { name, lang, voiceURI, local }
   rate: 0.9,
   placement: null,        // M3
-  currentUnit: null,      // M2
+  currentUnit: null,      // unit id being studied (null = first unit)
+  contentPhase: null,     // phase file of the current unit
+  unitDay: 0,             // study days completed in the current unit
+  unitDayDate: null,      // study day the unitDay was last counted
+  strengthen: false,      // next lesson is a "يوم تثبيت" (unit check < 60%)
+  pronSkips: 0,           // pronunciation minute skips (shrinks after 5)
   onboardingStep: 0,      // resume point for first-run screens
   onboardedAt: null,
 };

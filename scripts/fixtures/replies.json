@@ -1,0 +1,6 @@
+{
+  "replies": [
+    { "id": "r1", "model_en": "I agree with you.", "alternatives_en": ["I think so too.", "That is better than before."], "keyChunks": ["c1"] },
+    { "id": "r2", "model_en": "My English is better now." }
+  ]
+}

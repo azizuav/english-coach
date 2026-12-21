@@ -1,0 +1,18 @@
+[
+  {
+    "id": "t-i-am-agree",
+    "pattern": "\\bi am agree\\b",
+    "tip_ar": "مع agree ما نقول am. استخدم العبارة الصحيحة اللي تعلمتها.",
+    "fromUnit": "0.1",
+    "hits": ["I am agree with you.", "Yes, I am agree.", "I am agree about this plan.", "We think I am agree with him.", "i'm agree" ],
+    "misses": ["I agree with you.", "I am happy with the plan.", "I am a teacher.", "We all agree.", "I do not agree with him."]
+  },
+  {
+    "id": "t-more-better",
+    "pattern": "\\bmore better\\b",
+    "tip_ar": "قريبة: better وحدها تكفي.",
+    "fromUnit": "0.2",
+    "hits": ["This is more better.", "It is more better than before.", "My English is more better now.", "She is more better today.", "That plan is more better."],
+    "misses": ["This is better.", "It is much better than before.", "I need more time.", "She is better today.", "It works better now."]
+  }
+]

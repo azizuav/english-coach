@@ -1,8 +1,10 @@
 // Thin IndexedDB wrapper with a schema version and a migration runner.
 // Nothing touches `indexedDB` at import time, so the pure parts run under node:test.
 
+import { studyWeeks } from './stats.js';
+
 export const DB_NAME = 'english-coach';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 /** Stores and their key paths (PLAN §7). Singletons (meta/profile/stats) use id "main". */
 export const STORES = {
@@ -14,6 +16,7 @@ export const STORES = {
   attempts: 'id',
   listens: 'id',
   checks: 'id',
+  log: 'date',
 };
 
 /**
@@ -26,12 +29,28 @@ export const MIGRATIONS = [
   {
     version: 1,
     schema(api) {
-      for (const [name, keyPath] of Object.entries(STORES)) api.createStore(name, keyPath);
+      for (const [name, keyPath] of Object.entries(STORES)) if (name !== 'log') api.createStore(name, keyPath); // log arrives in v2
       api.createIndex('cards', 'due', 'due');
       api.createIndex('attempts', 'replyId', 'replyId');
     },
   },
+  { version: 2, schema: (api) => api.createStore('log', 'date'), data: migrateV2 },
 ];
+
+const fill = (records = [], defaults) => records.map((r) => ({ ...defaults, ...r }));
+
+/** v1 → v2 export dump: Log store, Profile/Card/Attempt/Stats fields with defaults. */
+function migrateV2(dump) {
+  const s = dump.stores ?? {};
+  return { ...dump, stores: { ...s,
+    log: s.log ?? [],
+    profile: (s.profile ?? []).map((p) => ({ weekGoal: 4, mode: 'normal', pace: { secPerCard: null, secPerReply: null },
+      job: null, offers: {}, comebackSince: null, ...p, cueTimes: p.cueTimes ?? (p.cueTime ? [p.cueTime] : []) })),
+    cards: fill(s.cards, { lastReview: null, typedFirst: true }),
+    attempts: fill(s.attempts, { kind: 'reply', input: 'typed', modelSeenFirst: false, trapHits: [], ok1: false }),
+    stats: (s.stats ?? []).map((st) => ({ protectedWeeks: [], studyWeeks: studyWeeks(st.history), ...st })),
+  } };
+}
 
 /** Calls `apply(migration)` for every migration with from < version <= to, in order. */
 export function runMigrations(migrations, from, to, apply) {

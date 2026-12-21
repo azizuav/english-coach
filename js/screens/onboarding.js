@@ -4,7 +4,7 @@
 
 import { h, screen, choiceList } from '../ui.js';
 import { go } from '../router.js';
-import { getProfile, saveProfile, MINUTE_OPTIONS, ESTIMATE_NOTE, cueLabel } from '../profile.js';
+import { getProfile, saveProfile, MINUTE_OPTIONS, ESTIMATE_NOTE, GOAL_OPTIONS, GOAL_NOTE, cueLabel } from '../profile.js';
 import { cuePicker } from './cue-picker.js';
 import { importControl } from './import-backup.js';
 
@@ -44,16 +44,20 @@ function installStep() {
 
 function minutesStep(profile) {
   let minutes = profile.dailyMinutes;
+  let weekGoal = profile.weekGoal;
   return screen({
     title: 'كم دقيقة باليوم؟',
     body: [
       h('p', {}, 'اختر وقت تقدر تلتزم فيه أغلب الأيام. تقدر تغيّره بعدين من الإعدادات.'),
       choiceList('minutes', MINUTE_OPTIONS, minutes, (v) => { minutes = v; }),
       h('p', { class: 'muted small' }, ESTIMATE_NOTE),
+      h('h2', {}, 'هدف الأسبوع'),
+      choiceList('goal', GOAL_OPTIONS, weekGoal, (v) => { weekGoal = v; }),
+      h('p', { class: 'muted small' }, GOAL_NOTE),
       importControl({ label: 'عندي نسخة احتياطية — رجّعها', cls: 'btn link block', onDone: restored }),
     ],
     actions: [h('button', { class: 'btn primary block', onclick: async () => {
-      await saveProfile({ dailyMinutes: minutes });
+      await saveProfile({ dailyMinutes: minutes, weekGoal });
       goStep(1);
     } }, 'التالي')],
   });

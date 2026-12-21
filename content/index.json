@@ -1,0 +1,17 @@
+{
+ "phases": [
+  "phase0"
+ ],
+ "traps": "traps.json",
+ "files": {
+  "phase0": {
+   "file": "phase0.v1.json",
+   "units": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "r0-a"
+   ]
+  }
+ }
+}

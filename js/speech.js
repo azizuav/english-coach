@@ -103,3 +103,29 @@ export function speak(text, { voice, lang = 'en-US', rate = 1 } = {}, handlers =
 }
 
 export const voiceInfo = (v) => ({ name: v.name, lang: normLang(v.lang), voiceURI: v.voiceURI, local: v.localService });
+
+export function stopSpeech() {
+  if (supported()) speechSynthesis.cancel();
+}
+
+/**
+ * Speaks several sentences in a row, all queued inside the same tap (iOS-safe).
+ * handlers: { onSentence(i) when sentence i starts, onEnd, onError }. Whole-sentence highlight only.
+ */
+export function speakQueue(sentences, { voice, lang = 'en-US', rate = 1 } = {}, handlers = {}) {
+  if (!supported()) {
+    handlers.onError?.('unsupported');
+    return;
+  }
+  speechSynthesis.cancel();
+  sentences.forEach((text, i) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice?.lang ?? lang;
+    if (voice) u.voice = voice;
+    u.rate = rate;
+    u.onstart = () => handlers.onSentence?.(i);
+    if (i === sentences.length - 1) u.onend = () => handlers.onEnd?.();
+    u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') handlers.onError?.(e.error); };
+    speechSynthesis.speak(u);
+  });
+}

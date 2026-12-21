@@ -170,14 +170,27 @@ export function diffAttempt(text, refs, { chunks = [], trapWords = [], missedChu
 }
 
 /**
+ * Ids of key chunks the reply misses, judged against the closest answer: a chunk only counts as missing
+ * if that model/alternative contains it (an alternative may legitimately lack a chunk only the model has).
+ */
+function requiredMissing(text, refs, chunks) {
+  const absent = chunks.filter((c) => !usesChunk(text, c));
+  if (!absent.length) return [];
+  const withChunks = refs.filter((r) => chunks.some((c) => usesChunk(r, c)));
+  const sets = (withChunks.length ? withChunks : refs).map((r) => absent.filter((c) => usesChunk(r, c)));
+  const best = sets.reduce((a, b) => (b.length < a.length ? b : a));
+  return best.map((c) => c.id);
+}
+
+/**
  * Compares a reply attempt. `reply` = { model_en, alternatives_en, keyChunks: [chunk objects] }.
  * Arabic script → { status: 'arabic' } (not graded: "switch keyboard").
  */
 export function compareReply(text, reply, { trapWords = [] } = {}) {
   if (hasArabic(text)) return { status: 'arabic' };
   const chunks = reply.keyChunks ?? [];
-  const missing = chunks.filter((c) => !usesChunk(text, c)).map((c) => c.id);
   const refs = [reply.model_en, ...(reply.alternatives_en ?? [])];
+  const missing = requiredMissing(text, refs, chunks);
   return { status: 'ok', missing, ok: missing.length === 0 && tokens(text).length > 0,
     diff: diffAttempt(text, refs, { chunks, trapWords, missedChunks: chunks.filter((c) => missing.includes(c.id)) }) };
 }

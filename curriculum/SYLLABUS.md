@@ -10,7 +10,7 @@
 > 5. **ملف شغلك (5 أسطر) ما وصل.** كل موجزات 0.1–0.3 وr0-a جاهزة **ما عدا ردّين "من شغلك" في كل وحدة** (علامة JOB) — مكتوبة بقوالب جاهزة تنملأ لما يوصل.
 > 6. **لو بدأت من 0.3 أو بعدها** عبارات 0.1–0.2 اللي نعيد استخدامها ما تعلمتها. اقتراح: "بطاقات تعويض" (≤2/يوم، تُحسب من حد الجديد، ذات أولوية أخيرة). هذا قرار لـ pwa-builder والمدير.
 
-Statuses: briefs `0.1`, `0.2`, `0.3`, `r0-a` = **READY except JOB replies**; `0.4-0.6`, `r0-b` = outline with provisional word lists (briefs written after the user approves the order); B1/B2/C1 = outline only.
+Statuses: briefs `0.1`, `0.2`, `0.3`, `r0-a` = **READY except JOB replies**; `0.4`, `0.5`, `0.6`, `r0-b` = **READY except JOB replies** (briefs written 2026-12-21 after the order was approved); B1/B2/C1 = outline only.
 
 Files: `curriculum/syllabus.json` (machine-readable), `curriculum/units/<unit-id>.md` (briefs: `b0-01`=0.1, `b0-02`=0.2, `b0-03`=0.3, `r0-a`).
 
@@ -34,10 +34,10 @@ Calendar: at a 5-day/week goal the Bridge takes ~11 weeks (20 min) or ~9 weeks (
 | 2 | `b0-02` | 0.2 | My daily routine / يومي العادي | `p-freq`, `p-pc`, `p-ps-pc` | 34 | 8/6 | b0-01 | brief-ready-except-job-replies |
 | 3 | `b0-03` | 0.3 | What I did yesterday and last weekend / وش سويت أمس والويكند؟ | `p-was`, `p-past-reg`, `p-past-irr`, `p-past-negq` | 35 | 8/6 | b0-01, b0-02 | brief-ready-except-job-replies |
 | 4 | `r0-a` | r0-a | Consolidation 1: present and past / تثبيت 1: الحاضر والماضي | `p-contrast-tense`, `p-aux-choice`, `p-3p-forms` | review | 4/3-4 | b0-01, b0-02, b0-03 | brief-ready-except-job-replies |
-| 5 | `b0-04` | 0.4 | My plans / خططي | `p-going-to`, `p-will`, `p-pc-future` | 27 | 8/5 | b0-01, b0-02, b0-03 | outline-provisional-words |
-| 6 | `b0-05` | 0.5 | Asking and requesting / أطلب وأستأذن | `p-can-could`, `p-idlike`, `p-wouldyoulike` | 28 | 8/5 | b0-01, b0-03, b0-02 | outline-provisional-words |
-| 7 | `b0-06` | 0.6 | Likes and simple opinions / أحب وأفضّل وأرى | `p-like-prefer`, `p-because-so`, `p-opinion` | 28 | 8/5 | b0-03, b0-01, b0-02 | outline-provisional-words |
-| 8 | `r0-b` | r0-b | Consolidation 2: plans, requests, opinions / تثبيت 2: خطط وطلبات وآراء | `p-contrast-future`, `p-contrast-request`, `p-because-so` | review | 4/3-4 | b0-02, b0-03, b0-01 | outline |
+| 5 | `b0-04` | 0.4 | My plans / خططي | `p-going-to`, `p-will`, `p-pc-future` | 29 | 8/6 | b0-01, b0-02, b0-03 | brief-ready-except-job-replies |
+| 6 | `b0-05` | 0.5 | Asking and requesting / أطلب وأستأذن | `p-can-could`, `p-idlike`, `p-wouldyoulike` | 31 | 8/6 | b0-01, b0-02, b0-03, b0-04 | brief-ready-except-job-replies |
+| 7 | `b0-06` | 0.6 | Likes and simple opinions / أحب وأفضّل وأرى | `p-like-prefer`, `p-because-so`, `p-opinion` | 30 | 8/6 | b0-01..b0-05 | brief-ready-except-job-replies |
+| 8 | `r0-b` | r0-b | Consolidation 2: plans, requests, opinions / تثبيت 2: خطط وطلبات وآراء | `p-contrast-future`, `p-contrast-request`, `p-because-so` | review | 4/3-4 | b0-04, b0-05, b0-06 (+ 0.1-0.3) | brief-ready-except-job-replies |
 
 Can-do per unit (CEFR-based, paraphrased):
 
@@ -149,7 +149,7 @@ Week-1 calibration (ت-4): first 6 replies, first-attempt success >=85% -> offer
 Raw Oxford/AWL lists are NOT in the repo (research/raw only has creator notes), so totals (% of list) cannot be computed yet; absolute counts below come from syllabus.json. Levels are my reading of the list: **source-researcher must supply a derived word->level file and verify each level before content-author starts.**
 | Phase | chunks (planned) | distinct Oxford-3000 headwords | A1/A2/B1 split | AWL | note |
 | --- | --- | --- | --- | --- | --- |
-| Bridge | 185 (0.1: 33, 0.2: 34, 0.3: 35; 0.4-0.6 provisional 27/28/28) | 147 | 84/54/9 | 0 | 15 functional frames tagged "original" |
+| Bridge | 192 (0.1: 33, 0.2: 34, 0.3: 35; 0.4: 29, 0.5: 31, 0.6: 30; headword counts not re-run) | 147 | 84/54/9 | 0 | 15 functional frames tagged "original" |
 | B1 | ~400 (12 x ~33) | ~330 new (est.) | A2 ~40% / B1 ~55% / B2 ~5% | 0 | estimate |
 | B2 | ~400 (12 x ~33) | ~330 new (est.) | B1 ~15% / B2 ~85% | first sublists | see conflict 7 |
 | C1 | ~330 (10 x ~33) | Oxford 5000 C1 + AWL | C1 | rest | estimate |
@@ -221,4 +221,4 @@ Not trapped on purpose: general missing a/the (check only inside key chunks), re
 
 ## 11. Brief readiness
 - READY (except JOB slots): `units/b0-01.md`, `units/b0-02.md`, `units/b0-03.md`, `units/r0-a.md`.
-- NOT written (waiting for order approval): 0.4, 0.5, 0.6, r0-b and all B1+ briefs.
+- Written: 0.1-0.6, r0-a, r0-b. NOT written: all B1+ briefs.

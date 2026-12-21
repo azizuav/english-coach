@@ -6,7 +6,7 @@ import { h, screen, card, choiceList, toast, hideToast } from '../ui.js';
 import { currentQuery, go } from '../router.js';
 import { getMain, put, getAll } from '../db.js';
 import { getProfile, saveProfile, MINUTE_OPTIONS } from '../profile.js';
-import { emptyStats, markStudied, streakText, daysThisWeek } from '../stats.js';
+import { emptyStats, markStudied, streakText, weekProgressText, daysThisWeek } from '../stats.js';
 import { studyDay, reviewMinutes } from '../queue.js';
 import { isComeback, protectWeek, MODES } from '../modes.js';
 import { loadCatalog } from '../catalog.js';
@@ -197,7 +197,7 @@ async function summaryView(world, session) {
     card(h('h2', {}, 'ملخص اليوم'),
       h('ul', { class: 'steps' }, line('بطاقات راجعتها', c.reviews), line('عبارات جديدة', c.new), line('ردود كتبتها', c.replies),
         line('دقائق الدرس', minutes)),
-      h('p', {}, `هذا الأسبوع: ${daysThisWeek(stats.history, world.today)} أيام من هدفك ${world.profile.weekGoal}`),
+      h('p', {}, weekProgressText(daysThisWeek(stats.history, world.today), world.profile.weekGoal)),
       h('p', { class: 'streak' }, streakText(stats))),
     h('p', { class: 'muted center small' }, 'ارجع بكرة. بتلقى كل شي محفوظ.')] });
 }

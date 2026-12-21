@@ -68,7 +68,7 @@ export function replyStep(ctx) {
     };
     const showNow = () => { cur.modelFirst = attempt === 1; setStage(job, reply, 'model'); };
     ctx.show({
-      body: [card(...situation(reply, job), hint, field, counter, h('label', { class: 'field-hint' }, dictated, ' كتبتها بمايك الكيبورد'), checks, slot)],
+      body: [card(...situation(reply, job), hint, field, counter, h('label', { class: 'check-row' }, dictated, 'كتبتها بمايك الكيبورد'), checks, slot)],
       actions: [h('button', { class: 'btn primary block', onclick: submit }, 'تحقق'),
         h('button', { class: 'btn secondary block', onclick: showNow }, 'وريني الجواب الحين')],
     });

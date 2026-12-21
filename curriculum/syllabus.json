@@ -1778,143 +1778,152 @@
       ],
       "studyDays": {
         "at20": 8,
-        "at25": 5
+        "at25": 6
       },
-      "newItemsPerDay20": null,
+      "newItemsPerDay20": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        0,
+        0
+      ],
       "targetWords": [
         {
           "id": "b0-04-c01",
           "word": "What are you going to do this weekend?",
-          "headword": "weekend",
-          "pos": "mixed",
+          "headword": "going to",
+          "pos": "phr",
           "cefr": "A1",
-          "source": "oxford3000"
+          "source": "original"
         },
         {
           "id": "b0-04-c02",
           "word": "I'm going to visit my parents next week.",
           "headword": "next",
-          "pos": "mixed",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c03",
           "word": "We're going to stay for a week.",
-          "headword": "stay",
-          "pos": "mixed",
+          "headword": "week",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c04",
-          "word": "I plan to start a new course.",
-          "headword": "plan",
-          "pos": "mixed",
-          "cefr": "A2",
-          "source": "oxford3000"
+          "word": "I'm not going to work on Friday.",
+          "headword": "going to",
+          "pos": "phr",
+          "cefr": "A1",
+          "source": "original"
         },
         {
           "id": "b0-04-c05",
-          "word": "I'm meeting a friend tonight.",
-          "headword": "tonight",
-          "pos": "mixed",
+          "word": "It's going to rain tomorrow.",
+          "headword": "rain",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c06",
-          "word": "We're flying on Sunday.",
-          "headword": "fly",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "I'm going to book a flight.",
+          "headword": "book",
+          "pos": "v",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c07",
-          "word": "I'll call you tomorrow.",
-          "headword": "call",
-          "pos": "mixed",
+          "word": "I need to buy a ticket.",
+          "headword": "ticket",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c08",
-          "word": "Don't worry, I'll help you.",
-          "headword": "worry",
-          "pos": "mixed",
+          "word": "I need to pack my bag.",
+          "headword": "pack",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c09",
-          "word": "I won't be late.",
-          "headword": "late",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "I plan to start a new course.",
+          "headword": "plan",
+          "pos": "v",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c10",
-          "word": "Maybe I'll stay at home.",
-          "headword": "maybe",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "I want to visit my cousin in another city.",
+          "headword": "cousin",
+          "pos": "n",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c11",
-          "word": "I'm not sure yet.",
-          "headword": "sure",
-          "pos": "mixed",
+          "word": "I'm meeting a friend tonight.",
+          "headword": "tonight",
+          "pos": "adv",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c12",
-          "word": "Are you free on Friday?",
-          "headword": "free",
-          "pos": "mixed",
+          "word": "We're flying on Sunday.",
+          "headword": "fly",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c13",
-          "word": "Let's meet at the mall at six.",
-          "headword": "meet",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "We're starting a new project next month.",
+          "headword": "project",
+          "pos": "n",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c14",
-          "word": "I'm going to book a flight.",
-          "headword": "book",
-          "pos": "mixed",
+          "word": "I'm taking a few days off in March.",
+          "headword": "day off",
+          "pos": "n",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c15",
-          "word": "I need to buy a ticket.",
-          "headword": "ticket",
-          "pos": "mixed",
+          "word": "Are you free on Friday?",
+          "headword": "free",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c16",
-          "word": "I have to pack my bag.",
-          "headword": "pack",
-          "pos": "mixed",
-          "cefr": "A2",
+          "word": "Let's meet at the mall at six.",
+          "headword": "meet",
+          "pos": "v",
+          "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c17",
           "word": "We leave at six in the morning.",
           "headword": "leave",
-          "pos": "mixed",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
@@ -1922,79 +1931,95 @@
           "id": "b0-04-c18",
           "word": "We arrive on Monday evening.",
           "headword": "arrive",
-          "pos": "mixed",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c19",
-          "word": "It's going to rain tomorrow.",
-          "headword": "rain",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "I'm looking forward to the weekend.",
+          "headword": "look forward to",
+          "pos": "phr v",
+          "cefr": "B1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c20",
-          "word": "The forecast says it will be hot.",
-          "headword": "forecast",
-          "pos": "mixed",
-          "cefr": "B1",
+          "word": "There's a wedding next Friday.",
+          "headword": "wedding",
+          "pos": "n",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c21",
-          "word": "I'm looking forward to the weekend.",
-          "headword": "look forward to",
-          "pos": "mixed",
-          "cefr": "B1",
+          "word": "I'll call you tomorrow.",
+          "headword": "call",
+          "pos": "v",
+          "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c22",
-          "word": "I hope you enjoy the trip.",
-          "headword": "hope",
-          "pos": "mixed",
+          "word": "Don't worry, I'll help you.",
+          "headword": "worry",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c23",
-          "word": "I haven't decided. -> I don't know yet.",
-          "headword": "know",
-          "pos": "mixed",
+          "word": "I won't be late.",
+          "headword": "late",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c24",
-          "word": "I have to finish it by Thursday.",
-          "headword": "finish",
-          "pos": "mixed",
+          "word": "Maybe I'll stay at home.",
+          "headword": "maybe",
+          "pos": "adv",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c25",
-          "word": "We're starting a new project next month.",
-          "headword": "project",
-          "pos": "mixed",
-          "cefr": "A2",
+          "word": "I'm not sure yet.",
+          "headword": "sure",
+          "pos": "adj",
+          "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c26",
-          "word": "I want to visit my cousin in another city.",
-          "headword": "cousin",
-          "pos": "mixed",
-          "cefr": "A2",
+          "word": "The forecast says it will be hot.",
+          "headword": "forecast",
+          "pos": "n",
+          "cefr": "B1",
           "source": "oxford3000"
         },
         {
           "id": "b0-04-c27",
-          "word": "I'm taking a few days off in March.",
-          "headword": "day off",
-          "pos": "mixed",
+          "word": "I hope you enjoy the trip.",
+          "headword": "hope",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c28",
+          "word": "I need to finish it by Thursday.",
+          "headword": "finish",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-04-c29",
+          "word": "It depends on the weather.",
+          "headword": "depend",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         }
@@ -2014,15 +2039,16 @@
         "b0-02-c03",
         "b0-02-c04",
         "b0-02-c07",
-        "b0-02-c22",
-        "b0-02-c29",
-        "b0-03-c14",
         "b0-02-c21",
+        "b0-02-c22",
         "b0-02-c28",
+        "b0-02-c29",
+        "b0-02-c30",
         "b0-03-c01",
         "b0-03-c05",
         "b0-03-c09",
         "b0-03-c12",
+        "b0-03-c14",
         "b0-03-c16",
         "b0-03-c19",
         "b0-03-c23",
@@ -2030,9 +2056,340 @@
         "b0-03-c30",
         "b0-03-c33"
       ],
-      "situations": [],
-      "storyOutline": null,
-      "status": "outline-provisional-words"
+      "situations": [
+        {
+          "id": "b0-04-r01",
+          "format": "short",
+          "prompt_ar": "زميلك سأل: What are you going to do this weekend? قل إنك بتزور أهلك وإنك ما بتشتغل الجمعة.",
+          "keyChunks": [
+            "b0-04-c01",
+            "b0-04-c02",
+            "b0-04-c04",
+            "b0-02-c21"
+          ],
+          "trapIds": [
+            "be-missing-ing",
+            "prep-weekday-in-at"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-04-r02",
+          "format": "short",
+          "prompt_ar": "مديرك سأل متى يخلص التقرير. قل إنك لازم تخلصه قبل الخميس وإنك بتتصل بالعميل بكرة.",
+          "keyChunks": [
+            "b0-04-c28",
+            "b0-04-c21",
+            "b0-02-c30"
+          ],
+          "trapIds": [
+            "want-need-without-to",
+            "modal-wrong-verb-form"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-04-r03",
+          "format": "short",
+          "prompt_ar": "احكِ عن خطتك لإجازتك القادمة: وين بتسافر، متى، وش بتسوي (4 جمل). (مرجعي)",
+          "keyChunks": [
+            "b0-04-c06",
+            "b0-04-c12",
+            "b0-04-c03",
+            "b0-04-c18",
+            "b0-04-c14"
+          ],
+          "trapIds": [
+            "be-missing-ing",
+            "prep-arrive-to",
+            "want-need-without-to"
+          ],
+          "anchor": true,
+          "job": false
+        },
+        {
+          "id": "b0-04-r04",
+          "format": "short",
+          "prompt_ar": "صاحبك دعاك للعشاء الليلة. قل إن عندك موعد مع صديق، واسأله إذا هو فاضي يوم الجمعة.",
+          "keyChunks": [
+            "b0-04-c11",
+            "b0-04-c15",
+            "b0-04-c16"
+          ],
+          "trapIds": [
+            "be-missing-ing",
+            "prep-weekday-in-at"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-04-r05",
+          "format": "short",
+          "prompt_ar": "عميل اتصل وأنت في اجتماع. قل إنك بتتصل فيه بكرة وإنك ما راح تتأخر عليه.",
+          "keyChunks": [
+            "b0-04-c21",
+            "b0-04-c23",
+            "b0-02-c28"
+          ],
+          "trapIds": [
+            "modal-wrong-verb-form",
+            "be-missing-ing"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-04-r06",
+          "format": "questions",
+          "prompt_ar": "صديقك بيسافر الأسبوع الجاي. اسأله 3 أسئلة عن خطته: وش بيسوي، متى يسافر، وهل هو فاضي قبل السفر.",
+          "keyChunks": [
+            "b0-04-c01",
+            "b0-04-c15",
+            "b0-04-c17",
+            "b0-04-c18"
+          ],
+          "trapIds": [
+            "question-wh-no-aux",
+            "be-missing-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-04-r07",
+          "format": "short",
+          "prompt_ar": "نشرة الجو تقول حار وبكرة بتمطر. قل وش بتسوي في الحالتين.",
+          "keyChunks": [
+            "b0-04-c05",
+            "b0-04-c26",
+            "b0-04-c24",
+            "b0-04-c29"
+          ],
+          "trapIds": [
+            "modal-wrong-verb-form",
+            "subject-it-missing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-04-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة \"رحلة قصيرة\". أعدها بـ 3-4 جمل: وين بيروح فيصل ووش وعدته هناء.",
+          "keyChunks": [
+            "b0-04-c12",
+            "b0-04-c17",
+            "b0-04-c22"
+          ],
+          "trapIds": [
+            "verb-3s-missing",
+            "be-missing-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-04-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت أول ثم اكتبها: خطتك للأسبوع الجاي (3 جمل) وجملة وعد لصديقك.",
+          "keyChunks": [
+            "b0-04-c02",
+            "b0-04-c11",
+            "b0-04-c21",
+            "b0-04-c13"
+          ],
+          "trapIds": [
+            "be-missing-ing",
+            "modal-plus-to"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-04-r10",
+          "format": "message",
+          "prompt_ar": "اكتب لصديق أجنبي (30-40 كلمة) عن خطتك للإجازة: وين ومتى ومع مين، واسأله عن خططه. (نفس شكل رد 2 في اختبار التحديد)",
+          "keyChunks": [
+            "b0-04-c06",
+            "b0-04-c12",
+            "b0-04-c18",
+            "b0-04-c19",
+            "b0-04-c01"
+          ],
+          "trapIds": [
+            "be-missing-ing",
+            "want-need-without-to",
+            "question-wh-no-aux"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "A Short Trip",
+        "words": "110-130"
+      },
+      "status": "brief-ready-except-job-replies",
+      "newItemsPerDay25": [
+        6,
+        6,
+        6,
+        6,
+        5,
+        0
+      ],
+      "plannedLaterUses": {
+        "b0-04-c01": [
+          "0.5",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c02": [
+          "b1-01",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c03": [
+          "0.6",
+          "b1-02",
+          "r1-a"
+        ],
+        "b0-04-c04": [
+          "b1-01",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-04-c05": [
+          "b1-01",
+          "b1-03",
+          "r1-a"
+        ],
+        "b0-04-c06": [
+          "b1-02",
+          "r1-a",
+          "b1-04"
+        ],
+        "b0-04-c07": [
+          "0.5",
+          "b1-02",
+          "b1-01"
+        ],
+        "b0-04-c08": [
+          "b1-01",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-04-c09": [
+          "0.6",
+          "b1-02",
+          "r1-a"
+        ],
+        "b0-04-c10": [
+          "b1-01",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-04-c11": [
+          "b1-01",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-04-c12": [
+          "b1-02",
+          "r1-a",
+          "r0-b"
+        ],
+        "b0-04-c13": [
+          "0.5",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c14": [
+          "b1-01",
+          "b1-02",
+          "0.5"
+        ],
+        "b0-04-c15": [
+          "0.6",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c16": [
+          "b1-01",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-04-c17": [
+          "b1-01",
+          "b1-03",
+          "r1-a"
+        ],
+        "b0-04-c18": [
+          "b1-02",
+          "r1-a",
+          "b1-04"
+        ],
+        "b0-04-c19": [
+          "0.5",
+          "b1-02",
+          "b1-01"
+        ],
+        "b0-04-c20": [
+          "b1-01",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-04-c21": [
+          "0.6",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c22": [
+          "b1-01",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c23": [
+          "b1-01",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-04-c24": [
+          "b1-02",
+          "r1-a",
+          "r0-b"
+        ],
+        "b0-04-c25": [
+          "0.5",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c26": [
+          "b1-01",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-04-c27": [
+          "0.6",
+          "b1-02",
+          "r1-a"
+        ],
+        "b0-04-c28": [
+          "b1-01",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-04-c29": [
+          "b1-01",
+          "b1-03",
+          "r1-a"
+        ]
+      },
+      "brief": "curriculum/units/b0-04.md"
     },
     {
       "id": "b0-05",
@@ -2051,244 +2408,275 @@
       ],
       "studyDays": {
         "at20": 8,
-        "at25": 5
+        "at25": 6
       },
-      "newItemsPerDay20": null,
+      "newItemsPerDay20": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        1,
+        0
+      ],
       "targetWords": [
         {
           "id": "b0-05-c01",
           "word": "Can I have a glass of water?",
           "headword": "glass",
-          "pos": "mixed",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c02",
-          "word": "Could you help me with this?",
-          "headword": "help",
-          "pos": "mixed",
+          "word": "Could I see the menu, please?",
+          "headword": "menu",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c03",
-          "word": "I'd like a table for two, please.",
-          "headword": "table",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "Could we have the bill, please?",
+          "headword": "bill",
+          "pos": "n",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c04",
-          "word": "Would you like some tea?",
-          "headword": "tea",
-          "pos": "mixed",
+          "word": "Can I pay by card?",
+          "headword": "pay",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c05",
-          "word": "Could I see the menu, please?",
-          "headword": "menu",
-          "pos": "mixed",
+          "word": "Could you say that again, please?",
+          "headword": "again",
+          "pos": "adv",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c06",
-          "word": "Could we have the bill, please?",
-          "headword": "bill",
-          "pos": "mixed",
+          "word": "Could you speak more slowly?",
+          "headword": "slowly",
+          "pos": "adv",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c07",
-          "word": "Can I pay by card?",
-          "headword": "pay",
-          "pos": "mixed",
+          "word": "Could you help me with this?",
+          "headword": "help",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c08",
-          "word": "Could I borrow your pen?",
-          "headword": "borrow",
-          "pos": "mixed",
+          "word": "Could you send me the details?",
+          "headword": "detail",
+          "pos": "n",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c09",
-          "word": "Could you lend me your charger?",
-          "headword": "lend",
-          "pos": "mixed",
-          "cefr": "B1",
+          "word": "Could you give me a hand?",
+          "headword": "hand",
+          "pos": "n",
+          "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c10",
-          "word": "Could you send me the details?",
-          "headword": "send",
-          "pos": "mixed",
+          "word": "Could you wait a moment, please?",
+          "headword": "wait",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c11",
-          "word": "Could you say that again, please?",
-          "headword": "again",
-          "pos": "mixed",
+          "word": "Can I ask you a question?",
+          "headword": "ask",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c12",
-          "word": "Could you speak more slowly?",
-          "headword": "slowly",
-          "pos": "mixed",
+          "word": "Could I borrow your pen?",
+          "headword": "borrow",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c13",
-          "word": "Can I ask you a question?",
-          "headword": "ask",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "Could you lend me your charger?",
+          "headword": "lend",
+          "pos": "v",
+          "cefr": "B1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c14",
-          "word": "Do you mind if I open the window?",
-          "headword": "mind",
-          "pos": "mixed",
+          "word": "Could you do me a favor?",
+          "headword": "favor",
+          "pos": "n",
           "cefr": "B1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c15",
-          "word": "Is it OK if I leave early today?",
-          "headword": "leave",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "Could you explain this to me?",
+          "headword": "explain",
+          "pos": "v",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c16",
-          "word": "Is it possible to change my appointment?",
-          "headword": "possible",
-          "pos": "mixed",
-          "cefr": "A2",
-          "source": "oxford3000"
-        },
-        {
-          "id": "b0-05-c17",
-          "word": "Could I take a day off next week?",
-          "headword": "day off",
-          "pos": "mixed",
-          "cefr": "A2",
-          "source": "oxford3000"
-        },
-        {
-          "id": "b0-05-c18",
-          "word": "Could you do me a favor?",
-          "headword": "favor",
-          "pos": "mixed",
+          "word": "Do you mind if I open the window?",
+          "headword": "mind",
+          "pos": "v",
           "cefr": "B1",
           "source": "oxford3000"
         },
         {
-          "id": "b0-05-c19",
-          "word": "Sure, go ahead. / Of course.",
-          "headword": "sure",
-          "pos": "mixed",
+          "id": "b0-05-c17",
+          "word": "Is it OK if I leave early today?",
+          "headword": "OK",
+          "pos": "adj",
           "cefr": "A1",
+          "source": "original"
+        },
+        {
+          "id": "b0-05-c18",
+          "word": "Is it possible to change my appointment?",
+          "headword": "possible",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c19",
+          "word": "Could I take a day off next week?",
+          "headword": "day off",
+          "pos": "n",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c20",
-          "word": "I'm sorry, I can't. I'm busy.",
-          "headword": "sorry",
-          "pos": "mixed",
+          "word": "Can you tell me the price, please?",
+          "headword": "price",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c21",
-          "word": "No problem. / Thanks for your help.",
-          "headword": "problem",
-          "pos": "mixed",
+          "word": "I'd like a table for two, please.",
+          "headword": "table",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c22",
-          "word": "I'd like to book a table for Friday.",
-          "headword": "book",
-          "pos": "mixed",
+          "word": "I'd like to order, please.",
+          "headword": "order",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c23",
-          "word": "I'd like to order, please.",
-          "headword": "order",
-          "pos": "mixed",
+          "word": "I'd like to book a table for Friday.",
+          "headword": "book",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c24",
-          "word": "Can you tell me where the exit is?",
-          "headword": "tell",
-          "pos": "mixed",
+          "word": "I'd like some information, please.",
+          "headword": "information",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c25",
-          "word": "Could you give me a hand?",
-          "headword": "hand",
-          "pos": "mixed",
+          "word": "How do you spell that?",
+          "headword": "spell",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c26",
-          "word": "How do you spell that?",
-          "headword": "spell",
-          "pos": "mixed",
+          "word": "Would you like some tea?",
+          "headword": "tea",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c27",
-          "word": "What does this word mean?",
-          "headword": "mean",
-          "pos": "mixed",
-          "cefr": "A2",
+          "word": "Sure, go ahead. / Of course.",
+          "headword": "sure",
+          "pos": "adv",
+          "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-05-c28",
-          "word": "Could you wait a moment, please?",
-          "headword": "wait",
-          "pos": "mixed",
+          "word": "No problem. / Thanks for your help.",
+          "headword": "problem",
+          "pos": "n",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c29",
+          "word": "I'm sorry, I can't. I'm busy.",
+          "headword": "sorry",
+          "pos": "adj",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c30",
+          "word": "What does this word mean?",
+          "headword": "mean",
+          "pos": "v",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-05-c31",
+          "word": "Could you wait for me outside?",
+          "headword": "wait for",
+          "pos": "phr v",
           "cefr": "A1",
           "source": "oxford3000"
         }
       ],
       "recycleFrom": [
         "b0-01",
+        "b0-02",
         "b0-03",
-        "b0-02"
+        "b0-04"
       ],
       "recycleItems": [
-        "b0-01-c33",
-        "b0-03-c29",
-        "b0-03-c30",
         "b0-01-c05",
         "b0-01-c07",
         "b0-01-c08",
@@ -2298,22 +2686,375 @@
         "b0-01-c12",
         "b0-01-c13",
         "b0-01-c14",
+        "b0-01-c33",
         "b0-02-c22",
         "b0-02-c29",
         "b0-03-c02",
         "b0-03-c05",
         "b0-03-c09",
+        "b0-03-c12",
         "b0-03-c13",
         "b0-03-c16",
         "b0-03-c20",
         "b0-03-c23",
         "b0-03-c27",
+        "b0-03-c29",
+        "b0-03-c30",
         "b0-03-c31",
-        "b0-03-c34"
+        "b0-03-c34",
+        "b0-04-c01",
+        "b0-04-c07",
+        "b0-04-c13",
+        "b0-04-c14",
+        "b0-04-c15",
+        "b0-04-c19",
+        "b0-04-c25"
       ],
-      "situations": [],
-      "storyOutline": null,
-      "status": "outline-provisional-words"
+      "situations": [
+        {
+          "id": "b0-05-r01",
+          "format": "short",
+          "prompt_ar": "في مطعم: اطلب طاولة لاثنين وبعدين اطلب القائمة بأدب.",
+          "keyChunks": [
+            "b0-05-c21",
+            "b0-05-c02",
+            "b0-03-c12"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "modal-wrong-verb-form"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-05-r02",
+          "format": "short",
+          "prompt_ar": "النادل يتكلم بسرعة وما فهمت. اطلب منه يعيد ويتكلم أبطأ.",
+          "keyChunks": [
+            "b0-05-c05",
+            "b0-05-c06",
+            "b0-01-c33"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "modal-wrong-verb-form"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-05-r03",
+          "format": "short",
+          "prompt_ar": "أنت في مطعم مع ضيف أجنبي. اطلب الأكل، وماء، وبعدين الحساب وإنك تدفع بالبطاقة (4 جمل بأدب). (مرجعي)",
+          "keyChunks": [
+            "b0-05-c22",
+            "b0-05-c01",
+            "b0-05-c03",
+            "b0-05-c04",
+            "b0-03-c13"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "modal-wrong-verb-form",
+            "want-need-without-to"
+          ],
+          "anchor": true,
+          "job": false
+        },
+        {
+          "id": "b0-05-r04",
+          "format": "short",
+          "prompt_ar": "اطلب من زميلك يرسل لك تفاصيل الاجتماع ويساعدك في ملف عندك.",
+          "keyChunks": [
+            "b0-05-c08",
+            "b0-05-c07",
+            "b0-05-c09",
+            "b0-01-c07"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "uncountable-plural"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-05-r05",
+          "format": "short",
+          "prompt_ar": "مديرك قال: هل عندك طلب؟ استأذن تروح بدري اليوم وتاخذ يوم إجازة الأسبوع الجاي.",
+          "keyChunks": [
+            "b0-05-c17",
+            "b0-05-c19",
+            "b0-05-c18",
+            "b0-04-c14"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "prep-weekday-in-at"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-05-r06",
+          "format": "questions",
+          "prompt_ar": "في الاستقبال: اسأل 3 أسئلة بأدب: السعر، كيف تتهجى الاسم، وهل تقدر تسأل سؤال.",
+          "keyChunks": [
+            "b0-05-c20",
+            "b0-05-c25",
+            "b0-05-c11",
+            "b0-05-c10"
+          ],
+          "trapIds": [
+            "question-wh-no-aux",
+            "modal-plus-to"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-05-r07",
+          "format": "short",
+          "prompt_ar": "عند زميلك: تبي تستلف قلمه وشاحنه، وتفتح الشباك، وتطلب منه خدمة (4 طلبات قصيرة).",
+          "keyChunks": [
+            "b0-05-c12",
+            "b0-05-c13",
+            "b0-05-c16",
+            "b0-05-c14"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "collocation-make-do"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-05-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة \"طاولة لاثنين\". أعدها بـ 3-4 جمل: وش طلب حمد ووش عرض النادل.",
+          "keyChunks": [
+            "b0-05-c21",
+            "b0-05-c26",
+            "b0-05-c28"
+          ],
+          "trapIds": [
+            "verb-3s-missing",
+            "past-after-did"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-05-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت أول ثم اكتبها: زميلك يطلب منك خدمة وما تقدر. اعتذر بأدب واقترح بديل.",
+          "keyChunks": [
+            "b0-05-c29",
+            "b0-05-c14",
+            "b0-05-c27",
+            "b0-04-c15"
+          ],
+          "trapIds": [
+            "modal-wrong-verb-form",
+            "be-missing-adj"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-05-r10",
+          "format": "message",
+          "prompt_ar": "اكتب إيميل قصير (30-40 كلمة) لمطعم أو فندق: احجز طاولة أو غرفة ليوم محدد، واسأل سؤالين بأدب.",
+          "keyChunks": [
+            "b0-05-c23",
+            "b0-05-c18",
+            "b0-05-c20",
+            "b0-05-c24",
+            "b0-05-c08"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "uncountable-plural",
+            "question-wh-no-aux"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "A Table for Two",
+        "words": "110-130"
+      },
+      "status": "brief-ready-except-job-replies",
+      "newItemsPerDay25": [
+        6,
+        6,
+        7,
+        6,
+        6,
+        0
+      ],
+      "plannedLaterUses": {
+        "b0-05-c01": [
+          "0.6",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-05-c02": [
+          "b1-01",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-05-c03": [
+          "b1-02",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-05-c04": [
+          "b1-02",
+          "b1-03",
+          "b1-04"
+        ],
+        "b0-05-c05": [
+          "b1-01",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-05-c06": [
+          "b1-03",
+          "r1-a",
+          "b1-04"
+        ],
+        "b0-05-c07": [
+          "0.6",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-05-c08": [
+          "b1-01",
+          "b1-02",
+          "b1-04"
+        ],
+        "b0-05-c09": [
+          "b1-02",
+          "b1-03",
+          "r1-a"
+        ],
+        "b0-05-c10": [
+          "b1-02",
+          "b1-03",
+          "b1-04"
+        ],
+        "b0-05-c11": [
+          "b1-01",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-05-c12": [
+          "b1-03",
+          "r1-a",
+          "b1-04"
+        ],
+        "b0-05-c13": [
+          "0.6",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-05-c14": [
+          "b1-01",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-05-c15": [
+          "b1-02",
+          "b1-03",
+          "r1-a"
+        ],
+        "b0-05-c16": [
+          "b1-02",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-05-c17": [
+          "b1-01",
+          "b1-04",
+          "r0-b"
+        ],
+        "b0-05-c18": [
+          "b1-03",
+          "r1-a",
+          "b1-04"
+        ],
+        "b0-05-c19": [
+          "0.6",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-05-c20": [
+          "b1-01",
+          "b1-02",
+          "b1-04"
+        ],
+        "b0-05-c21": [
+          "b1-02",
+          "b1-03",
+          "r1-a"
+        ],
+        "b0-05-c22": [
+          "b1-02",
+          "b1-03",
+          "b1-04"
+        ],
+        "b0-05-c23": [
+          "b1-01",
+          "b1-04",
+          "r0-b"
+        ],
+        "b0-05-c24": [
+          "b1-03",
+          "r1-a",
+          "b1-04"
+        ],
+        "b0-05-c25": [
+          "0.6",
+          "b1-02",
+          "b1-03"
+        ],
+        "b0-05-c26": [
+          "b1-01",
+          "b1-02",
+          "r0-b"
+        ],
+        "b0-05-c27": [
+          "b1-02",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-05-c28": [
+          "b1-02",
+          "b1-03",
+          "b1-04"
+        ],
+        "b0-05-c29": [
+          "b1-01",
+          "b1-04",
+          "r0-b"
+        ],
+        "b0-05-c30": [
+          "b1-03",
+          "r1-a",
+          "b1-04"
+        ],
+        "b0-05-c31": [
+          "0.6",
+          "b1-02",
+          "b1-03"
+        ]
+      },
+      "brief": "curriculum/units/b0-05.md"
     },
     {
       "id": "b0-06",
@@ -2332,23 +3073,32 @@
       ],
       "studyDays": {
         "at20": 8,
-        "at25": 5
+        "at25": 6
       },
-      "newItemsPerDay20": null,
+      "newItemsPerDay20": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        0,
+        0
+      ],
       "targetWords": [
         {
           "id": "b0-06-c01",
-          "word": "I like it because it is cheap.",
-          "headword": "cheap",
-          "pos": "mixed",
+          "word": "I love spending time with my family.",
+          "headword": "love",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c02",
-          "word": "I love spending time with my family.",
-          "headword": "love",
-          "pos": "mixed",
+          "word": "My favorite food is machboos.",
+          "headword": "favorite",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
@@ -2356,219 +3106,235 @@
           "id": "b0-06-c03",
           "word": "I prefer tea to coffee.",
           "headword": "prefer",
-          "pos": "mixed",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c04",
-          "word": "My favorite food is machboos.",
-          "headword": "favorite",
-          "pos": "mixed",
+          "word": "Which one do you prefer?",
+          "headword": "which",
+          "pos": "det",
           "cefr": "A1",
-          "source": "oxford3000"
+          "source": "original"
         },
         {
           "id": "b0-06-c05",
-          "word": "I like it because it is easy to use.",
-          "headword": "easy",
-          "pos": "mixed",
+          "word": "Why do you like it?",
+          "headword": "why",
+          "pos": "adv",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c06",
-          "word": "I think it is a good idea.",
-          "headword": "idea",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "I really like it, but it's a bit small.",
+          "headword": "bit",
+          "pos": "n",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c07",
-          "word": "In my opinion, it is too expensive.",
-          "headword": "opinion",
-          "pos": "mixed",
+          "word": "I like everything except the price.",
+          "headword": "except",
+          "pos": "prep",
           "cefr": "B1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c08",
-          "word": "I agree with you.",
-          "headword": "agree",
-          "pos": "mixed",
+          "word": "I find it very interesting.",
+          "headword": "interesting",
+          "pos": "adj",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c09",
-          "word": "I don't agree. I think it is too small.",
-          "headword": "disagree",
-          "pos": "mixed",
-          "cefr": "B1",
+          "word": "It was an exciting game.",
+          "headword": "exciting",
+          "pos": "adj",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c10",
-          "word": "I'm not sure about that.",
-          "headword": "sure",
-          "pos": "mixed",
-          "cefr": "A1",
+          "word": "I'm bored. / I'm excited.",
+          "headword": "bored",
+          "pos": "adj",
+          "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c11",
-          "word": "That's a good idea.",
-          "headword": "idea",
-          "pos": "mixed",
+          "word": "I like it because it is cheap.",
+          "headword": "cheap",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c12",
-          "word": "That sounds great.",
-          "headword": "sound",
-          "pos": "mixed",
-          "cefr": "A1",
-          "source": "oxford3000"
-        },
-        {
-          "id": "b0-06-c13",
-          "word": "It depends on the price.",
-          "headword": "depend",
-          "pos": "mixed",
+          "word": "I like the city because it is safe.",
+          "headword": "safe",
+          "pos": "adj",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
-          "id": "b0-06-c14",
-          "word": "What do you think?",
-          "headword": "think",
-          "pos": "mixed",
+          "id": "b0-06-c13",
+          "word": "I like it because it is easy to use.",
+          "headword": "easy",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
+          "id": "b0-06-c14",
+          "word": "The movie was boring, so I left.",
+          "headword": "boring",
+          "pos": "adj",
+          "cefr": "A2",
+          "source": "oxford3000"
+        },
+        {
           "id": "b0-06-c15",
-          "word": "Why do you like it?",
-          "headword": "why",
-          "pos": "mixed",
+          "word": "It's too expensive, so I'm not going to buy it.",
+          "headword": "expensive",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c16",
-          "word": "Do you agree?",
-          "headword": "agree",
-          "pos": "mixed",
+          "word": "The chair is really comfortable.",
+          "headword": "comfortable",
+          "pos": "adj",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c17",
-          "word": "Me too. / Me neither.",
-          "headword": "too",
-          "pos": "mixed",
+          "word": "I think it is a good idea.",
+          "headword": "idea",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c18",
-          "word": "I think so. / I don't think so.",
-          "headword": "think",
-          "pos": "mixed",
+          "word": "That's a good idea.",
+          "headword": "idea",
+          "pos": "n",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c19",
-          "word": "The film was boring, so I left.",
-          "headword": "boring",
-          "pos": "mixed",
-          "cefr": "A2",
-          "source": "oxford3000"
-        },
-        {
-          "id": "b0-06-c20",
-          "word": "It was an exciting game.",
-          "headword": "exciting",
-          "pos": "mixed",
-          "cefr": "A2",
-          "source": "oxford3000"
-        },
-        {
-          "id": "b0-06-c21",
-          "word": "I find it very interesting.",
-          "headword": "interesting",
-          "pos": "mixed",
-          "cefr": "A2",
-          "source": "oxford3000"
-        },
-        {
-          "id": "b0-06-c22",
-          "word": "I don't mind waiting.",
-          "headword": "mind",
-          "pos": "mixed",
-          "cefr": "B1",
-          "source": "oxford3000"
-        },
-        {
-          "id": "b0-06-c23",
-          "word": "It's too expensive, so I'm not going to buy it.",
-          "headword": "expensive",
-          "pos": "mixed",
+          "word": "That sounds great.",
+          "headword": "sound",
+          "pos": "v",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
-          "id": "b0-06-c24",
-          "word": "The chair is really comfortable.",
-          "headword": "comfortable",
-          "pos": "mixed",
+          "id": "b0-06-c20",
+          "word": "What do you think?",
+          "headword": "think",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c21",
+          "word": "In my opinion, it is too expensive.",
+          "headword": "opinion",
+          "pos": "n",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c22",
+          "word": "I think so. / I don't think so.",
+          "headword": "think",
+          "pos": "v",
+          "cefr": "A1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c23",
+          "word": "I agree with you.",
+          "headword": "agree",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
+          "id": "b0-06-c24",
+          "word": "I don't agree. I think it is too small.",
+          "headword": "disagree",
+          "pos": "v",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
           "id": "b0-06-c25",
-          "word": "I like the city because it is safe.",
-          "headword": "safe",
-          "pos": "mixed",
+          "word": "Do you agree?",
+          "headword": "agree",
+          "pos": "v",
           "cefr": "A2",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c26",
-          "word": "I'm bored. / I'm excited.",
-          "headword": "bored",
-          "pos": "mixed",
-          "cefr": "A2",
+          "word": "Me too. / Me neither.",
+          "headword": "too",
+          "pos": "adv",
+          "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c27",
-          "word": "I really like it, but it's a bit small.",
-          "headword": "really",
-          "pos": "mixed",
+          "word": "I'm not sure about that.",
+          "headword": "sure",
+          "pos": "adj",
           "cefr": "A1",
           "source": "oxford3000"
         },
         {
           "id": "b0-06-c28",
-          "word": "I like everything except the price.",
-          "headword": "except",
-          "pos": "mixed",
+          "word": "I don't mind waiting.",
+          "headword": "mind",
+          "pos": "v",
           "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c29",
+          "word": "Let's discuss it tomorrow.",
+          "headword": "discuss",
+          "pos": "v",
+          "cefr": "B1",
+          "source": "oxford3000"
+        },
+        {
+          "id": "b0-06-c30",
+          "word": "I drink coffee before going to work.",
+          "headword": "before",
+          "pos": "prep",
+          "cefr": "A1",
           "source": "oxford3000"
         }
       ],
       "recycleFrom": [
-        "b0-03",
         "b0-01",
-        "b0-02"
+        "b0-02",
+        "b0-03",
+        "b0-04",
+        "b0-05"
       ],
       "recycleItems": [
-        "b0-03-c15",
-        "b0-03-c16",
         "b0-01-c04",
         "b0-01-c15",
         "b0-01-c18",
@@ -2579,22 +3345,373 @@
         "b0-01-c29",
         "b0-01-c30",
         "b0-01-c31",
+        "b0-02-c04",
         "b0-02-c23",
         "b0-02-c30",
         "b0-03-c02",
         "b0-03-c06",
         "b0-03-c10",
         "b0-03-c13",
+        "b0-03-c15",
+        "b0-03-c16",
         "b0-03-c17",
         "b0-03-c20",
         "b0-03-c24",
         "b0-03-c27",
         "b0-03-c30",
-        "b0-03-c34"
+        "b0-03-c34",
+        "b0-04-c03",
+        "b0-04-c09",
+        "b0-04-c15",
+        "b0-04-c21",
+        "b0-04-c27",
+        "b0-05-c01",
+        "b0-05-c07",
+        "b0-05-c13",
+        "b0-05-c19",
+        "b0-05-c25",
+        "b0-05-c31"
       ],
-      "situations": [],
-      "storyOutline": null,
-      "status": "outline-provisional-words"
+      "situations": [
+        {
+          "id": "b0-06-r01",
+          "format": "short",
+          "prompt_ar": "زميلك سأل: Tea or coffee? قل وش تفضل وليش، وقل إنك تحب تقضي وقت مع عائلتك في ويكندك.",
+          "keyChunks": [
+            "b0-06-c03",
+            "b0-06-c01",
+            "b0-06-c05",
+            "b0-03-c10"
+          ],
+          "trapIds": [
+            "be-missing-adj",
+            "comparative-errors"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-06-r02",
+          "format": "short",
+          "prompt_ar": "احكِ عن مدينتك أو حيّك: وش تحب فيها ووش ما يعجبك ولماذا (4 جمل). (مرجعي)",
+          "keyChunks": [
+            "b0-06-c12",
+            "b0-06-c07",
+            "b0-06-c06",
+            "b0-01-c04"
+          ],
+          "trapIds": [
+            "be-missing-adj",
+            "be-plus-base-verb"
+          ],
+          "anchor": true,
+          "job": false
+        },
+        {
+          "id": "b0-06-r03",
+          "format": "short",
+          "prompt_ar": "صاحبك سأل عن الفيلم اللي شفته أمس. قل رأيك مع سبب (ممل أو مثير).",
+          "keyChunks": [
+            "b0-06-c14",
+            "b0-06-c09",
+            "b0-06-c08",
+            "b0-03-c13"
+          ],
+          "trapIds": [
+            "be-missing-adj",
+            "tense-past-time-present-verb"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-06-r04",
+          "format": "short",
+          "prompt_ar": "زميلك سأل رأيك في برنامج جديد في الشغل. اعطه رأيك مع سبب.",
+          "keyChunks": [
+            "b0-06-c17",
+            "b0-06-c21",
+            "b0-06-c13",
+            "b0-06-c27"
+          ],
+          "trapIds": [
+            "be-plus-base-verb",
+            "be-missing-adj"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-06-r05",
+          "format": "short",
+          "prompt_ar": "في المحل: الكرسي مريح لكنه غالي. قل رأيك والنتيجة (ما راح تشتريه).",
+          "keyChunks": [
+            "b0-06-c16",
+            "b0-06-c15",
+            "b0-06-c06",
+            "b0-03-c17"
+          ],
+          "trapIds": [
+            "be-missing-adj",
+            "be-missing-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-06-r06",
+          "format": "questions",
+          "prompt_ar": "اسأل زميلك عن رأيه في مكان جديد: 4 أسئلة (وش رأيك، ليش يحبه، أي واحد يفضل، هل يوافق).",
+          "keyChunks": [
+            "b0-06-c20",
+            "b0-06-c05",
+            "b0-06-c04",
+            "b0-06-c25"
+          ],
+          "trapIds": [
+            "question-wh-no-aux"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-06-r07",
+          "format": "short",
+          "prompt_ar": "في اجتماع: زميلك اقترح موعد أو خطة. وافق أو اختلف بأدب مع سبب، وقل إنكم بتناقشونه بكرة.",
+          "keyChunks": [
+            "b0-06-c23",
+            "b0-06-c24",
+            "b0-06-c18",
+            "b0-06-c29",
+            "b0-06-c22"
+          ],
+          "trapIds": [
+            "be-plus-base-verb",
+            "discuss-about"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "b0-06-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة \"أي جوال؟\". أعدها بـ 3-4 جمل: وش فضّلت ريم ووش قال عمر ولماذا.",
+          "keyChunks": [
+            "b0-06-c03",
+            "b0-06-c11",
+            "b0-06-c15"
+          ],
+          "trapIds": [
+            "verb-3s-missing",
+            "tense-past-time-present-verb"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-06-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت أول ثم اكتبها: وش تفضل في صباحك قبل الشغل وإيش تحب وما تحب (3 جمل).",
+          "keyChunks": [
+            "b0-06-c30",
+            "b0-06-c02",
+            "b0-06-c28",
+            "b0-02-c04"
+          ],
+          "trapIds": [
+            "preposition-plus-base-verb",
+            "be-missing-adj"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "b0-06-r10",
+          "format": "message",
+          "prompt_ar": "اكتب لصديق أجنبي (30-40 كلمة) رأيك في مطعم أو جهاز أو مكان زرته: وش أعجبك ولماذا، وش ما أعجبك، واسأله عن رأيه.",
+          "keyChunks": [
+            "b0-06-c11",
+            "b0-06-c21",
+            "b0-06-c07",
+            "b0-06-c20",
+            "b0-06-c26"
+          ],
+          "trapIds": [
+            "be-missing-adj",
+            "be-plus-base-verb",
+            "preposition-plus-base-verb"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "Which Phone?",
+        "words": "110-130"
+      },
+      "status": "brief-ready-except-job-replies",
+      "newItemsPerDay25": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        0
+      ],
+      "plannedLaterUses": {
+        "b0-06-c01": [
+          "b1-02",
+          "b1-01",
+          "b1-03"
+        ],
+        "b0-06-c02": [
+          "b1-02",
+          "b1-03",
+          "b1-04"
+        ],
+        "b0-06-c03": [
+          "b1-01",
+          "b1-04",
+          "r0-b"
+        ],
+        "b0-06-c04": [
+          "b1-01",
+          "b1-02",
+          "r1-b"
+        ],
+        "b0-06-c05": [
+          "b1-03",
+          "r1-a",
+          "b1-05"
+        ],
+        "b0-06-c06": [
+          "b1-02",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-06-c07": [
+          "b1-02",
+          "b1-01",
+          "r0-b"
+        ],
+        "b0-06-c08": [
+          "b1-02",
+          "b1-03",
+          "b1-04"
+        ],
+        "b0-06-c09": [
+          "b1-01",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-06-c10": [
+          "b1-01",
+          "b1-02",
+          "r1-b"
+        ],
+        "b0-06-c11": [
+          "b1-03",
+          "r1-a",
+          "r0-b"
+        ],
+        "b0-06-c12": [
+          "b1-02",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-06-c13": [
+          "b1-02",
+          "b1-01",
+          "b1-03"
+        ],
+        "b0-06-c14": [
+          "b1-02",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-06-c15": [
+          "b1-01",
+          "b1-04",
+          "r0-b"
+        ],
+        "b0-06-c16": [
+          "b1-01",
+          "b1-02",
+          "r1-b"
+        ],
+        "b0-06-c17": [
+          "b1-03",
+          "r1-a",
+          "b1-05"
+        ],
+        "b0-06-c18": [
+          "b1-02",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-06-c19": [
+          "b1-02",
+          "b1-01",
+          "b1-03"
+        ],
+        "b0-06-c20": [
+          "b1-02",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-06-c21": [
+          "b1-01",
+          "b1-04",
+          "r0-b"
+        ],
+        "b0-06-c22": [
+          "b1-01",
+          "b1-02",
+          "r1-b"
+        ],
+        "b0-06-c23": [
+          "b1-03",
+          "r1-a",
+          "b1-05"
+        ],
+        "b0-06-c24": [
+          "b1-02",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-06-c25": [
+          "b1-02",
+          "b1-01",
+          "b1-03"
+        ],
+        "b0-06-c26": [
+          "b1-02",
+          "b1-03",
+          "r0-b"
+        ],
+        "b0-06-c27": [
+          "b1-01",
+          "b1-04",
+          "r1-a"
+        ],
+        "b0-06-c28": [
+          "b1-01",
+          "b1-02",
+          "r1-b"
+        ],
+        "b0-06-c29": [
+          "b1-03",
+          "r1-a",
+          "b1-05"
+        ],
+        "b0-06-c30": [
+          "b1-02",
+          "b1-04",
+          "r1-a"
+        ]
+      },
+      "brief": "curriculum/units/b0-06.md"
     },
     {
       "id": "r0-b",
@@ -2615,28 +3732,26 @@
         "at20": 4,
         "at25": "3-4"
       },
-      "newItemsPerDay20": null,
+      "newItemsPerDay20": [
+        0,
+        0,
+        0,
+        0
+      ],
       "targetWords": [],
       "recycleFrom": [
+        "b0-04",
+        "b0-05",
+        "b0-06",
+        "b0-01",
         "b0-02",
-        "b0-03",
-        "b0-01"
+        "b0-03"
       ],
       "recycleItems": [
-        "b0-02-c20",
-        "b0-03-c02",
-        "b0-03-c03",
-        "b0-03-c04",
-        "b0-03-c05",
-        "b0-03-c07",
-        "b0-03-c12",
-        "b0-03-c13",
-        "b0-03-c18",
-        "b0-03-c21",
-        "b0-03-c25",
         "b0-01-c01",
         "b0-01-c02",
         "b0-01-c03",
+        "b0-01-c06",
         "b0-01-c33",
         "b0-02-c02",
         "b0-02-c03",
@@ -2650,6 +3765,7 @@
         "b0-02-c16",
         "b0-02-c18",
         "b0-02-c19",
+        "b0-02-c20",
         "b0-02-c22",
         "b0-02-c24",
         "b0-02-c25",
@@ -2662,11 +3778,234 @@
         "b0-02-c33",
         "b0-02-c34",
         "b0-03-c01",
-        "b0-03-c06"
+        "b0-03-c02",
+        "b0-03-c03",
+        "b0-03-c04",
+        "b0-03-c05",
+        "b0-03-c06",
+        "b0-03-c07",
+        "b0-03-c08",
+        "b0-03-c12",
+        "b0-03-c13",
+        "b0-03-c18",
+        "b0-03-c21",
+        "b0-03-c25",
+        "b0-04-c01",
+        "b0-04-c02",
+        "b0-04-c11",
+        "b0-04-c12",
+        "b0-04-c13",
+        "b0-04-c15",
+        "b0-04-c21",
+        "b0-04-c22",
+        "b0-04-c23",
+        "b0-04-c24",
+        "b0-04-c25",
+        "b0-04-c28",
+        "b0-05-c02",
+        "b0-05-c03",
+        "b0-05-c07",
+        "b0-05-c14",
+        "b0-05-c16",
+        "b0-05-c17",
+        "b0-05-c19",
+        "b0-05-c23",
+        "b0-05-c26",
+        "b0-05-c27",
+        "b0-05-c29",
+        "b0-06-c03",
+        "b0-06-c07",
+        "b0-06-c11",
+        "b0-06-c14",
+        "b0-06-c15",
+        "b0-06-c20",
+        "b0-06-c21",
+        "b0-06-c26"
       ],
-      "situations": [],
-      "storyOutline": null,
-      "status": "outline"
+      "situations": [
+        {
+          "id": "r0-b-r01",
+          "format": "short",
+          "prompt_ar": "صديقك قال: ما عندي سيارة الجمعة. قل عندك موعد مع صديق، وخطتك الأكبر للأسبوع، وقرارك السريع تساعده.",
+          "keyChunks": [
+            "b0-04-c11",
+            "b0-04-c02",
+            "b0-04-c22",
+            "b0-04-c24"
+          ],
+          "trapIds": [
+            "be-missing-ing",
+            "modal-wrong-verb-form"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-b-r02",
+          "format": "short",
+          "prompt_ar": "مديرك سأل عن خطة الأسبوع. قل موعد ثابت، شي لازم تخلصه، ووعد.",
+          "keyChunks": [
+            "b0-04-c13",
+            "b0-04-c28",
+            "b0-04-c21",
+            "b0-04-c23"
+          ],
+          "trapIds": [
+            "want-need-without-to",
+            "modal-wrong-verb-form"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "r0-b-r03",
+          "format": "short",
+          "prompt_ar": "ضيف أجنبي جنبك. عرّف بنفسك وبشغلك وويكندك وخطتك للأسبوع الجاي (5-6 جمل). (مرجعي، يتكرر من 0.1 و0.4)",
+          "keyChunks": [
+            "b0-01-c03",
+            "b0-01-c06",
+            "b0-02-c18",
+            "b0-03-c08",
+            "b0-04-c02"
+          ],
+          "trapIds": [
+            "be-missing-adj",
+            "be-missing-ing",
+            "tense-past-time-present-verb"
+          ],
+          "anchor": true,
+          "job": false
+        },
+        {
+          "id": "r0-b-r04",
+          "format": "short",
+          "prompt_ar": "في مطعم: اطلب الحساب، اعرض على ضيفك شاي، واستأذن تفتح الشباك.",
+          "keyChunks": [
+            "b0-05-c03",
+            "b0-05-c26",
+            "b0-05-c16",
+            "b0-05-c27"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "modal-wrong-verb-form"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-b-r05",
+          "format": "short",
+          "prompt_ar": "اطلب من زميلك مساعدة في ملف، ثم استأذن مديرك تروح بدري. اختر Can/Could/Is it OK بالأدب المناسب.",
+          "keyChunks": [
+            "b0-05-c07",
+            "b0-05-c17",
+            "b0-05-c19",
+            "b0-05-c14"
+          ],
+          "trapIds": [
+            "modal-plus-to",
+            "prep-weekday-in-at"
+          ],
+          "anchor": false,
+          "job": true
+        },
+        {
+          "id": "r0-b-r06",
+          "format": "questions",
+          "prompt_ar": "اسأل 5 أسئلة في مواقف مختلفة: خطة (going to)، موعد (are you…-ing)، طلب (Could…)، عرض (Would you like…)، رأي (What do you think?).",
+          "keyChunks": [
+            "b0-04-c01",
+            "b0-04-c15",
+            "b0-05-c02",
+            "b0-05-c26",
+            "b0-06-c20"
+          ],
+          "trapIds": [
+            "question-wh-no-aux",
+            "be-missing-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-b-r07",
+          "format": "short",
+          "prompt_ar": "اختر بين خيارين (جوال، مطعم أو مكان). قل وش تفضل ولماذا، ووش ما راح تشتريه أو تروحه ولماذا.",
+          "keyChunks": [
+            "b0-06-c03",
+            "b0-06-c11",
+            "b0-06-c15",
+            "b0-06-c07"
+          ],
+          "trapIds": [
+            "be-missing-adj",
+            "comparative-errors"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-b-r08",
+          "format": "retell",
+          "prompt_ar": "سمعت قصة \"خطط الجمعة\". أعدها بـ 4 جمل: وش خططت منى، وش طلب ماجد، ووش كان رأيهم.",
+          "keyChunks": [
+            "b0-04-c12",
+            "b0-05-c29",
+            "b0-06-c14"
+          ],
+          "trapIds": [
+            "verb-3s-missing",
+            "be-missing-ing"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-b-r09",
+          "format": "voice",
+          "prompt_ar": "قلها بصوت ثم اكتبها: اعتذر عن دعوة بأدب مع سبب وقل شو بتسوي بدالها.",
+          "keyChunks": [
+            "b0-05-c29",
+            "b0-04-c11",
+            "b0-04-c25",
+            "b0-06-c26"
+          ],
+          "trapIds": [
+            "modal-wrong-verb-form",
+            "be-plus-base-verb"
+          ],
+          "anchor": false,
+          "job": false
+        },
+        {
+          "id": "r0-b-r10",
+          "format": "message",
+          "prompt_ar": "اكتب (30-40 كلمة): خطتك للأسبوع الجاي، طلب لطيف من صديقك، ورأيك مع سبب. (يُكتب من جديد بعد رسالة 0.6؛ نموذج لجزء الكتابة في اختبار الجسر)",
+          "keyChunks": [
+            "b0-04-c02",
+            "b0-05-c23",
+            "b0-06-c21",
+            "b0-06-c11",
+            "b0-04-c01"
+          ],
+          "trapIds": [
+            "be-missing-ing",
+            "modal-plus-to",
+            "be-plus-base-verb"
+          ],
+          "anchor": false,
+          "job": false,
+          "minWords": 30
+        }
+      ],
+      "storyOutline": {
+        "title": "Plans for Friday",
+        "words": "110-130"
+      },
+      "status": "brief-ready-except-job-replies",
+      "plannedLaterUses": {},
+      "brief": "curriculum/units/r0-b.md"
     },
     {
       "id": "b1-01",

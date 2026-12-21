@@ -431,6 +431,60 @@
       ]
     },
     {
+      "id": "going-to-missing-to",
+      "scope": "grammar",
+      "fromUnit": "0.4",
+      "priority": 1,
+      "pattern": "\\bgoing\\s+(?:visit|see|buy|eat|meet|call|watch|play|study|travel|stay|start|finish|book|pack|help|cook|use|try|send|take|get|make|have|be|do|learn|wait|open|change|leave|spend|work|order|read|write|drink|sleep|ask|tell|show|bring|find|pay|check|clean|join|move|rent|sell|talk|speak|walk|drive|fly|return|invite|practice|prepare|relax|forget|wear|rain|snow|go|come|stop|begin|happen|win|lose|run|fall|rest|shop|stay|print|park|miss|share|build|plan|call)\\b(?![-'\\w])",
+      "flags": "i",
+      "tip_ar": "للخطة نحتاج to بعد going: am/is/are + going to + فعل. الجملة العربية ما تحتاجها فتنساها بسهولة.",
+      "fix_en": "I'm going to visit my parents.",
+      "hits": [
+        "I'm going visit my parents.",
+        "We are going see a movie.",
+        "She is going buy a new phone.",
+        "What are you going do tonight?",
+        "They're going travel next week.",
+        "I'm going book a flight."
+      ],
+      "misses": [
+        "I'm going to visit my parents.",
+        "We are going to see a movie.",
+        "I'm going home.",
+        "She is going shopping.",
+        "I'm going out tonight.",
+        "How is the project going? Please see the report.",
+        "We are going to the office."
+      ]
+    },
+    {
+      "id": "would-like-without-to",
+      "scope": "grammar",
+      "fromUnit": "0.5",
+      "priority": 1,
+      "pattern": "(?:\\bwould|\\b(?:we|you|he|she|they)'d)\\s+(?:you\\s+)?(?:not\\s+)?like\\s+(?:go|see|order|book|buy|have|ask|pay|speak|talk|know|try|take|make|get|eat|drink|visit|meet|cancel|reserve|stay|come|learn|do|send|sit|rent|add|find|join|say|start|call|be|leave|wait|stop|park|work|sleep|watch|play|travel|walk|eat|pick|change(?=\\s+(?:my|the|your|a|an|it|this|that|our)\\b)|use(?=\\s+(?:my|the|your|a|an|it|this|that|our)\\b))\\b(?![-'\\w])",
+      "flags": "i",
+      "tip_ar": "بعد I'd like نكتب شيء (اسم) أو to + فعل: I'd like a table / I'd like to order. لا نكتب الفعل مباشرة.",
+      "fix_en": "I'd like to order, please.",
+      "hits": [
+        "I'd like order, please.",
+        "I would like see the menu.",
+        "Would you like have some tea?",
+        "We'd like book a table for Friday.",
+        "I'd like pay by card.",
+        "I wouldn't like go there."
+      ],
+      "misses": [
+        "I'd like to order, please.",
+        "I'd like a table for two, please.",
+        "Would you like some tea?",
+        "I would like to see the menu.",
+        "I'd like some information, please.",
+        "I'd like help with this, please.",
+        "Would you like to have some tea?"
+      ]
+    },
+    {
       "id": "lookforward-base-verb",
       "scope": "grammar",
       "fromUnit": "b1",
@@ -932,7 +986,7 @@
     {
       "id": "comparative-errors",
       "scope": "grammar",
-      "fromUnit": "0.6",
+      "fromUnit": "b1-03",
       "priority": 2,
       "pattern": "\\b(?:more|most)\\s+(?:better|best|worse|worst|easier|easiest|cheaper|cheapest|bigger|biggest|faster|fastest|older|oldest|nicer|nicest|taller|smaller)\\b|\\b(?:bigger|smaller|better|worse|cheaper|faster|slower|older|younger|easier|harder|taller|nicer|higher|more expensive|more beautiful|more difficult|more interesting|more comfortable)\\s+(?:from\\b(?!\\s+(?:now|then|here|there|today|tomorrow))|then\\s+(?:me|you|him|her|us|them|my|your|his|our|their|the|a|an|that|this|it)\\b)",
       "flags": "i",

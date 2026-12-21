@@ -4,7 +4,7 @@ import { h, en, screen, card } from '../ui.js';
 import { go } from '../router.js';
 import { getMain, getAll } from '../db.js';
 import { getProfile, cueLabel } from '../profile.js';
-import { weekDays, daysThisWeek, weekStreak, streakText, welcomeBack, emptyStats, daysBetween } from '../stats.js';
+import { weekDays, daysThisWeek, weekStreak, streakText, weekProgressText, welcomeBack, emptyStats, daysBetween } from '../stats.js';
 import { backupDue } from '../backup.js';
 import { studyDay, LIGHT_DAY_MINUTES } from '../queue.js';
 import { loadCatalog } from '../catalog.js';
@@ -134,7 +134,7 @@ export async function homeScreen() {
       card(
         h('h2', {}, 'هذا الأسبوع'),
         weekRow(history, today),
-        h('p', { class: 'muted' }, `${days} من 7 أيام · هدفك ${goal} أيام`),
+        h('p', { class: 'muted' }, weekProgressText(days, goal)),
         h('p', { class: 'streak' }, streakText({ ...stats, weekStreak: streak }))),
       card(
         h('h2', {}, 'هدف اليوم'),

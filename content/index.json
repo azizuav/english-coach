@@ -5,12 +5,16 @@
  "traps": "traps.json",
  "files": {
   "phase0": {
-   "file": "phase0.v1.json",
+   "file": "phase0.v2.json",
    "units": [
     "0.1",
     "0.2",
     "0.3",
-    "r0-a"
+    "r0-a",
+    "0.4",
+    "0.5",
+    "0.6",
+    "r0-b"
    ]
   }
  }

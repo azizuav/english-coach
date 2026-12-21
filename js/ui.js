@@ -17,8 +17,13 @@ export function h(tag, attrs = {}, ...children) {
 export const en = (text, cls) => h('span', { dir: 'ltr', lang: 'en', class: cls }, text);
 
 /** Arabic text with Latin runs (B1, en-US, Safari…) wrapped as English so RTL order stays right. */
-export const mixed = (text) =>
-  String(text).split(/([A-Za-z][\w.-]*(?: [A-Za-z][\w.-]*)*)/).map((part, i) => (i % 2 ? en(part) : part));
+const WORD = "[A-Za-z][\\w.'\u2019-]*";
+export const LATIN_RUN = new RegExp(`(${WORD}(?:(?: ?[,/] ?| +)${WORD})*[?!]?)`);
+
+/** Splits text into [arabic, english, arabic, ...]: each maximal Latin run (I'm from Doha, I'm a / I'm an) is one part. */
+export const splitLatin = (text) => String(text).split(LATIN_RUN);
+
+export const mixed = (text) => splitLatin(text).map((part, i) => (i % 2 ? en(part) : part));
 
 const ICONS = {
   back: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',

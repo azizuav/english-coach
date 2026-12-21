@@ -76,13 +76,29 @@ export function weeksInRow(n) {
   return n <= 10 ? `${n} أسابيع متتالية` : `${n} أسبوعاً متتالياً`;
 }
 
-/** Arabic streak line that never shows a bare 0: falls back to best streak + study weeks. */
+/** Arabic count with the right plural: 1, 2, 3–10, 11+. forms = [one, two, few, many]. */
+export function countAr(n, [one, two, few, many]) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  return n <= 10 ? `${n} ${few}` : `${n} ${many}`;
+}
+
+export const daysAr = (n) => countAr(n, ['يوم واحد', 'يومين', 'أيام', 'يوماً']);
+export const weeksAr = (n) => countAr(n, ['أسبوع واحد', 'أسبوعين', 'أسابيع', 'أسبوعاً']);
+
+/** Arabic streak line that never shows a bare 0: falls back to best streak (if above 0) + study weeks. */
 export function streakText(stats) {
   if (stats.weekStreak > 0) return weeksInRow(stats.weekStreak);
-  if (stats.bestWeekStreak > 0 || stats.studyWeeks > 0) {
-    return `أفضل سلسلة — محفوظة: ${stats.bestWeekStreak} · أسابيع الدراسة: ${stats.studyWeeks}`;
-  }
-  return 'ابدأ أسبوعك الأول';
+  const parts = [];
+  if (stats.bestWeekStreak > 0) parts.push(`أفضل سلسلة — محفوظة: ${weeksAr(stats.bestWeekStreak)}`);
+  if (stats.studyWeeks > 0) parts.push(`أسابيع الدراسة: ${stats.studyWeeks}`);
+  return parts.length ? parts.join(' · ') : 'ابدأ أسبوعك الأول';
+}
+
+/** "هذا الأسبوع: N من هدفك M" with correct Arabic plurals; never a bare zero. */
+export function weekProgressText(days, goal) {
+  if (days <= 0) return `هدفك هذا الأسبوع: ${daysAr(goal)}`;
+  return `هذا الأسبوع: ${daysAr(days)} من هدفك ${daysAr(goal)}`;
 }
 
 /** Arabic "welcome back" line after a gap, or null. No blame, nothing lost. */

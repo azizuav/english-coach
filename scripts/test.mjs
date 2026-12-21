@@ -19,7 +19,8 @@ import { findTrap, eligibleTraps, trapsNeedingFix, textHits } from '../js/traps.
 import { contentFileName, phasesToDownload, readyUntil, readyLabel } from '../js/content.js';
 import { emptyLog, addStepTime, logReply, stepTimer } from '../js/log.js';
 import { calibrationOffer, planOffer, thenNowDue, pickThenNow, measurePace } from '../js/calibration.js';
-import { studyWeeks, streakText, weeksInRow } from '../js/stats.js';
+import { studyWeeks, streakText, weeksInRow, daysAr, weekProgressText } from '../js/stats.js';
+import { splitLatin } from '../js/ui.js';
 import { checkTraps, collectModels } from './check-traps.mjs';
 import { readFileSync } from 'node:fs';
 import { voicesFor, englishVoices, findVoice, usableAccent } from '../js/speech.js';
@@ -955,4 +956,28 @@ test('offline label shows the unit name, not its id', () => {
   assert.match(readyLabel({ type: 'review', label: 'r0-a', title_ar: 'تثبيت 1' }), /تثبيت 1/);
   assert.doesNotMatch(readyLabel({ type: 'review', label: 'r0-a', title_ar: 'تثبيت 1' }), /r0-a/);
   assert.match(readyLabel({ type: 'unit', label: '0.3', title_ar: 'أمس' }), /الوحدة 0\.3: أمس/);
+});
+
+test('bidi: each Latin run with apostrophes is one English part', () => {
+  const parts = splitLatin('لا تنسى I\'m قبل from: I\'m from Doha (مو I from Doha)');
+  assert.deepEqual(parts.filter((_, i) => i % 2), ["I'm", 'from', "I'm from Doha", 'I from Doha']);
+  assert.deepEqual(splitLatin('قل I\'m a / I\'m an هنا').filter((_, i) => i % 2), ["I'm a / I'm an"]);
+});
+
+test('Arabic day plurals and streak text never show a bare 0', () => {
+  assert.deepEqual([1, 2, 3, 10, 11].map(daysAr), ['يوم واحد', 'يومين', '3 أيام', '10 أيام', '11 يوماً']);
+  assert.equal(weekProgressText(1, 4), 'هذا الأسبوع: يوم واحد من هدفك 4 أيام');
+  assert.ok(!/\b0\b/.test(streakText({ weekStreak: 0, bestWeekStreak: 0, studyWeeks: 1 })));
+  assert.ok(!/\b0\b/.test(weekProgressText(0, 5)));
+});
+
+test('compareReply: an alternative lacking a chunk only the model has is not "missing"', () => {
+  const hi = { id: 'hi', en: 'nice to meet you' };
+  const from = { id: 'from', en: "I'm from (city)" };
+  const reply = { model_en: "Hi, I'm Sara. I'm from Doha, nice to meet you.",
+    alternatives_en: ["Hi, nice to meet you. I'm Sara, and I'm from Muscat."], keyChunks: [hi, from] };
+  assert.deepEqual(compareReply("Hi, nice to meet you. I'm Sara, and I'm from Muscat.", reply).missing, []);
+  const solo = { ...reply, alternatives_en: ['Hello, I am Sara.'], keyChunks: [hi, from] };
+  assert.deepEqual(compareReply('Hello, I am Sara.', solo).missing, ['hi', 'from']);
+  assert.deepEqual(compareReply('Hi there', reply).missing, ['hi', 'from']);
 });

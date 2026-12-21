@@ -1520,7 +1520,7 @@
   {
    "id": "b0-01-c10",
    "unitId": "b0-01",
-   "cefr": "A2",
+   "cefr": "B1",
    "type": "chunk",
    "en": "I work full-time.",
    "ar": "أشتغل بدوام كامل.",
@@ -1537,7 +1537,7 @@
    "headwords": [
     "full-time"
    ],
-   "source": "oxford3000"
+   "source": "oxford5000"
   },
   {
    "id": "b0-01-c11",
@@ -2007,7 +2007,7 @@
   {
    "id": "b0-01-c31",
    "unitId": "b0-01",
-   "cefr": "B1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "I want to improve my English.",
    "ar": "أبي أحسّن لغتي الإنجليزية.",
@@ -2123,7 +2123,7 @@
   {
    "id": "b0-02-c03",
    "unitId": "b0-02",
-   "cefr": "A1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "I have breakfast at home.",
    "ar": "أفطر في البيت.",
@@ -2170,7 +2170,7 @@
   {
    "id": "b0-02-c05",
    "unitId": "b0-02",
-   "cefr": "A1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "I take the kids to school.",
    "ar": "أوصّل الأولاد المدرسة.",
@@ -2400,7 +2400,7 @@
   {
    "id": "b0-02-c15",
    "unitId": "b0-02",
-   "cefr": "A1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "I cook dinner for the kids.",
    "ar": "أطبخ العشا للأولاد.",
@@ -4091,7 +4091,8 @@
     "They're flying on Sunday",
     "We're flying on Friday",
     "They're flying on Friday",
-    "We're flying on Thursday"
+    "We're flying on Thursday",
+    "We're flying to Muscat on Friday"
    ],
    "wrongForms": [
     "We flying on Sunday",
@@ -4111,7 +4112,8 @@
     "Theyre flying on Sunday",
     "Were flying on Friday",
     "Theyre flying on Friday",
-    "Were flying on Thursday"
+    "Were flying on Thursday",
+    "Were flying to Muscat on Friday"
    ]
   },
   {
@@ -4504,26 +4506,34 @@
   {
    "id": "b0-04-c26",
    "unitId": "b0-04",
-   "cefr": "B1",
+   "cefr": "A2",
    "type": "chunk",
-   "en": "The forecast says it will be hot.",
-   "ar": "النشرة تقول إن الجو بيكون حار.",
+   "en": "It's going to be hot tomorrow.",
+   "ar": "بكرة بيكون الجو حار.",
    "variants": [
-    "The forecast says it will be hot",
-    "The weather forecast says it will be hot"
+    "It is going to be hot tomorrow",
+    "It's going to be cold tomorrow",
+    "It's going to be hot there",
+    "It's going to be hot on Saturday"
    ],
    "wrongForms": [
-    "The forecast say it will be hot",
-    "The forecast says will be hot",
-    "The forecast says it will hot",
-    "The forecast says it is will be hot"
+    "It's going to hot tomorrow",
+    "It's going be hot tomorrow",
+    "It going to be hot tomorrow",
+    "It's go to be hot tomorrow"
    ],
-   "example_en": "The forecast says it will be hot on Saturday.",
-   "example_ar": "النشرة تقول إن الجو بيكون حار يوم السبت.",
+   "example_en": "It's going to be hot tomorrow, so I'll stay inside.",
+   "example_ar": "بكرة بيكون الجو حار، فبقعد داخل.",
    "headwords": [
-    "forecast"
+    "going to"
    ],
-   "source": "oxford3000"
+   "source": "original",
+   "spellings": [
+    "Its going to be hot tomorrow.",
+    "Its going to be cold tomorrow",
+    "Its going to be hot there",
+    "Its going to be hot on Saturday"
+   ]
   },
   {
    "id": "b0-04-c27",
@@ -4897,7 +4907,7 @@
   {
    "id": "b0-05-c13",
    "unitId": "b0-05",
-   "cefr": "B1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "Could you lend me your charger?",
    "ar": "ممكن تسلفني شاحنك؟",
@@ -4928,7 +4938,7 @@
    "ar": "ممكن تسوي لي خدمة؟",
    "variants": [
     "Can you do me a favor",
-    "Could you do me a favour"
+    "Could you do me a favor please"
    ],
    "wrongForms": [
     "Could you make me a favor?",
@@ -5444,7 +5454,10 @@
    "en": "I prefer tea to coffee.",
    "ar": "أفضّل الشاي على القهوة.",
    "variants": [
-    "I prefer",
+    "I prefer the small phone to the big one",
+    "I prefer the small phone",
+    "I prefer the big phone",
+    "I prefer soccer to basketball",
     "She prefers tea to coffee",
     "Omar prefers the big phone"
    ],
@@ -5918,7 +5931,7 @@
   {
    "id": "b0-06-c21",
    "unitId": "b0-06",
-   "cefr": "B1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "In my opinion, it is too expensive.",
    "ar": "برأيي، هو غالي زيادة.",
@@ -5993,7 +6006,7 @@
   {
    "id": "b0-06-c24",
    "unitId": "b0-06",
-   "cefr": "B1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "I don't agree. I think it is too small.",
    "ar": "ما أوافق. أشوفه صغير زيادة.",
@@ -6131,7 +6144,7 @@
   {
    "id": "b0-06-c29",
    "unitId": "b0-06",
-   "cefr": "B1",
+   "cefr": "A2",
    "type": "chunk",
    "en": "Let's discuss it tomorrow.",
    "ar": "خلنا نناقشه بكرة.",
@@ -8091,7 +8104,7 @@
    ],
    "title_ar": "will: القرار السريع والوعد",
    "explain_ar": "للقرار اللحظي أو الوعد أو التوقع: I'll / will + فعل بسيط: I'll call you tomorrow. بدون to وبدون s.\nالنفي: I won't be late.\nللخطة المحجوزة من قبل نستخدم going to.",
-   "formula": "I'll / will + base verb | won't + base verb | Maybe I'll… | The forecast says it will be…",
+   "formula": "I'll / will + base verb | won't + base verb | Maybe I'll… | It's going to be hot / cold…",
    "examples": [
     {
      "en": "Don't worry, I'll help you.",
@@ -8145,10 +8158,10 @@
      ]
     },
     {
-     "prompt_ar": "النشرة تقول إن الجو بيكون حار",
-     "answer_en": "The forecast says it will be hot.",
+     "prompt_ar": "بكرة بيكون الجو حار",
+     "answer_en": "It's going to be hot tomorrow.",
      "alternatives": [
-      "The weather forecast says it will be hot."
+      "It is going to be hot tomorrow."
      ],
      "itemIds": [
       "b0-04-c26"
@@ -9200,10 +9213,10 @@
      ]
     },
     {
-     "prompt_ar": "توقع من النشرة: الجو بيكون حار",
-     "answer_en": "The forecast says it will be hot.",
+     "prompt_ar": "توقع: بكرة بيكون الجو حار",
+     "answer_en": "It's going to be hot tomorrow.",
      "alternatives": [
-      "The weather forecast says it will be hot."
+      "It is going to be hot tomorrow."
      ],
      "itemIds": [
       "b0-04-c26"
@@ -9719,7 +9732,7 @@
    "unitId": "b0-01",
    "cefr": "bridge",
    "format": "retell",
-   "prompt_ar": "سمعت قصة \"Orientation Day\". أعد القصة بـ 3 جمل: من عمر، وين يشتغل، وش قالت منى.",
+   "prompt_ar": "سمعت قصة \"First Day\". أعد القصة بـ 3 جمل: من عمر، وين يشتغل، وش قالت منى.",
    "model_en": "Omar is from Doha. He works for a company, and his brother works for a bank. Mona works in a team, and her sister studies at university.",
    "alternatives_en": [
     "Omar works for a company, and his brother works for a bank. Mona works in a team, and her sister studies at university.",
@@ -11545,11 +11558,11 @@
    "unitId": "b0-04",
    "cefr": "bridge",
    "format": "short",
-   "prompt_ar": "صاحبك سأل: What are you going to do this weekend? قل له يمكن تبقى في البيت، لأن النشرة تقول إن الجو بيكون حار وإن بكرة بتمطر، والباقي حسب الجو.",
-   "model_en": "Maybe I'll stay at home. The forecast says it will be hot, and it's going to rain tomorrow. It depends on the weather.",
+   "prompt_ar": "صاحبك سأل: What are you going to do this weekend? قل له يمكن تبقى في البيت، لأن الجو بكرة بيكون حار ويوم السبت بتمطر، والباقي حسب الجو.",
+   "model_en": "Maybe I'll stay at home. It's going to be hot tomorrow, and it's going to rain on Saturday. It depends on the weather.",
    "alternatives_en": [
-    "Maybe I'll stay at home. The forecast says it will be hot. It's going to rain tomorrow, and it depends on the weather.",
-    "Maybe I'll stay at home, but it depends on the weather. The forecast says it will be hot, and it's going to rain tomorrow."
+    "Maybe I'll stay at home. It's going to be hot tomorrow. It's going to rain on Saturday, and it depends on the weather.",
+    "Maybe I'll stay at home, but it depends on the weather. It's going to be hot tomorrow, and it's going to rain on Saturday."
    ],
    "keyChunks": [
     "b0-04-c26",
@@ -11920,8 +11933,7 @@
    ],
    "tip_ar": "السؤال عن المعنى: What does this word mean؟ (مو What means).",
    "trapIds": [
-    "question-wh-no-aux",
-    "modal-plus-to"
+    "question-wh-no-aux"
    ],
    "localTraps": [
     {
@@ -12055,7 +12067,7 @@
    "cefr": "bridge",
    "format": "message",
    "prompt_ar": "اكتب إيميل قصير (30-40 كلمة) لمطعم أو فندق: احجز طاولة أو غرفة ليوم محدد، واسأل سؤالين بأدب.",
-   "model_en": "Hello, I'd like to book a table for Friday at eight, for four people. Can you tell me the price, please? Could you send me the details? Thank you very much.",
+   "model_en": "Hello, I'd like to book a room for Friday night, for two people. Can you tell me the price, please? Could you send me the details? Thank you very much.",
    "alternatives_en": [
     "Dear hotel team, I'd like some information about a room for Friday night, for two people. Can you tell me the price, please? Could you send me the details? Thank you very much.",
     "Hi, I'd like to book a table for four on Friday at eight. Could you send me the details, please? Is it possible to pay by card? Thank you very much."
@@ -12396,7 +12408,7 @@
     "b0-06-c16",
     "b0-06-c15"
    ],
-   "tip_ar": "السبب بـ because والنتيجة بـ so، ونكتب too قبل الصفة: too expensive.",
+   "tip_ar": "نكتب too قبل الصفة: too expensive، والنتيجة بـ so.",
    "trapIds": [
     "be-missing-adj",
     "be-missing-ing"
@@ -12430,13 +12442,12 @@
    "cefr": "bridge",
    "format": "short",
    "prompt_ar": "في الاجتماع زميلك الأجنبي اقترح تنقلون الفريق لمكتب جديد. وافقه أو اختلف معه بأدب مع سبب (مثلاً: المكتب صغير زيادة)، وقل إنكم بتناقشونه بكرة.",
-   "model_en": "I'm not sure about that. I don't agree. I think it is too small. Let's discuss it tomorrow.",
+   "model_en": "I'm sorry, but I don't agree. I think it is too small. Let's discuss it tomorrow.",
    "alternatives_en": [
-    "That's a good idea. I agree with you because the office is new. Let's discuss it tomorrow.",
+    "That's a good idea. I agree with you because the new office is closer to our clients. Let's discuss it tomorrow.",
     "I don't agree with you. I think it is too small. Let's discuss it tomorrow."
    ],
    "keyChunks": [
-    "b0-06-c27",
     "b0-06-c24",
     "b0-06-c29"
    ],
@@ -12466,7 +12477,7 @@
    "model_en": "Reem likes the small phone. She says, \"I like it because it is cheap.\" Omar prefers the big phone, but she says, \"It's too expensive, so I'm not going to buy it.\"",
    "alternatives_en": [
     "Reem needs a new phone. She likes the small one because it is cheap, but Omar prefers the big one. She says the big one is too expensive, so she is not going to buy it.",
-    "Omar prefers the big phone because the screen is comfortable. Reem says it is too expensive, so she is not going to buy it."
+    "Omar prefers the big phone because the screen is easy to read. Reem says it is too expensive, so she is not going to buy it."
    ],
    "keyChunks": [
     "b0-06-c11",
@@ -12596,8 +12607,8 @@
    "prompt_ar": "زميلك الأجنبي سألك: Did you watch the game last night? قل له إيه، كانت مباراة مثيرة، وإنك تفضّل كرة القدم على كرة السلة.",
    "model_en": "Yes, it was an exciting game. I prefer soccer to basketball.",
    "alternatives_en": [
-    "Yes, it was an exciting match. I prefer football to basketball.",
-    "Yes, I did. It was an exciting game, and I prefer soccer to basketball."
+    "Yes, it was an exciting game. I prefer soccer to basketball.",
+    "Yes, I did. It was a very exciting game, and I prefer soccer to basketball."
    ],
    "keyChunks": [
     "b0-06-c09",
@@ -12931,7 +12942,7 @@
    "prompt_ar": "اسأل 5 أسئلة في مواقف مختلفة: (1) زميلك الأجنبي: عن خطته للويكند، (2) اسأله هل هو فاضي الجمعة، (3) النادل: اطلب القائمة بأدب، (4) ضيفك: اعرض عليه شاي، (5) اسأله عن رأيه في المطعم.",
    "model_en": "What are you going to do this weekend? Are you free on Friday? Could I see the menu, please? Would you like some tea? What do you think?",
    "alternatives_en": [
-    "What are you going to do this weekend? Are you free tomorrow? Could I see the menu, please? Would you like some tea? What do you think about it?",
+    "What are you going to do this weekend? Are you free on Friday? Could I see the menu, please? Would you like some tea? What do you think about it?",
     "What are you going to do on the weekend? Are you free on Friday? Could we see the menu, please? Would you like some tea? What do you think?"
    ],
    "keyChunks": [
@@ -13003,7 +13014,7 @@
    "cefr": "bridge",
    "format": "retell",
    "prompt_ar": "سمعت قصة \"Plans for Friday\". أعدها بـ 4 جمل: وش خططت منى، وش طلب ماجد، ووش كان رأيهم في المطعم.",
-   "model_en": "Mona is meeting a friend on Friday. Majed asks her, \"Could you give me a hand?\" Mona says, \"I like it because it is cheap,\" about a new restaurant, but Majed says, \"I don't agree.\" She says, \"I'll call you tomorrow.\"",
+   "model_en": "Majed asks Mona, \"Could you give me a hand?\" Mona says, \"Of course. I'm free on Friday morning.\" She says, \"I like it because it is cheap,\" about a new restaurant, but Majed says, \"I don't agree.\" She says, \"I'll call you tomorrow.\"",
    "alternatives_en": [
     "Mona and Majed talk on the phone. Majed asks for help with a report, and Mona says, \"Of course.\" Majed does not agree about the restaurant because it is too far.",
     "Mona is going to help Majed on Friday morning. She likes the new restaurant because it is cheap, but Majed thinks it is too far."
@@ -13013,7 +13024,7 @@
     "b0-06-c11",
     "b0-04-c21"
    ],
-   "tip_ar": "عن شخص ثالث: Mona is meeting، Majed asks (مع is/s). ونقتبس كلامهم بين علامتين.",
+   "tip_ar": "عن شخص ثالث: Majed asks، Mona says (مع s). ونقتبس كلامهم بين علامتين.",
    "trapIds": [
     "verb-3s-missing",
     "be-missing-ing"
@@ -13049,10 +13060,10 @@
    "cefr": "bridge",
    "format": "message",
    "prompt_ar": "اكتب لصديق أجنبي (30-40 كلمة): خطتك للأسبوع الجاي، وطلب لطيف منه، ورأيك مع سبب، واسأله عن رأيه.",
-   "model_en": "Hi Sara! I'm going to visit my parents next week. Could you help me with this? I need a ride on Friday. In my opinion, it is a good plan because it is cheap. What do you think?",
+   "model_en": "Hi Sara! I'm going to visit my parents next week. I need a ride on Friday. Could you help me with this? In my opinion, it is a good plan because the trip is short. What do you think?",
    "alternatives_en": [
-    "Hi! I'm taking a day off next week, and I'd like to book a table for Friday. Could you give me a hand? In my opinion, it is a good plan because it is easy. What do you think?",
-    "Hello Sara! We're flying on Sunday, and I'm looking forward to the trip. Could you do me a favor? I think it is a good idea to go early because the weather is nice. What do you think?"
+    "Hi Sara! We're flying to Dubai next week. Could you do me a favor? In my opinion, it is a good plan because the hotel is cheap. What do you think about it?",
+    "Hi Sara! We're flying on Sunday, and I'm looking forward to the trip. Could you give me a hand? I think it is a good idea to go early because the weather is nice. What do you think?"
    ],
    "keyChunks": [
     "b0-04-c02",
@@ -13171,19 +13182,19 @@
    "id": "b0-01-story",
    "unitId": "b0-01",
    "cefr": "bridge",
-   "title_en": "Orientation Day",
-   "title_ar": "يوم التعارف",
+   "title_en": "First Day",
+   "title_ar": "اليوم الأول",
    "wordCount": 147,
    "segments": [
     {
      "id": "s1",
-     "predict_ar": "عمر يجلس جنب منى في أول صباح من ورشة إنجليزي. وش تتوقع إنهم يقولون لبعض؟",
+     "predict_ar": "عمر يجلس جنب منى في أول صباح من دورة إنجليزي. وش تتوقع إنهم يقولون لبعض؟",
      "sentences": [
       {
        "id": "b0-01-story.s1.1",
        "speaker": "Narrator",
-       "en": "It is the first morning of a workshop.",
-       "ar": "هذا أول صباح في ورشة تدريب."
+       "en": "It is the first morning of a course.",
+       "ar": "هذا أول صباح في دورة تدريب."
       },
       {
        "id": "b0-01-story.s1.2",
@@ -13215,11 +13226,11 @@
        "q_en": "Where are Omar and Mona?",
        "options": [
         "At a restaurant",
-        "At an English workshop",
+        "At an English course",
         "At the airport"
        ],
        "answer": 1,
-       "explain_ar": "القصة تبدأ في \"first morning of a workshop\"، يعني ورشة تدريب."
+       "explain_ar": "القصة تبدأ في \"first morning of a course\"، يعني دورة تدريب."
       },
       {
        "q_en": "Why does Omar say \"Excuse me\"?",
@@ -13446,11 +13457,11 @@
      ]
     }
    ],
-   "summary_model_en": "Omar and Mona meet at an English workshop. They talk about work, family and free time. Omar wants to improve his English, and Mona asks the trainer to speak slowly.",
+   "summary_model_en": "Omar and Mona meet at an English course. They talk about work, family and free time. Omar wants to improve his English, and Mona asks the trainer to speak slowly.",
    "glossary": [
     {
-     "word": "workshop",
-     "ar": "ورشة تدريب"
+     "word": "course",
+     "ar": "دورة تدريب"
     },
     {
      "word": "seat",
@@ -14620,8 +14631,8 @@
       {
        "id": "b0-04-story.s2.1",
        "speaker": "Faisal",
-       "en": "We're flying on Friday. We leave at six in the morning.",
-       "ar": "بنسافر يوم الجمعة. نطلع الساعة ستة الصبح.",
+       "en": "We're flying to Muscat on Friday. We leave at six in the morning.",
+       "ar": "بنسافر لمسقط يوم الجمعة. نطلع الساعة ستة الصبح.",
        "soundFocus": [
         "clusters-final"
        ]
@@ -14756,8 +14767,8 @@
       {
        "id": "b0-04-story.s4.3",
        "speaker": "Hana",
-       "en": "The forecast says it will be hot there.",
-       "ar": "النشرة تقول إن الجو بيكون حار هناك.",
+       "en": "It's going to be hot there.",
+       "ar": "الجو بيكون حار هناك.",
        "soundFocus": [
         "word-stress"
        ]
@@ -14787,14 +14798,14 @@
        "explain_ar": "قالت: I'll help you. I'll call you tomorrow."
       },
       {
-       "q_en": "What does the forecast say?",
+       "q_en": "What is the weather going to be like there?",
        "options": [
-        "It will be cold",
-        "It will rain",
-        "It will be hot"
+        "Cold",
+        "Rainy",
+        "Hot"
        ],
        "answer": 2,
-       "explain_ar": "قالت: The forecast says it will be hot."
+       "explain_ar": "قالت: It's going to be hot there."
       },
       {
        "q_en": "What does Hana hope?",
@@ -14842,8 +14853,8 @@
      "itemId": "b0-04-c28"
     },
     {
-     "word": "forecast",
-     "ar": "نشرة الجو",
+     "word": "hot",
+     "ar": "حار",
      "itemId": "b0-04-c26"
     },
     {
@@ -15033,7 +15044,7 @@
         "He brings the bill"
        ],
        "answer": 0,
-       "explain_ar": "قال: It means soup. I'll help you."
+       "explain_ar": "قال: It means cooked on a fire. I'll help you with the menu."
       }
      ]
     },
@@ -15248,7 +15259,7 @@
    "cefr": "bridge",
    "title_en": "Which Phone?",
    "title_ar": "أي جوال؟",
-   "wordCount": 132,
+   "wordCount": 133,
    "segments": [
     {
      "id": "s1",
@@ -15334,8 +15345,8 @@
       {
        "id": "b0-06-story.s2.3",
        "speaker": "Omar",
-       "en": "I prefer the big phone. The screen is comfortable.",
-       "ar": "أنا أفضّل الجوال الكبير. الشاشة مريحة."
+       "en": "I prefer the big phone. The screen is easy to read.",
+       "ar": "أنا أفضّل الجوال الكبير. الشاشة سهلة القراءة."
       }
      ],
      "questions": [
@@ -15362,12 +15373,12 @@
       {
        "q_en": "Why does Omar like the big phone?",
        "options": [
-        "The screen is comfortable",
+        "The screen is easy to read",
         "It is cheap",
         "It is small"
        ],
        "answer": 0,
-       "explain_ar": "قال: The screen is comfortable."
+       "explain_ar": "قال: The screen is easy to read."
       }
      ]
     },
@@ -15387,8 +15398,8 @@
       {
        "id": "b0-06-story.s3.2",
        "speaker": "Reem",
-       "en": "I'm going to buy the small phone.",
-       "ar": "بشتري الجوال الصغير."
+       "en": "Maybe I'll buy the small one.",
+       "ar": "يمكن أشتري الصغير."
       },
       {
        "id": "b0-06-story.s3.3",

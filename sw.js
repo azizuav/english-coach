@@ -3,7 +3,7 @@
 //   english-coach-content          lesson content, kept across releases (files carry their version)
 // A new worker waits; the page sends 'skipWaiting' between lessons, never mid-lesson.
 
-const VERSION = 'm2-2';
+const VERSION = 'm2-3';
 const SHELL_CACHE = `english-coach-shell-${VERSION}`;
 const CONTENT_CACHE = 'english-coach-content';
 
